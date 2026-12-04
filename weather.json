@@ -1,13 +1,12 @@
 {
-  "status": "none",
-  "checkedAt": "2026-12-04T08:23:41.662205+00:00",
-  "attemptedAt": "2026-12-04T08:23:40.109181+00:00",
+  "status": "unknown",
+  "checkedAt": "",
+  "attemptedAt": "2026-12-04T17:23:25.015276+00:00",
   "source": "KMA",
   "region": "전주",
   "regionCode": "L1061300",
   "location": "전북특별자치도 전주시 완산구 삼천동",
   "basis": "effective",
-  "recordCount": 1,
-  "targetRecordCount": 0,
-  "preliminary": false
+  "errorCode": "EMPTY_OR_UNRECOGNIZED_RESPONSE",
+  "errorMessage": "빈 응답 또는 미확인 구조입니다. 특보 없음으로 판단하지 않습니다."
 }
