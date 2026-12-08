@@ -1174,6 +1174,10 @@ body.admmode .admPage .card > h3{font-size:1.02rem}
 .sideBrand i{width:2px;height:20px;background:#fff8}
 .sideSite{display:flex;gap:10px;align-items:center;padding:16px 20px;font-size:.86rem;font-weight:700;border-bottom:1px solid #ffffff14;line-height:1.4}
 .sideSite .ico svg{width:26px;height:26px}
+#sideSiteName{word-break:keep-all;text-wrap:balance}
+body.admmode .brand,.sideBrand{cursor:pointer}
+body.admmode .brand:hover img{opacity:.8}
+.siteChip,.dHead h2,.lbSite{word-break:keep-all}
 .sideNav{display:flex;flex-direction:column;padding:6px 0}
 .sideNav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 20px;border:0;background:none;text-align:left;
   font-weight:700;font-size:.9rem;color:#dfe3e8;cursor:pointer;font-family:inherit}
@@ -1780,7 +1784,7 @@ body.admmode .admPage .card > h3{font-size:1.02rem}
 <div class="admPage">
 <aside class="admSide" id="admSide" aria-label="관리자 메뉴">
   <div class="sideBrand"><span>HDC</span><i></i><span>IPARK</span></div>
-  <div class="sideSite"><span class="ico" data-ico="helmet"></span><span id="sideSiteName">전주 오성대우 주택재건축 정비사업</span></div>
+  <div class="sideSite"><span id="sideSiteName">전주 오성대우 주택재건축 정비사업</span></div>
   <nav class="sideNav">
     <button type="button" data-tab="dash"><span class="ico" data-ico="home"></span>대시보드</button>
     <button type="button" data-tab="find"><span class="ico" data-ico="users"></span>근로자 조회</button>
@@ -6614,6 +6618,14 @@ $("#admSide").addEventListener("click", e => {
 });
 $("#sideClose").addEventListener("click", () => $("#btnAdmClose").click());
 $("#tabDash").addEventListener("click", () => setAdmTab("dash"));
+/* 로고(머리글 IPARK · 왼쪽 메뉴 HDC|IPARK)를 누르면 관리자 대시보드로. 근로자 작성 화면에서는 아무 일도 하지 않는다 */
+function goDashHome(){
+  if(!document.body.classList.contains("admmode")) return;
+  $("#sheetWrap").classList.remove("on");
+  openAdm("dash");
+}
+$(".brand").addEventListener("click", goDashHome);
+$(".sideBrand").addEventListener("click", goDashHome);
 
 let DASH_PENDING = null, dashSeq = 0;
 function dashGo(tab, days, only){
