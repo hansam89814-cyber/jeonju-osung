@@ -1093,6 +1093,174 @@ header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line-2)}
 .langbar{gap:6px}
 .langbar button{flex:1 1 0;min-width:0;padding:0 4px;font-size:.9rem;line-height:1.2}
 .stepAside .langbar{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* ══ HDC 스킨 (산업안전보건관리비 통합관리시스템과 같은 모양) ═══════════════
+   색·로그인·왼쪽 메뉴·대시보드만 바꾼다. 기능 코드와 id는 그대로다. */
+:root{ --ink:#1e2530; --steel:#667181; --mute:#8a94a3; --line:#dce2ea; --line-2:#e9edf2;
+  --field:#f2f4f8; --signal:#dc1029; --signal-8:#fff1f2; --brandred:#dc1029; --hdc-dark:#262b33; }
+body{background:var(--field)}
+
+/* 공통 버튼: 주된 버튼은 빨강 */
+.btn.prime{background:var(--signal);border-color:var(--signal);color:#fff}
+@media (hover:hover) and (pointer:fine){ .btn.prime:hover{background:#b80d22;border-color:#b80d22} }
+
+/* ── 근로자 화면 ── */
+.hbar h1{border-left:4px solid var(--signal);padding-left:10px;line-height:1.25}
+.card > h3{border-left:4px solid var(--signal);padding-left:9px;line-height:1.35}
+.prog i.done{background:var(--signal-8);border-color:var(--signal);color:var(--signal)}
+.langbar button[aria-pressed=true]{background:#fff5f6;color:var(--signal);border-color:var(--signal)}
+.switch[aria-pressed=true]{background:var(--signal)}
+
+/* ── 로그인 ── */
+#loginOverlay{background:linear-gradient(160deg,#eef1f6 0%,#f8f9fc 55%,#e7ebf2 100%);overflow:auto}
+#loginOverlay::before{content:"";position:fixed;left:-120px;top:-160px;width:520px;height:320px;border-radius:50%;
+  background:linear-gradient(120deg,#dc1029,#f05a6b);opacity:.9;transform:rotate(-18deg);pointer-events:none}
+#loginOverlay .loginPane{position:relative;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px #25314c22}
+.lgHead{margin-bottom:18px}
+.lgLogo{height:30px;width:auto;display:block}
+.lgSys{font-size:1.32rem;font-weight:800;line-height:1.35;letter-spacing:-.02em;margin:20px 0 0;border-left:5px solid var(--signal);padding-left:12px}
+.lgEn{font-size:.76rem;color:#778291;margin:4px 0 0}
+.siteChip{display:inline-flex;gap:8px;align-items:center;background:#f2f4f7;border-radius:999px;padding:7px 16px;margin:14px 0 0;font-weight:700;font-size:.86rem}
+.siteChip span:first-child{color:var(--signal)}
+.loginMain h3{font-size:1.1rem}
+.lgCredit{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:.76rem;color:var(--steel)}
+.lgCredit b{color:var(--ink)}
+@media (min-width:900px){
+  #loginOverlay .loginPane{max-width:1040px;min-height:600px}
+  .loginBrand{order:2;flex:0 0 46%;position:relative;overflow:hidden;
+    background:linear-gradient(150deg,rgba(32,38,49,.93) 0%,rgba(43,50,61,.74) 50%,rgba(220,16,41,.55) 135%),#3a4250 url("./aerial.jpg") center/cover no-repeat;
+    clip-path:polygon(16% 0,100% 0,100% 100%,0 100%);padding:44px 40px 40px 20%}
+  .loginBrand .lbMid h2,.loginBrand .lbMid p,.loginBrand .lbSite{text-shadow:0 1px 6px rgba(0,0,0,.45)}
+  .loginBrand::after{content:"";position:absolute;right:0;bottom:0;width:60%;height:26%;
+    background:linear-gradient(160deg,transparent 45%,#dc1029cc 46%);pointer-events:none}
+  .loginBrand > *{position:relative;z-index:1}
+  .lbMid p{word-break:keep-all}
+  .lbMark{display:inline-flex;align-self:flex-start;background:var(--signal);color:#fff;padding:4px 12px;letter-spacing:.12em}
+  .lbFoot{border-top-color:rgba(255,255,255,.22)}
+  .loginMain{padding:42px 46px}
+  .lgLogo{height:36px}
+  .lgSys{font-size:1.6rem}
+}
+
+/* ── 관리자 화면: 공통 ── */
+.admSide{display:none}
+.admtabs button[aria-pressed=true]{background:#fff5f6;color:var(--signal);border-color:var(--signal)}
+.admtabs .more[aria-expanded=true]{background:#fff5f6;border-color:var(--signal)}
+.daysRow button[aria-pressed=true]{background:#fff5f6;color:var(--signal);border-color:var(--signal)}
+.stat[aria-pressed=true]{background:var(--signal);border-color:var(--signal);color:#fff}
+body.admmode .admPage .card,body.admmode .hit,body.admmode .acct,body.admmode .rItem,body.admmode .prItem{border:1px solid var(--line);box-shadow:0 1px 2px #1018280a}
+body.admmode .admPage .card > h3{font-size:1.02rem}
+#tabDash{order:-1}
+
+/* ── 관리자 화면: 컴퓨터·가로 태블릿 → 왼쪽 메뉴 ── */
+@media (min-width:900px){
+  body.admList header{display:flex;align-items:center;gap:18px;padding:12px 28px 12px 258px}
+  body.admList .brandrow{margin:0;max-width:none;flex:none}
+  body.admList .brand span,body.admList .admlink{display:none}
+  body.admList .brand img{height:30px}
+  body.admList .hbar{margin:0;max-width:none;border-left:1px solid var(--line);padding-left:18px;display:block}
+  body.admList .hbar h1{font-size:1.15rem;border:0;padding:0}
+  body.admList .hbar h1::after{content:"신규채용자 준수사항 통합관리시스템";display:block;font-size:.72rem;font-weight:500;color:#778291;letter-spacing:0}
+  body.admList .prog{display:none}
+  body.admList footer{display:none}
+  body.admList .admPage{margin:0 0 0 230px;max-width:1500px;padding:22px 28px 48px}
+  body.admList .admtabs{display:none !important}
+  body.admList .admSide{display:flex}
+}
+.admSide{position:fixed;left:0;top:0;bottom:0;width:230px;z-index:45;background:var(--hdc-dark);color:#e8ebef;
+  flex-direction:column;overflow:auto}
+.sideBrand{background:var(--signal);color:#fff;font-weight:900;font-size:22px;letter-spacing:1px;display:flex;align-items:center;gap:10px;
+  padding:18px 22px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);flex:none}
+.sideBrand i{width:2px;height:20px;background:#fff8}
+.sideSite{display:flex;gap:10px;align-items:center;padding:16px 20px;font-size:.86rem;font-weight:700;border-bottom:1px solid #ffffff14;line-height:1.4}
+.sideSite .ico svg{width:26px;height:26px}
+.sideNav{display:flex;flex-direction:column;padding:6px 0}
+.sideNav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 20px;border:0;background:none;text-align:left;
+  font-weight:700;font-size:.9rem;color:#dfe3e8;cursor:pointer;font-family:inherit}
+.sideNav button:hover{background:#ffffff0d}
+.sideNav > button.active{background:var(--signal);color:#fff}
+.sideNav hr{border:0;border-top:1px solid #ffffff14;margin:8px 16px}
+.sideSub{display:flex;flex-direction:column;background:#1e2229;padding:4px 0}
+.sideSub button{padding:8px 20px 8px 52px;font-size:.84rem;font-weight:600;color:#b9c0ca}
+.sideSub button.on{color:#fff;background:#ffffff12;box-shadow:inset 3px 0 0 var(--signal)}
+.navBadge{margin-left:auto;min-width:22px;height:22px;border-radius:11px;background:var(--signal);color:#fff;font-size:.72rem;font-weight:800;
+  display:inline-grid;place-items:center;padding:0 6px}
+.sideNav > button.active .navBadge{background:#fff;color:var(--signal)}
+.sideFoot{margin-top:auto;padding:16px 16px 20px;display:flex;flex-direction:column;gap:12px}
+.sideFoot button{width:100%;min-height:42px;border-radius:8px;border:1px solid #ffffff30;background:transparent;color:#dfe3e8;font-weight:700;cursor:pointer;font-family:inherit}
+.sideFoot button:hover{background:#ffffff10}
+.sideMade{font-size:.76rem;color:#9aa3af}.sideMade b{color:#fff}
+.sideMark{font-weight:900;letter-spacing:3px;color:#ffffff40;font-size:1rem;white-space:nowrap}
+.ico{display:inline-grid;place-items:center;flex:none}.ico svg{width:19px;height:19px;display:block}
+
+/* ── 대시보드 ── */
+.dHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.dHead h2{margin:0 8px 0 0;font-size:1.3rem;font-weight:800;border-left:5px solid var(--signal);padding-left:12px;letter-spacing:-.02em}
+.dChip{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;font-size:.84rem;font-weight:700;color:#3d4756}
+.dChip.red{color:var(--signal);background:var(--signal-8);border-color:#f6c5cb}
+.dHead .dRefresh{margin-left:auto}
+.dBtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;font-size:.84rem;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit}
+.dBtn:hover{border-color:var(--signal);color:var(--signal)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 1px 2px #1018280a;transition:.15s}
+.kpi:hover{border-color:var(--signal);box-shadow:0 6px 16px #dc102914}
+.kpiHead{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.88rem;color:#3d4756}
+.kpiHead .ico{color:var(--signal)}.kpiHead .ico svg{width:22px;height:22px}
+.kpi strong{display:block;font-size:1.9rem;line-height:1.25;margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.kpi strong small{font-size:.86rem;font-weight:700;color:#3d4756;margin-left:2px;letter-spacing:0}
+.kpi.accent strong{color:var(--signal)}
+.kpiSub{display:block;font-size:.76rem;color:var(--steel)}
+.dMain{display:grid;grid-template-columns:minmax(300px,38%) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.aerial{margin:0;position:relative;border-radius:12px;overflow:hidden;min-height:300px;border:1px solid var(--line);background:linear-gradient(150deg,#3a4250,#6b7686 60%,#c9cfd8)}
+.aerial img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.aerial.noimg img{display:none}
+.aerial figcaption{position:absolute;z-index:1;left:14px;top:12px;color:#fff;font-weight:800;font-size:1.05rem;border-left:4px solid var(--signal);padding-left:9px;text-shadow:0 1px 4px #0009}
+.dRight{display:flex;flex-direction:column;gap:14px;min-width:0}
+.dRight .tiles{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1100px){ .dMain{grid-template-columns:1fr} .aerial{min-height:240px} }
+@media (max-width:760px){ .dRight .tiles{grid-template-columns:1fr 1fr} .aerial{min-height:190px} }
+.dGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.dGrid.bottom{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.dCard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.dCardHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dCardHead h3{margin:0;font-size:1.02rem;font-weight:800;border-left:4px solid var(--signal);padding-left:9px}
+.dCardHead span{font-size:.8rem;color:var(--steel);font-weight:600}
+.coBars{display:flex;flex-direction:column;gap:10px}
+.coBar{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:10px;align-items:center;font-size:.86rem}
+.coBar > span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.coTrack{height:9px;background:#eef0f3;border-radius:9px;overflow:hidden;display:flex}
+.coFill{height:100%;background:var(--signal)}.coFill.miss{background:#f3b7bf}
+.coVal{color:var(--steel);font-variant-numeric:tabular-nums;white-space:nowrap}
+.coLegend{display:flex;gap:16px;font-size:.78rem;color:var(--steel);margin-top:12px}
+.coLegend i{width:11px;height:11px;border-radius:3px;display:inline-block;vertical-align:-1px;margin-right:4px}
+.dEmpty{padding:18px 6px;text-align:center;color:var(--steel);font-size:.88rem;line-height:1.6}
+.dEmpty .dBtn{margin-top:10px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:start}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);transition:.15s}
+.tile:hover{border-color:var(--signal);box-shadow:0 6px 16px #dc102914;transform:translateY(-1px)}
+.tileIcon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;transition:transform .18s}
+.tileIcon svg{width:23px;height:23px}
+.tile:hover .tileIcon{transform:scale(1.08) rotate(-5deg)}
+.tile strong{display:block;font-size:.9rem}.tile small{display:block;font-size:.74rem;line-height:1.35;color:var(--steel)}
+.c-red{background:#ffeef0;color:#e5263c}.c-orange{background:#fff3e3;color:#f08c00}.c-green{background:#e9f9ee;color:#2f9e44}
+.c-blue{background:#e8f3ff;color:#1c7ed6}.c-purple{background:#f1edff;color:#7048e8}.c-teal{background:#e3faf3;color:#0ca678}
+.dTableWrap{overflow-x:auto}
+.dTable{width:100%;border-collapse:collapse;font-size:.86rem;min-width:520px}
+.dTable th{background:#f7f8fa;font-size:.78rem;padding:7px 8px;color:#556274;border-bottom:1px solid #eef0f3;text-align:left;white-space:nowrap}
+.dTable td{padding:9px 8px;border-bottom:1px solid #eef0f3;white-space:nowrap}
+.dTable tbody tr{cursor:pointer}.dTable tbody tr:hover{background:#fff7f7}
+.pill{font-size:.74rem;font-weight:800;border-radius:5px;padding:3px 8px;white-space:nowrap}
+.pill.ok{background:#eaf5ed;color:#216844}.pill.risk{background:#fdecee;color:#c4141f}.pill.dup{background:#fff4e0;color:#8a4b00}.pill.gray{background:#eef1f5;color:#475467}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.todo li:last-child{border:0}
+.todo li small{display:block;font-size:.74rem;color:var(--steel)}
+.todo .n{margin-left:auto;font-weight:800;color:var(--signal);font-size:1.1rem;font-variant-numeric:tabular-nums}
+.todo .n.zero{color:#b7bec8}
+.todo .dBtn{padding:4px 10px;font-size:.78rem}
+.dMore{display:block;margin:10px auto 0}
+@media (max-width:1100px){ .dGrid,.dGrid.bottom{grid-template-columns:1fr} }
+@media (max-width:760px){ .kpis{grid-template-columns:1fr 1fr} .kpi strong{font-size:1.5rem} .dHead h2{font-size:1.1rem} }
 </style>
 </head>
 <body>
@@ -1610,6 +1778,27 @@ header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line-2)}
 </main>
 
 <div class="admPage">
+<aside class="admSide" id="admSide" aria-label="관리자 메뉴">
+  <div class="sideBrand"><span>HDC</span><i></i><span>IPARK</span></div>
+  <div class="sideSite"><span class="ico" data-ico="helmet"></span><span id="sideSiteName">전주 오성대우 주택재건축 정비사업</span></div>
+  <nav class="sideNav">
+    <button type="button" data-tab="dash"><span class="ico" data-ico="home"></span>대시보드</button>
+    <button type="button" data-tab="find"><span class="ico" data-ico="users"></span>근로자 조회</button>
+    <button type="button" data-tab="today"><span class="ico" data-ico="cal"></span>날짜별 제출 현황</button>
+    <button type="button" data-tab="risk" data-grp="care"><span class="ico" data-ico="alert"></span>관리 대상<b class="navBadge hidden" id="navCareBadge"></b></button>
+    <div class="sideSub hidden" data-sub="care"><button type="button" data-tab="risk">취약 근로자</button><button type="button" data-tab="dup">중복 제출 의심</button></div>
+    <button type="button" data-tab="roster"><span class="ico" data-ico="clip"></span>투입 예정자 명단</button>
+    <button type="button" data-tab="print"><span class="ico" data-ico="print"></span>서류 출력·PDF</button>
+    <hr id="sideHrSet">
+    <button type="button" data-tab="co" data-grp="set"><span class="ico" data-ico="check"></span>승인·협력사 관리<b class="navBadge hidden" id="navSetBadge"></b></button>
+    <div class="sideSub hidden" data-sub="set"><button type="button" data-tab="co">협력사 등록·고유번호</button><button type="button" data-tab="acct">가입 승인·계정</button><button type="button" data-tab="tpl">설정</button></div>
+  </nav>
+  <div class="sideFoot">
+    <button type="button" id="sideClose">관리자 화면 닫기</button>
+    <span class="sideMade">Made by <b>한샘</b></span>
+    <div class="sideMark">IPARK 현대산업개발</div>
+  </div>
+</aside>
 <section class="adm" id="adm">
   <div class="statusBar">
     <span class="tag" id="fbBadge">확인 중…</span>
@@ -1617,6 +1806,7 @@ header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line-2)}
     <span class="whoami hidden" id="whoami"></span>
   </div>
   <div class="admtabs">
+    <button type="button" id="tabDash" aria-pressed="false">대시보드</button>
     <button type="button" id="tabFind" aria-pressed="true">근로자</button>
     <button type="button" id="tabToday" aria-pressed="false">날짜별</button>
     <button type="button" id="tabRisk" aria-pressed="false">취약</button>
@@ -1630,6 +1820,8 @@ header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line-2)}
     <button type="button" id="tabAcct" aria-pressed="false">계정 관리</button>
     <button type="button" id="tabTpl" aria-pressed="false">설정</button>
   </div>
+
+  <div id="admDash" class="hidden"><div id="dashBody"></div></div>
 
   <div id="admFind" class="hidden">
     <div class="findRail">
@@ -1912,6 +2104,7 @@ header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line-2)}
     </aside>
 
     <div class="loginMain">
+    <div class="lgHead"><img class="lgLogo" alt="IPARK 현대산업개발"><div class="lgSys">신규채용자 준수사항<br>통합관리시스템</div><p class="lgEn">New Worker Safety &amp; Health Compliance</p><p class="siteChip"><span>⛑</span><span class="lgSiteName">전주 오성대우 주택재건축 정비사업</span></p></div>
     <h3 id="loginTitle">로그인</h3>
     <p id="loginSub">원청 안전보건팀 · 협력사 담당자용입니다. 근로자는 로그인이 필요 없습니다.</p>
 
@@ -1957,6 +2150,7 @@ header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line-2)}
       </div>
       <div class="mbtns"><button class="btn prime" type="button" id="lgOut">확인</button></div>
     </div>
+    <div class="lgCredit"><span>신규채용자 준수사항 통합관리시스템</span><span>Made by <b>한샘</b></span></div>
     </div>
   </div>
 </div>
@@ -2055,6 +2249,7 @@ function applySiteName(){
   document.title = "신규채용자 준수사항 · " + SITE.name;
   const b = document.querySelector(".brand span"); if(b) b.textContent = "· " + SITE.name + " 현장";
   const l = document.querySelector(".lbSite"); if(l) l.textContent = SITE.name + " 현장";
+  document.querySelectorAll(".lgSiteName").forEach(e => { e.textContent = SITE.name; });
 }
 function fbEnabled(){ return !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId); }
 let __fbApp = null, __fbDb = null, __fbLoading = null;
@@ -2837,7 +3032,7 @@ function paintNextLabel(){
 }
 function paint(){
   $("main").style.display = "";
-  document.body.classList.remove("admmode");
+  document.body.classList.remove("admmode","admList");
   if(step > 0 && step !== 9) saveDraft();
   const fi = flowIdx(step);
   $$("#prog i").forEach((el,i)=>{ el.className = i===fi ? "on" : (i<fi ? "done" : ""); });
@@ -4349,7 +4544,7 @@ async function openSheetFor(r, title){
   zoomFit = true;
   $("#zoomFitBtn").setAttribute("aria-pressed","true");
   $("#zoomWideBtn").setAttribute("aria-pressed","false");
-  document.body.classList.add("admmode");
+  document.body.classList.add("admmode"); document.body.classList.remove("admList");
   $("main").style.display = "none";
   document.querySelector(".admPage").style.display = "none";
   $("#tabDocForm").setAttribute("aria-pressed","true"); $("#tabDocPhoto").setAttribute("aria-pressed","false");
@@ -5891,7 +6086,7 @@ $("#lgGo").addEventListener("click", async () => {
     $("#loginOverlay").classList.add("hidden");
     adminUnlocked = true;
     sessTouch(); startSessionWatch();
-    await openAdm("find");
+    await openAdm("dash");
   }catch(e){
     if(e) lgFail(explainAuthError(e));
   }
@@ -6023,11 +6218,11 @@ function applyRoleToUI(){
   if(lead) lead.textContent = isSub() ? myCompany() : "관리자";
 }
 
-let adminUnlocked = false, lastAdmTab = "today";
+let adminUnlocked = false, lastAdmTab = "dash";
 const ADM_PW = "0309";
 $("#admEnter").addEventListener("click", openAdminGate);
 function openAdminGate(){
-  if(adminUnlocked){ openAdm("find"); return; }
+  if(adminUnlocked){ openAdm("dash"); return; }
   // Firebase 가 설정돼 있으면 로그인 화면으로 (권한 분리는 로그인이 있어야 가능)
   if(authEnabled()){ openLogin(); return; }
   $("#pwInput").value = ""; $("#pwErr").classList.remove("on");
@@ -6039,17 +6234,17 @@ $("#pwOk").addEventListener("click", tryPw);
 $("#pwInput").addEventListener("keydown", e => { if(e.key==="Enter") tryPw(); });
 function tryPw(){
   if($("#pwInput").value.trim() === ADM_PW){
-    adminUnlocked = true; $("#pwOverlay").classList.add("hidden"); openAdm("find");
+    adminUnlocked = true; $("#pwOverlay").classList.add("hidden"); openAdm("dash");
   } else {
     $("#pwErr").classList.add("on");
   }
 }
-const ADM_TITLE = { find:"근로자 찾기", today:"날짜별 제출", risk:"취약 근로자", dup:"중복 의심", roster:"투입 예정자", print:"일괄 출력", co:"협력사 등록", acct:"계정 관리", tpl:"설정" };
+const ADM_TITLE = { dash:"대시보드", find:"근로자 찾기", today:"날짜별 제출", risk:"취약 근로자", dup:"중복 의심", roster:"투입 예정자", print:"일괄 출력", co:"협력사 등록", acct:"계정 관리", tpl:"설정" };
 async function openAdm(tab){
   lastAdmTab = tab || "today";
   await ensureSubmissionsLoaded();   // 여기서 처음으로 목록을 받아 온다
   applyRoleToUI();
-  document.body.classList.add("admmode");
+  document.body.classList.add("admmode","admList");
   $("main").style.display = "none";
   document.querySelector(".admPage").style.display = "block";
   $$(".step").forEach(s => s.classList.remove("on"));
@@ -6328,7 +6523,7 @@ function ymd(iso){ const d = new Date(iso); return d.getFullYear()+"-"+String(d.
 function recDate(r){ return (r && r.dateKey) ? r.dateKey : ymd(r.submittedAt); }
 function setAdmTab(tab){
   lastAdmTab = tab;
-  ["find","today","risk","dup","roster","print","co","acct","tpl"].forEach(t => {
+  ["dash","find","today","risk","dup","roster","print","co","acct","tpl"].forEach(t => {
     $("#tab"+t[0].toUpperCase()+t.slice(1)).setAttribute("aria-pressed", String(t===tab));
     $("#adm"+t[0].toUpperCase()+t.slice(1)).classList.toggle("hidden", t!==tab);
   });
@@ -6346,6 +6541,8 @@ function setAdmTab(tab){
   if(tab==="today") renderToday();
   if(tab==="risk") renderRisk();
   if(tab==="tpl") renderTpl();
+  if(tab==="dash") renderDash();
+  syncAdmSide(tab);
 }
 $("#tabFind").addEventListener("click", () => setAdmTab("find"));
 $("#tabPrint").addEventListener("click", () => setAdmTab("print"));
@@ -6360,6 +6557,197 @@ $("#tabAcct").addEventListener("click", () => setAdmTab("acct"));
 $("#tabToday").addEventListener("click", () => setAdmTab("today"));
 $("#tabRisk").addEventListener("click", () => setAdmTab("risk"));
 $("#tabTpl").addEventListener("click", () => setAdmTab("tpl"));
+
+/* ══ HDC 스킨: 왼쪽 메뉴 · 대시보드 ═══════════════════════════════
+   기존 탭(setAdmTab)을 그대로 부르기만 한다. 탭 버튼이 숨겨져 있으면(협력사 계정 등)
+   왼쪽 메뉴에서도 같이 숨긴다. */
+const UI_ICONS = {
+  home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.3 6.5-6.3s6.5 2.7 6.5 6.3"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 13.8c2.7.3 4.5 2.4 4.5 5.2"/>',
+  helmet:'<path d="M3 17.5h18"/><path d="M5.5 17.5a6.5 6.5 0 0 1 13 0"/><path d="M12 7.5V5.5M9.5 11V9.2M14.5 11V9.2"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
+  clip:'<path d="M8 4h8v3H8z"/><path d="M6 5.5H5v15h14v-15h-1"/><path d="M9 12h6M9 16h4"/>',
+  print:'<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/>',
+  check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+  pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
+};
+function uiIcon(k){ return '<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(UI_ICONS[k]||"")+'</svg></span>'; }
+document.querySelectorAll(".ico[data-ico]").forEach(s => { s.outerHTML = uiIcon(s.dataset.ico); });
+(() => {   // 로그인 화면 로고는 머리글 로고와 같은 그림을 쓴다
+  const src = (document.querySelector(".brand img") || {}).src;
+  if(src) document.querySelectorAll(".lgLogo").forEach(img => { img.src = src; });
+})();
+
+const ADM_GROUP = { risk:"care", dup:"care", co:"set", acct:"set", tpl:"set" };
+const tabBtnOf = t => $("#tab"+t[0].toUpperCase()+t.slice(1));
+function syncAdmSide(tab){
+  const side = $("#admSide"); if(!side) return;
+  side.querySelectorAll("[data-tab]").forEach(b => {
+    const tb = tabBtnOf(b.dataset.tab);
+    b.classList.toggle("hidden", !!(tb && tb.classList.contains("hidden")));
+  });
+  side.querySelectorAll(".sideSub").forEach(s => {
+    const items = Array.from(s.querySelectorAll("[data-tab]"));
+    const allHidden = items.every(i => i.classList.contains("hidden"));
+    const head = side.querySelector('.sideNav > [data-grp="'+s.dataset.sub+'"]');
+    if(head && allHidden) head.classList.add("hidden");
+    s.classList.toggle("hidden", allHidden || ADM_GROUP[tab] !== s.dataset.sub);
+    items.forEach(i => i.classList.toggle("on", i.dataset.tab === tab));
+  });
+  side.querySelectorAll(".sideNav > [data-tab]").forEach(b => {
+    const on = b.dataset.grp ? ADM_GROUP[tab] === b.dataset.grp : (b.dataset.tab === tab);
+    b.classList.toggle("active", on);
+    if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+  const setHead = side.querySelector('.sideNav > [data-grp="set"]');
+  $("#sideHrSet").classList.toggle("hidden", !setHead || setHead.classList.contains("hidden"));
+  $("#sideSiteName").textContent = SITE.name;
+  const nRisk = submissions.filter(r => isRisk(r)).length;
+  $("#navCareBadge").textContent = nRisk; $("#navCareBadge").classList.toggle("hidden", !nRisk);
+  $("#navSetBadge").textContent = DASH_PENDING || ""; $("#navSetBadge").classList.toggle("hidden", !DASH_PENDING);
+}
+$("#admSide").addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]"); if(!b) return;
+  setAdmTab(b.dataset.tab); window.scrollTo(0,0);
+});
+$("#sideClose").addEventListener("click", () => $("#btnAdmClose").click());
+$("#tabDash").addEventListener("click", () => setAdmTab("dash"));
+
+let DASH_PENDING = null, dashSeq = 0;
+function dashGo(tab, days, only){
+  if(tab === "find"){
+    findDays = days || 0; findOnly = only || ""; findCo = ""; findQ = "";
+    $$("#daysRow button").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.days === findDays)));
+  }
+  setAdmTab(tab); window.scrollTo(0,0);
+}
+function rosterHit(x){
+  const nk = nameKey(x.name), pk = phoneKey(x.phone), ck = coKeyOf(x.company);
+  return submissions.some(r => coKeyOf(r.company) === ck && nameKey(r.name) === nk && (!pk || phoneKey(r.phone) === pk));
+}
+async function renderDash(){
+  const box = $("#dashBody"); if(!box) return;
+  const seq = ++dashSeq;
+  const day = n => ymd(new Date(Date.now() - n*86400000));
+  const tk = day(0), wk = day(6);
+  const byTime = (a,b) => String(b.submittedAt||"").localeCompare(String(a.submittedAt||""));
+  const todayList = submissions.filter(r => recDate(r) === tk).sort(byTime);
+  const yN = submissions.filter(r => recDate(r) === day(1)).length;
+  const week = submissions.filter(r => recDate(r) >= wk);
+  const riskN = submissions.filter(r => isRisk(r)).length;
+  const groups = {};
+  submissions.forEach(r => { const k = dupKey(r); if(!k.startsWith("re|")) (groups[k] = groups[k] || []).push(r); });
+  const dupIds = new Set(); Object.values(groups).forEach(g => { if(g.length > 1) g.forEach(r => dupIds.add(docId(r))); });
+  const noBpN = week.filter(r => !bpDone(r)).length;
+  const noPhotoN = week.filter(r => !r.idPhoto || !r.eduCertPhoto).length;
+  const coldN = isGC() || !authReady() ? week.filter(coldFlag).length : 0;
+  const flagN = submissions.filter(r => r.flag && r.flag.type === "company").length;
+  const coN = new Set(submissions.map(r => coKeyOf(r.company)).filter(Boolean)).size;
+  const now = new Date();
+  const dateTxt = now.getFullYear()+"."+String(now.getMonth()+1).padStart(2,"0")+"."+String(now.getDate()).padStart(2,"0")+" ("+"일월화수목금토"[now.getDay()]+")";
+  const gc = !authReady() || isGC();
+  const diff = todayList.length - yN;
+
+  const kpi = (cls, ico, label, num, sub, go) =>
+    '<button type="button" class="kpi'+cls+'" '+go+'><span class="kpiHead">'+uiIcon(ico)+label+'</span>'
+    + '<strong>'+num+'<small>명</small></strong><span class="kpiSub">'+sub+'</span></button>';
+  const tile = (c, ico, t, s, go) => '<button type="button" class="tile" '+go+'><span class="tileIcon '+c+'">'+uiIcon(ico).replace(/^<span class="ico">|<\/span>$/g,"")+'</span><span><strong>'+t+'</strong><small>'+s+'</small></span></button>';
+  const todo = (label, sub, n, go) => '<li><span>'+label+(sub ? '<small>'+sub+'</small>' : '')+'</span><span class="n'+(n ? "" : " zero")+'" id="'+(go.id||"")+'">'+(n===null ? "…" : n)+'</span>'
+    + '<button type="button" class="dBtn" '+go.attr+'>보기</button></li>';
+  const status = r => isRisk(r) ? '<span class="pill risk">취약</span>'
+    : dupIds.has(docId(r)) ? '<span class="pill dup">중복 의심</span>'
+    : missingItems(r).length ? '<span class="pill gray">미비: '+esc(missingItems(r).join("·"))+'</span>'
+    : '<span class="pill ok">정상</span>';
+  const hhmm = r => { const d = new Date(r.submittedAt); return isNaN(d) ? "—" : String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); };
+  const shown = todayList.slice(0, 30);
+
+  box.innerHTML =
+    '<div class="dHead"><h2>'+esc(isSub() ? myCompany() : SITE.name)+'</h2>'
+    + '<span class="dChip">📅 '+dateTxt+'</span>'
+    + (gc ? '<span class="dChip red">협력사 '+coN+'곳</span>' : '')
+    + '<button type="button" class="dBtn dRefresh" data-act="reload">새로고침</button></div>'
+    + '<div class="kpis">'
+    +   kpi(" accent","pen","오늘 제출",todayList.length, diff === 0 ? "어제와 같음" : "어제보다 "+Math.abs(diff)+"명 "+(diff>0?"많음":"적음"), 'data-tab="find" data-days="1"')
+    +   kpi("","cal","최근 7일 제출",week.length, wk.slice(5).replace("-",".")+" ~ "+tk.slice(5).replace("-","."), 'data-tab="find" data-days="7"')
+    +   kpi("","alert","취약 근로자",riskN, "고혈압·고령 등 상담 대상", 'data-tab="risk"')
+    +   '<button type="button" class="kpi" data-tab="roster"><span class="kpiHead">'+uiIcon("clip")+'미제출 예정자</span><strong id="dashMissN">…<small>명</small></strong><span class="kpiSub" id="dashMissSub">투입 예정자 명단 기준</span></button>'
+    + '</div>'
+    + '<div class="dMain"><figure class="aerial"><figcaption>현장 조감도</figcaption><img src="./aerial.jpg" alt="현장 조감도"></figure><div class="dRight">'
+    +   '<div class="dCard"><div class="dCardHead"><h3>협력사별 제출 현황</h3><span>투입 예정자 명단 대비</span></div><div id="dashCoBars"><div class="dEmpty">불러오는 중…</div></div></div>'
+    +   '<div class="tiles">'
+    +     tile("c-red","users","근로자 조회","이름·전화·관리번호",'data-tab="find"')
+    +     tile("c-blue","cal","날짜별 현황","하루 단위 제출 서류",'data-tab="today"')
+    +     tile("c-orange","print","서류 출력","A4 · PDF 저장",'data-tab="print"')
+    +     tile("c-purple","clip","예정자 명단","미제출자 안내",'data-tab="roster"')
+    +     (gc ? tile("c-green","check","협력사 등록","고유번호 발급",'data-tab="co"') : tile("c-green","alert","취약 근로자","상담·관리 대상",'data-tab="risk"'))
+    +     tile("c-teal","link","안내문 복사","문자·카톡 전송용",'data-act="copy"')
+    +   '</div>'
+    + '</div></div>'
+    + '<div class="dGrid bottom">'
+    +   '<div class="dCard"><div class="dCardHead"><h3>오늘 제출한 근로자</h3><span>행을 누르면 양식이 열려요</span></div>'
+    +   (todayList.length
+          ? '<div class="dTableWrap"><table class="dTable"><thead><tr><th>시각</th><th>성명</th><th>협력사</th><th>직종</th><th>국적</th><th>상태</th></tr></thead><tbody>'
+            + shown.map(r => '<tr data-code="'+esc(docId(r))+'"><td>'+hhmm(r)+'</td><td><b>'+esc(r.name||"")+'</b></td><td>'+esc(r.company||"")+'</td><td>'+esc(r.trade||"")+'</td><td>'+esc(r.nation||"")+'</td><td>'+status(r)+'</td></tr>').join("")
+            + '</tbody></table></div>'
+            + (todayList.length > shown.length ? '<button type="button" class="dBtn dMore" data-tab="find" data-days="1">오늘 제출 '+todayList.length+'명 모두 보기</button>' : '')
+          : '<div class="dEmpty">오늘 제출된 서류가 아직 없습니다.</div>')
+    +   '</div>'
+    +   '<div class="dCard"><div class="dCardHead"><h3>확인할 일</h3></div><ul class="todo">'
+    +     (gc && fbEnabled() && authReady() ? todo("협력사 가입 승인 대기", "", DASH_PENDING, {id:"dashPendN", attr:'data-tab="acct"'}) : '')
+    +     todo("중복 제출 의심", "이름·생년월일이 같은 서류", dupIds.size, {attr:'data-tab="dup"'})
+    +     todo("신분증·이수증 사진 미첨부", "최근 7일", noPhotoN, {attr:'data-tab="find" data-days="7" data-only="miss"'})
+    +     todo("혈압 미측정", "최근 7일", noBpN, {attr:'data-tab="find" data-days="7" data-only="bp"'})
+    +     (gc ? todo("한랭 자가진단 확인", "최근 7일 · '예' 응답 있음", coldN, {attr:'data-tab="find" data-days="7" data-only="cold"'}) : '')
+    +     (flagN ? todo("소속 확인 요청", "", flagN, {attr:'data-tab="find" data-only="flag"'}) : '')
+    +   '</ul></div>'
+    + '</div>';
+
+  const aImg = box.querySelector(".aerial img");
+  if(aImg) aImg.addEventListener("error", () => aImg.closest(".aerial").classList.add("noimg"));
+  // 투입 예정자 명단 (협력사 계정은 자기 회사 것만 읽힌다)
+  await loadRoster();
+  if(seq !== dashSeq || lastAdmTab !== "dash") return;
+  const per = {};
+  ROSTER.forEach(x => {
+    const k = coKeyOf(x.company); if(!k) return;
+    const p = per[k] = per[k] || { name:x.company, total:0, done:0 };
+    p.total++; if(rosterHit(x)) p.done++;
+  });
+  const rows = Object.values(per).sort((a,b) => String(a.name).localeCompare(String(b.name)));
+  const missN = rows.reduce((a,p) => a + p.total - p.done, 0);
+  $("#dashMissN").innerHTML = (ROSTER.length ? missN : "—") + '<small>명</small>';
+  if(!ROSTER.length) $("#dashMissSub").textContent = "등록된 예정자 명단 없음";
+  $("#dashCoBars").innerHTML = rows.length
+    ? '<div class="coBars">' + rows.map(p => {
+        const d = Math.round(p.done / p.total * 100);
+        return '<div class="coBar"><span>'+esc(p.name)+'</span><div class="coTrack"><div class="coFill" style="width:'+d+'%"></div><div class="coFill miss" style="width:'+(100-d)+'%"></div></div><span class="coVal">'+p.done+' / '+p.total+'명</span></div>';
+      }).join("") + '</div><div class="coLegend"><span><i style="background:var(--signal)"></i>제출</span><span><i style="background:#f3b7bf"></i>미제출</span></div>'
+    : '<div class="dEmpty">투입 예정자 명단을 등록하면<br>협력사별로 몇 명이 냈는지 여기에 보여요.<br><button type="button" class="dBtn" data-tab="roster">예정자 명단 등록하기</button></div>';
+
+  // 가입 승인 대기 (원청만, 계정이 몇 개 안 되므로 한 번에 읽는다)
+  if(gc && fbEnabled() && authReady()){
+    try{
+      const db = await loadFirebase();
+      const snap = await db.collection("users").get();
+      let n = 0; snap.forEach(d => { if(!d.data().approved) n++; });
+      DASH_PENDING = n;
+    }catch(e){ DASH_PENDING = null; }
+    if(seq !== dashSeq) return;
+    const el = $("#dashPendN");
+    if(el){ el.textContent = DASH_PENDING === null ? "—" : DASH_PENDING; el.classList.toggle("zero", !DASH_PENDING); }
+    syncAdmSide(lastAdmTab);
+  }
+}
+$("#dashBody").addEventListener("click", e => {
+  const row = e.target.closest("tr[data-code]");
+  if(row){ const rec = submissions.find(x => docId(x) === row.dataset.code); if(rec) openSheetFor(rec, rec.name+" · "+rec.company); return; }
+  const b = e.target.closest("[data-tab],[data-act]"); if(!b) return;
+  if(b.dataset.act === "copy"){ $("#btnCopyLink2").click(); return; }
+  if(b.dataset.act === "reload"){ $("#btnReload").click(); return; }
+  dashGo(b.dataset.tab, +(b.dataset.days||0), b.dataset.only || "");
+});
 
 let admDate = ymd(new Date());
 $("#dPick").value = admDate;
@@ -7491,7 +7879,7 @@ async function loadCompanyList(){
   // 30분 안에 로그인해 두었으면 다시 로그인하지 않고 관리자 화면으로 (공용 태블릿은 제외)
   if(!isKiosk() && await restoreSession()){
     startSessionWatch();
-    await openAdm(lastAdmTab || "find");
+    await openAdm(lastAdmTab || "dash");
     showToast((isGC() ? "원청" : myCompany()) + " 계정으로 이어서 사용합니다");
   }
 })();
