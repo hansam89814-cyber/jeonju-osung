@@ -1,13 +1,12 @@
 {
-  "status": "none",
-  "checkedAt": "2026-12-07T12:27:43.924207+00:00",
-  "attemptedAt": "2026-12-07T12:27:33.815957+00:00",
+  "status": "unknown",
+  "checkedAt": "",
+  "attemptedAt": "2026-12-08T02:32:35.141905+00:00",
   "source": "KMA",
   "region": "전주",
   "regionCode": "L1061300",
   "location": "전북특별자치도 전주시 완산구 삼천동",
   "basis": "effective",
-  "recordCount": 33,
-  "targetRecordCount": 0,
-  "preliminary": false
+  "errorCode": "TIMEOUT",
+  "errorMessage": "제한 시간 안에 기상청 응답을 끝까지 받지 못했습니다."
 }
