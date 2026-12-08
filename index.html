@@ -1197,6 +1197,11 @@ body.admmode .brand:hover img{opacity:.8}
 .sideMark{font-weight:900;letter-spacing:3px;color:#ffffff40;font-size:1rem;white-space:nowrap}
 .ico{display:inline-grid;place-items:center;flex:none}.ico svg{width:19px;height:19px;display:block}
 
+/* ── 관리자 화면 바닥글 (Made by 오른쪽 아래) ── */
+.admFoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding:14px 2px 0;border-top:1px solid var(--line);font-size:.8rem;color:var(--steel)}
+.admFoot b{color:var(--ink)}
+@media (max-width:760px){ .admFoot > span:first-child{display:none} .admFoot > span:last-child{margin-left:auto} }
+
 /* ── 대시보드 ── */
 .dHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .dHead h2{margin:0 8px 0 0;font-size:1.3rem;font-weight:800;border-left:5px solid var(--signal);padding-left:12px;letter-spacing:-.02em}
@@ -1799,7 +1804,6 @@ body.admmode .brand:hover img{opacity:.8}
   </nav>
   <div class="sideFoot">
     <button type="button" id="sideClose">관리자 화면 닫기</button>
-    <span class="sideMade">Made by <b>한샘</b></span>
     <div class="sideMark">IPARK 현대산업개발</div>
   </div>
 </aside>
@@ -2019,6 +2023,7 @@ body.admmode .brand:hover img{opacity:.8}
     <div id="tplResult"></div>
   </div>
 </section>
+<div class="admFoot"><span>신규채용자 준수사항 통합관리시스템 · <span id="admFootSite">전주 오성대우 주택재건축 정비사업</span></span><span>Made by <b>한샘</b></span></div>
 </div>
 
 <div id="sheetWrap">
@@ -6608,6 +6613,7 @@ function syncAdmSide(tab){
   const setHead = side.querySelector('.sideNav > [data-grp="set"]');
   $("#sideHrSet").classList.toggle("hidden", !setHead || setHead.classList.contains("hidden"));
   $("#sideSiteName").textContent = SITE.name;
+  $("#admFootSite").textContent = SITE.name;
   const nRisk = submissions.filter(r => isRisk(r)).length;
   $("#navCareBadge").textContent = nRisk; $("#navCareBadge").classList.toggle("hidden", !nRisk);
   $("#navSetBadge").textContent = DASH_PENDING || ""; $("#navSetBadge").classList.toggle("hidden", !DASH_PENDING);
