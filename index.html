@@ -1270,6 +1270,66 @@ body.admmode .brand:hover img{opacity:.8}
 .dMore{display:block;margin:10px auto 0}
 @media (max-width:1100px){ .dGrid,.dGrid.bottom{grid-template-columns:1fr} }
 @media (max-width:760px){ .kpis{grid-template-columns:1fr 1fr} .kpi strong{font-size:1.5rem} .dHead h2{font-size:1.1rem} }
+
+/* ── 근로자 관리대장 · 검진 알림 ── */
+.lgSum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 12px}
+.lgSum div{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.lgSum span{display:block;font-size:.78rem;color:var(--steel)}
+.lgSum b{font-size:1.5rem;font-weight:800}.lgSum b small{font-size:.8rem;font-weight:600}.lgSum b.amber{color:var(--amber)}
+.lgFilters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.lgFilters label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--steel);flex:1 1 160px}
+.lgFilters label.lgChk{flex:0 0 auto;flex-direction:row;align-items:center;min-height:44px;font-size:.9rem;color:var(--ink)}
+.lgFilters input[type=search],.lgFilters select{min-height:44px}
+.lgWrap{overflow-x:auto;background:#fff;border:1.5px solid var(--line);border-radius:12px;margin-top:12px}
+.lgT{border-collapse:collapse;width:100%;min-width:1400px;font-size:.84rem}
+.lgT th{background:#F4F5F7;color:var(--steel);font-size:.76rem;text-align:left;padding:9px 8px;border-bottom:1.5px solid var(--line);white-space:nowrap;position:sticky;top:0}
+.lgT td{padding:8px;border-bottom:1px solid var(--line-2);white-space:nowrap;vertical-align:middle}
+.lgT tbody tr{cursor:pointer}.lgT tbody tr:hover{background:#FAFBFC}
+.lgT tr.out td{color:var(--mute)}
+.lgTag{font-size:.72rem;font-weight:800;background:var(--amber-8);color:#8A5300;border-radius:6px;padding:2px 7px}
+.lgSub{font-size:.72rem;color:var(--amber)}
+.lgRed{color:#A10015;font-weight:700}
+.lgMute{color:var(--mute);font-size:.8rem}
+.lgDue{font-weight:700}.lgDue.red{color:#A10015}.lgDue.amber{color:#8A5300;background:var(--amber-8);border-radius:6px;padding:2px 6px}
+.lgSt{font-size:.74rem;font-weight:800;border-radius:999px;padding:3px 9px}.lgSt.on{background:var(--go-8);color:#075C32}.lgSt.off{background:var(--line-2);color:var(--steel)}
+.lgEdit{min-height:34px;padding:0 12px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;font-weight:700;cursor:pointer}
+.lgPager{display:flex;gap:10px;align-items:center;justify-content:center;margin:12px 0}
+.lgPager button{min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:700}
+.lgDlg{position:fixed;inset:0;background:rgba(21,23,28,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.lgDlg.hidden{display:none}
+.lgBox{background:#fff;border-radius:16px;padding:20px;width:min(560px,100%);max-height:92vh;overflow:auto}
+.lgBox h3{margin:0 0 12px;font-size:1.05rem}
+.lgGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.lgGrid label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700}
+.lgGrid input,.lgGrid select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font:inherit}
+.lgHazHead{font-weight:800;margin:12px 0 6px}.lgHazHead small{font-weight:500;color:var(--steel)}
+.lgHaz{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.lgHaz label{display:flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.88rem}
+.lgHaz label small{color:var(--mute);margin-left:auto}
+.lgDzRow{display:flex;gap:6px;flex-wrap:wrap}.lgDzRow select,.lgDzRow input{flex:1 1 180px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font:inherit}
+.lgDzRow input.hidden{display:none}.lgDzRow .btn{min-height:44px}
+.lgDzList{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lgChip{display:inline-flex;align-items:center;gap:4px;background:var(--signal-8);color:#A10015;font-weight:700;font-size:.85rem;border-radius:999px;padding:4px 6px 4px 12px}
+.lgChip button{border:0;background:none;color:#A10015;min-width:28px;min-height:28px;cursor:pointer;font-weight:800}
+.lgBtns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.lgBtns button{min-height:48px;padding:0 20px;border-radius:10px;font-weight:800}
+#lgDlgSave{background:var(--signal);border-color:var(--signal);color:#fff}
+.exWrap{margin:14px 0}
+.exCols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.exCol{border:1.5px solid var(--line);border-radius:12px;padding:12px;border-top-width:4px}
+.exCol.over{border-top-color:var(--signal)}.exCol.soon{border-top-color:var(--amber)}.exCol.chk{border-top-color:var(--steel)}
+.exHead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.exHead h3{margin:0;font-size:.95rem}.exHead b{font-size:1.3rem}.exHead b small{font-size:.75rem}
+.exCard{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;display:flex;flex-direction:column;gap:4px}
+.exCard.over{background:var(--signal-8);border-color:#F0B4BC}.exCard.soon{background:var(--amber-8);border-color:#F2D49A}
+.exTop{display:flex;justify-content:space-between}.exTop span{font-size:.78rem;font-weight:800}
+.exMeta{font-size:.78rem;color:var(--steel)}.exDate{font-size:.82rem}
+.exOk{font-size:.76rem;font-weight:700;color:#075C32}
+.exBtns{display:flex;gap:6px;margin-top:4px}
+.exBtns button{flex:1;min-height:38px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.exBtns button.ink{background:var(--ink);border-color:var(--ink);color:#fff}.exBtns button.go{background:var(--go);border-color:var(--go);color:#fff}
+.exNone{font-size:.85rem;color:var(--mute);padding:6px 0}
+.exMore{width:100%;min-height:38px;border-radius:8px;border:1.5px dashed var(--line);background:#fff;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1797,6 +1857,7 @@ body.admmode .brand:hover img{opacity:.8}
     <button type="button" data-tab="risk" data-grp="care"><span class="ico" data-ico="alert"></span>관리 대상<b class="navBadge hidden" id="navCareBadge"></b></button>
     <div class="sideSub hidden" data-sub="care"><button type="button" data-tab="risk">취약 근로자</button><button type="button" data-tab="dup">중복 제출 의심</button></div>
     <button type="button" data-tab="roster"><span class="ico" data-ico="clip"></span>투입 예정자 명단</button>
+    <button type="button" data-tab="ledger"><span class="ico" data-ico="users"></span>근로자 관리대장</button>
     <button type="button" data-tab="print"><span class="ico" data-ico="print"></span>서류 출력·PDF</button>
     <hr id="sideHrSet">
     <button type="button" data-tab="co" data-grp="set"><span class="ico" data-ico="check"></span>승인·협력사 관리<b class="navBadge hidden" id="navSetBadge"></b></button>
@@ -1820,6 +1881,7 @@ body.admmode .brand:hover img{opacity:.8}
     <button type="button" id="tabRisk" aria-pressed="false">취약</button>
     <button type="button" id="tabDup" aria-pressed="false">중복</button>
     <button type="button" id="tabRoster" aria-pressed="false">예정자</button>
+    <button type="button" id="tabLedger" aria-pressed="false">관리대장</button>
     <button type="button" id="tabPrint" aria-pressed="false">출력</button>
     <button type="button" id="tabMore" class="more" aria-pressed="false" aria-expanded="false">⚙ 관리</button>
   </div>
@@ -1883,7 +1945,37 @@ body.admmode .brand:hover img{opacity:.8}
     <div id="dupGroups"></div>
   </div>
 
-  <div id="admRoster" class="hidden">
+  <div id="admLedger" class="hidden">
+  <p class="note info">서류를 제출하면 <b>자동으로 한 줄</b> 등록됩니다. 같은 사람(이름+생년월일)이라도 <b>업체가 다르면 새 줄</b>이 생기고, 이전 업체 줄은 "퇴사(업체 이동)"가 됩니다. 고령근로자는 만 65세 이상입니다. <b>[입력]</b>에서 배치전 검진일·유해인자·상태를 넣으면 배치 후 검진 알림이 대시보드에 뜹니다.</p>
+  <div class="lgSum" id="lgSum"></div>
+  <div class="card lgFilters">
+    <label>이름·생년월일·전화 뒷자리<input type="search" id="lgQ" placeholder="예) 홍길동, 590312"></label>
+    <label>업체<select id="lgCo"><option value="">전체 업체</option></select></label>
+    <label>상태<select id="lgSt"><option value="on">재직</option><option value="out">퇴사</option><option value="all">전체</option></select></label>
+    <label class="lgChk"><input type="checkbox" id="lgSenior"> 고령만</label>
+    <button type="button" class="btn" id="lgCsv">엑셀(CSV) 내려받기</button>
+  </div>
+  <div id="ledgerBody"></div>
+  <div class="lgDlg hidden" id="lgDlg" role="dialog" aria-modal="true" aria-labelledby="lgDlgTitle">
+    <div class="lgBox">
+      <h3 id="lgDlgTitle">관리대장 입력</h3>
+      <div class="lgGrid">
+        <label>배치전 검진일<input type="date" id="lgPre"></label>
+        <label>최근 특수(배치 후) 검진일<input type="date" id="lgLast"></label>
+        <label>상태<select id="lgStatus"><option value="on">재직</option><option value="out">퇴사</option></select></label>
+        <label>공종<select id="lgTrade"></select></label>
+      </div>
+      <div class="lgHazHead">질환 <small>드롭다운에서 골라 [추가] · 여러 개 가능</small></div>
+      <div class="lgDzRow"><select id="lgDzSel"></select><input type="text" id="lgDzEtc" placeholder="목록에 없으면 직접 입력"><button type="button" class="btn" id="lgDzAdd">추가</button></div>
+      <div class="lgDzList" id="lgDzList"></div>
+      <p class="lgMute" id="lgFitPre"></p>
+      <div class="lgHazHead">유해인자 <small>공종에 맞게 자동 체크 · 가장 빠른 시기로 알림 (첫 검진·주기)</small></div>
+      <div class="lgHaz" id="lgHaz"></div>
+      <div class="lgBtns"><button type="button" class="btn" id="lgDlgClose">닫기</button><button type="button" class="btn primary" id="lgDlgSave">저장</button></div>
+    </div>
+  </div>
+</div>
+<div id="admRoster" class="hidden">
     <p class="note info">투입 예정자 <b>이름을 미리 등록</b>해 두면, 제출된 서류와 자동으로 맞춰
       <b>아직 안 낸 사람</b>이 바로 보입니다. 미제출자에게 안내문을 다시 보내세요.</p>
     <div class="card">
@@ -6248,7 +6340,7 @@ function tryPw(){
     $("#pwErr").classList.add("on");
   }
 }
-const ADM_TITLE = { dash:"대시보드", find:"근로자 찾기", today:"날짜별 제출", risk:"취약 근로자", dup:"중복 의심", roster:"투입 예정자", print:"일괄 출력", co:"협력사 등록", acct:"계정 관리", tpl:"설정" };
+const ADM_TITLE = { dash:"대시보드", find:"근로자 찾기", today:"날짜별 제출", risk:"취약 근로자", dup:"중복 의심", roster:"투입 예정자", ledger:"근로자 관리대장", print:"일괄 출력", co:"협력사 등록", acct:"계정 관리", tpl:"설정" };
 async function openAdm(tab){
   lastAdmTab = tab || "today";
   await ensureSubmissionsLoaded();   // 여기서 처음으로 목록을 받아 온다
@@ -6532,7 +6624,7 @@ function ymd(iso){ const d = new Date(iso); return d.getFullYear()+"-"+String(d.
 function recDate(r){ return (r && r.dateKey) ? r.dateKey : ymd(r.submittedAt); }
 function setAdmTab(tab){
   lastAdmTab = tab;
-  ["dash","find","today","risk","dup","roster","print","co","acct","tpl"].forEach(t => {
+  ["dash","find","today","risk","dup","roster","ledger","print","co","acct","tpl"].forEach(t => {
     $("#tab"+t[0].toUpperCase()+t.slice(1)).setAttribute("aria-pressed", String(t===tab));
     $("#adm"+t[0].toUpperCase()+t.slice(1)).classList.toggle("hidden", t!==tab);
   });
@@ -6543,6 +6635,7 @@ function setAdmTab(tab){
   if(tab==="find") renderFind();
   if(tab==="print") renderPrintTab();
   if(tab==="roster") renderRoster();
+  if(tab==="ledger") renderLedger();
   if(tab==="dup") renderDup();
   if(tab==="co") loadCompaniesAdmin();
   if(tab==="acct") renderAccounts();
@@ -7901,6 +7994,282 @@ async function loadCompanyList(){
     showToast((isGC() ? "원청" : myCompany()) + " 계정으로 이어서 사용합니다");
   }
 })();
+
+/* ══════════════════════════════════════════════════════════════
+   근로자 관리대장 · 배치 후 검진 알림  (1단계)
+   ──────────────────────────────────────────────────────────────
+   · 서류를 제출하면 관리대장에 자동으로 한 줄 생긴다.
+     같은 사람(이름+생년월일)이라도 업체가 다르면 새 줄.
+     다른 업체로 다시 들어오면 이전 업체 줄은 "퇴사(업체 이동)".
+   · 관리자가 넣는 값(배치전 검진일·유해인자·최근 특수검진일·상태)은
+     기록의 ledger 칸에 저장한다 (records 문서 그대로, 규칙 변경 없음).
+   · 검진 예정일 = 최근 특수검진일 + 주기, 없으면 배치전 검진일 + 첫 검진 시기
+     (산업안전보건법 시행규칙 별표 23)
+   · 보통인부는 관리대장에만 올리고 검진 알림에서는 뺀다.
+   공종별 유해인자는 LEDGER_TRADE_HAZ, 시기는 HAZ_RULE 을 고치면 된다. ══ */
+const LEDGER_BASE_HAZ = ["소음","분진","자외선"];
+const LEDGER_TRADE_HAZ = {
+  "철근":["용접흄"], "형틀목공":["나무 분진"], "콘크리트타설":["진동"], "철골":["용접흄","망간"],
+  "비계·가설":[], "미장·방수":["유기용제","이소시아네이트"], "조적":[], "타일·석공":["유기용제"],
+  "도장":["유기용제"], "전기":[], "기계설비":["용접흄"], "소방":["용접흄"], "창호·유리":[],
+  "토공·굴착":[], "건설기계 운전":["진동"], "신호수":[], "해체":[], "기타":[]
+};
+Object.assign(LEDGER_TRADE_HAZ, {
+  "흙막이":[], "파일·기초":["진동"], "용접":["용접흄","망간"], "미장":[], "방수":["유기용제","이소시아네이트"],
+  "수장·내장(경량·석고)":[], "금속·잡철":["용접흄"], "지붕·판넬":[], "통신":[], "엘리베이터":["용접흄"],
+  "조경":[], "포장(아스콘)":[], "할석·코어":[], "크레인·양중":[]
+});
+/* 관리대장 [입력]의 공종 드롭다운 (근로자 화면 공종 + 건설현장 공종) */
+const LEDGER_TRADES = ["토공·굴착","흙막이","파일·기초","철근","형틀목공","콘크리트타설","철골","용접","비계·가설",
+  "조적","미장","방수","미장·방수","타일·석공","도장","수장·내장(경량·석고)","창호·유리","금속·잡철","지붕·판넬",
+  "전기","통신","기계설비","소방","엘리베이터","조경","포장(아스콘)","해체","할석·코어","건설기계 운전",
+  "크레인·양중","신호수","보통인부","기타"];
+/* 관리대장 [입력]의 질환 드롭다운 */
+const LEDGER_DZ = ["고혈압","당뇨","고지혈증(이상지질혈증)","심혈관계질환(협심증·심근경색)","부정맥","뇌혈관질환(뇌졸중)",
+  "간질환","신장질환","호흡기질환(천식·COPD)","결핵","갑상선질환","빈혈","근골격계질환(허리·관절)","디스크(목·허리)",
+  "뇌전증","정신건강(우울·불면 등)","난청","시력 저하","피부질환","암(치료 중·이력)"];
+const LEDGER_NO_ALERT = ["보통인부"];
+const LEDGER_HAZ_ALL = ["소음","분진","자외선","나무 분진","석면","용접흄","망간","유기용제","이소시아네이트","진동","야간작업"];
+/* [배치 후 첫 검진(개월), 이후 주기(개월)] — 적히지 않은 유해인자는 [6, 12] */
+const HAZ_RULE = { "소음":[12,24], "분진":[12,24], "나무 분진":[12,24], "석면":[12,12] };
+const hazRule = h => HAZ_RULE[h] || [6,12];
+
+const LG = { q:"", co:"", st:"on", senior:false, page:0, PER:100 };
+function lgToday(){ return ymd(new Date().toISOString()); }
+function lgAddMonths(d, m){
+  const t = new Date(d + "T00:00:00"); if(isNaN(t)) return "";
+  const day = t.getDate(); t.setDate(1); t.setMonth(t.getMonth() + m);
+  const last = new Date(t.getFullYear(), t.getMonth()+1, 0).getDate(); t.setDate(Math.min(day, last));
+  return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+}
+function lgDays(a, b){ return Math.round((new Date(a+"T00:00:00") - new Date(b+"T00:00:00")) / 86400000); }
+function lgBirthTxt(b){
+  const d = String(b||"").replace(/[^0-9]/g,""); if(d.length < 6) return b || "";
+  const yy = +d.slice(0,2), cy = new Date().getFullYear() % 100;
+  return (yy > cy ? "19" : "20") + d.slice(0,2) + "-" + d.slice(2,4) + "-" + d.slice(4,6);
+}
+function lgPersonKey(r){ return String(r.name||"").replace(/\s+/g,"") + "|" + String(r.birth||"").replace(/[^0-9]/g,""); }
+function lgTradeHaz(trade){ return LEDGER_NO_ALERT.includes(trade) ? [] : LEDGER_BASE_HAZ.concat(LEDGER_TRADE_HAZ[trade] || []); }
+
+/* 제출 기록 → 관리대장 줄 */
+function buildLedger(){
+  const groups = {};
+  (submissions || []).forEach(r => {
+    if(!r || !r.name) return;
+    const k = lgPersonKey(r) + "|" + coKeyOf(r.company);
+    (groups[k] = groups[k] || []).push(r);
+  });
+  const rows = Object.values(groups).map(list => {
+    list.sort((a,b) => String(a.submittedAt).localeCompare(String(b.submittedAt)));
+    const main = list[list.length-1];
+    const withL = list.slice().reverse().find(x => x.ledger) || main;   // 관리자가 넣은 값이 있는 기록
+    const L = withL.ledger || {};
+    return { rec: main, lrec: withL, L, person: lgPersonKey(main), first: recDate(list[0]), last: main.submittedAt || "" };
+  });
+  // 같은 사람이 다른 업체로 다시 들어오면 이전 업체 줄은 업체 이동으로 본다
+  const byPerson = {};
+  rows.forEach(x => (byPerson[x.person] = byPerson[x.person] || []).push(x));
+  Object.values(byPerson).forEach(g => {
+    g.sort((a,b) => String(a.last).localeCompare(String(b.last)));
+    g.forEach((x,i) => { x.others = g.length - 1; x.moved = i < g.length - 1; });
+  });
+  rows.forEach(x => {
+    const r = x.rec, L = x.L;
+    x.age = ageOf(r);
+    x.senior = x.age != null && x.age >= SENIOR_AGE;
+    x.out = x.moved || L.status === "out";
+    x.stTxt = L.status === "out" ? "퇴사" : x.moved ? "퇴사 (업체 이동)" : "재직";
+    x.trade = L.trade || r.trade || "";
+    x.dz = Array.isArray(L.dz) ? L.dz : ((r.hasDisease === "유" || r.hasDisease === "있음" || (r.diseases||[]).length) ? ((r.diseases||[]).length ? r.diseases.slice() : ["있음"]) : []);
+    x.noAlert = LEDGER_NO_ALERT.includes(x.trade);
+    x.haz = Array.isArray(L.haz) ? L.haz : lgTradeHaz(x.trade);
+    x.due = ""; x.dueWhy = "";
+    if(!x.noAlert && x.haz.length){
+      const first = Math.min.apply(null, x.haz.map(h => hazRule(h)[0]));
+      const cyc = Math.min.apply(null, x.haz.map(h => hazRule(h)[1]));
+      if(L.lastExam){ x.due = lgAddMonths(L.lastExam, cyc); x.dueWhy = "주기 " + cyc + "개월"; }
+      else if(L.preDate){ x.due = lgAddMonths(L.preDate, first); x.dueWhy = "첫 검진 " + first + "개월"; }
+    }
+    x.d = x.due ? lgDays(x.due, lgToday()) : null;
+    x.confirmed = !!(x.due && L.confirmAt && L.confirmAt >= lgShiftDays(x.due, -14));
+  });
+  rows.sort((a,b) => String(b.first).localeCompare(String(a.first)) || String(b.last).localeCompare(String(a.last)));
+  return rows;
+}
+function lgShiftDays(d, n){ const t = new Date(d+"T00:00:00"); t.setDate(t.getDate()+n); return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); }
+
+/* ── 관리대장 화면 ─────────────────────────────────────── */
+function renderLedger(){
+  const box = $("#ledgerBody"); if(!box) return;
+  const all = buildLedger();
+  const coSel = $("#lgCo");
+  if(coSel && !coSel.dataset.filled){
+    const cos = Array.from(new Set(all.map(x => x.rec.company).filter(Boolean))).sort();
+    coSel.innerHTML = '<option value="">전체 업체</option>' + cos.map(c => '<option>'+esc(c)+'</option>').join("");
+    coSel.dataset.filled = "1"; coSel.value = LG.co;
+  }
+  const q = LG.q.replace(/\s+/g,"");
+  const list = all.filter(x =>
+    (!LG.co || x.rec.company === LG.co) &&
+    (LG.st === "all" || (LG.st === "on" ? !x.out : x.out)) &&
+    (!LG.senior || x.senior) &&
+    (!q || String(x.rec.name||"").replace(/\s+/g,"").includes(q) || String(x.rec.birth||"").includes(q) || String(x.rec.phone||"").replace(/[^0-9]/g,"").endsWith(q)));
+  const on = all.filter(x => !x.out);
+  const ym = lgToday().slice(0,7);
+  $("#lgSum").innerHTML =
+    '<div><span>전체 등록</span><b>'+all.length.toLocaleString()+'<small> 줄</small></b></div>' +
+    '<div><span>재직</span><b>'+on.length.toLocaleString()+'<small> 명</small></b></div>' +
+    '<div><span>고령 (만 '+SENIOR_AGE+'세↑, 재직)</span><b class="amber">'+on.filter(x => x.senior).length+'<small> 명</small></b></div>' +
+    '<div><span>배치전 검진일 미입력 (재직)</span><b>'+on.filter(x => !x.noAlert && !x.L.preDate && !x.L.lastExam).length+'<small> 명</small></b></div>' +
+    '<div><span>이번 달 신규</span><b>'+all.filter(x => String(x.first).startsWith(ym)).length+'<small> 줄</small></b></div>';
+  const pages = Math.max(1, Math.ceil(list.length / LG.PER));
+  if(LG.page >= pages) LG.page = pages - 1;
+  const shown = list.slice(LG.page*LG.PER, (LG.page+1)*LG.PER);
+  const dueCell = x => {
+    if(x.noAlert) return '<span class="lgMute">알림 제외 (보통인부)</span>';
+    if(!x.due) return '<span class="lgMute">배치전 검진일 입력 필요</span>';
+    const cls = x.d < 0 ? "red" : x.d <= 14 ? "amber" : "";
+    const tag = x.d < 0 ? (-x.d)+"일 지남" : x.d <= 14 ? "D-"+x.d : x.dueWhy;
+    return '<span class="lgDue '+cls+'">'+x.due+' · '+tag+'</span>';
+  };
+  box.innerHTML = list.length ? (
+    '<div class="lgWrap"><table class="lgT"><thead><tr><th>번호</th><th>구분</th><th>소속</th><th>공종</th><th>성명</th><th>성별</th><th>연령</th><th>생년월일</th><th>연락처</th><th>국적</th><th>질환</th><th>기초교육</th><th>투입일</th><th>배치전 검진</th><th>다음 검진 예정</th><th>상태</th><th></th></tr></thead><tbody>' +
+    shown.map((x,i) => {
+      const r = x.rec, L = x.L;
+      const dz = x.dz.length ? x.dz.join(", ") : "없음";
+      return '<tr class="'+(x.out ? "out" : "")+'" data-lg="'+esc(docId(r))+'">' +
+        '<td>'+(list.length - LG.page*LG.PER - i)+'</td>' +
+        '<td>'+(x.senior ? '<span class="lgTag">고령</span>' : '')+'</td>' +
+        '<td>'+esc(r.company||"")+'</td><td>'+esc(x.trade)+'</td>' +
+        '<td><b>'+esc(r.name||"")+'</b>'+(x.others ? '<div class="lgSub">다른 업체 기록 '+x.others+'건</div>' : '')+'</td>' +
+        '<td>'+esc(r.gender||"")+'</td><td>'+(x.age ?? "")+'</td><td>'+esc(lgBirthTxt(r.birth))+'</td>' +
+        '<td>'+esc(r.phone||"")+'</td><td>'+esc(r.nation||"")+'</td>' +
+        '<td'+(dz !== "없음" ? ' class="lgRed"' : '')+'>'+esc(dz)+'</td>' +
+        '<td>'+esc(r.eduDate||"")+'</td><td>'+esc(x.first||"")+'</td>' +
+        '<td>'+(L.preDate ? esc(L.preDate)+(r.fitPre ? ' · '+esc(r.fitPre) : '') : (r.fitPre ? esc(r.fitPre) : '<span class="lgMute">-</span>'))+'</td>' +
+        '<td>'+dueCell(x)+'</td>' +
+        '<td><span class="lgSt '+(x.out ? "off" : "on")+'">'+x.stTxt+'</span></td>' +
+        '<td><button type="button" class="lgEdit" data-lgedit="'+esc(docId(r))+'">입력</button></td></tr>';
+    }).join("") + '</tbody></table></div>' +
+    (pages > 1 ? '<div class="lgPager"><button type="button" data-lgpg="-1"'+(LG.page ? '' : ' disabled')+'>이전</button><span>'+(LG.page+1)+' / '+pages+' 쪽 · '+list.length.toLocaleString()+'줄</span><button type="button" data-lgpg="1"'+(LG.page < pages-1 ? '' : ' disabled')+'>다음</button></div>' : '')
+  ) : '<div class="dEmpty">조건에 맞는 근로자가 없습니다.</div>';
+}
+
+/* ── 관리자 입력 창 (배치전 검진일 · 유해인자 · 최근 특수검진일 · 상태) ── */
+function lgFind(id){ return buildLedger().find(x => docId(x.rec) === id); }
+function openLedgerEdit(id){
+  const x = lgFind(id); if(!x) return;
+  const r = x.rec, L = x.L;
+  const dlg = $("#lgDlg");
+  $("#lgDlgTitle").textContent = (r.name||"") + " · " + (r.company||"");
+  const ts = $("#lgTrade"), tl = LEDGER_TRADES.includes(x.trade) || !x.trade ? LEDGER_TRADES : [x.trade].concat(LEDGER_TRADES);
+  ts.innerHTML = '<option value="">선택하세요</option>' + tl.map(t => '<option'+(t === x.trade ? ' selected' : '')+'>'+esc(t)+'</option>').join("");
+  $("#lgDzSel").innerHTML = '<option value="">질환 선택</option>' + LEDGER_DZ.map(d => '<option>'+esc(d)+'</option>').join("") + '<option value="__etc">기타 (직접 입력)</option>';
+  $("#lgDzEtc").value = ""; $("#lgDzEtc").classList.add("hidden");
+  LGDZ = x.dz.filter(d => d !== "있음"); lgDrawDz();
+  $("#lgPre").value = L.preDate || "";
+  $("#lgLast").value = L.lastExam || "";
+  $("#lgStatus").value = L.status === "out" ? "out" : "on";
+  $("#lgFitPre").textContent = r.fitPre ? "근로자가 적은 배치전 판정: " + r.fitPre : "";
+  lgDrawHaz(x.haz, x.noAlert);
+  dlg.dataset.id = id;
+  dlg.classList.remove("hidden");
+}
+let LGDZ = [];
+function lgDrawDz(){
+  $("#lgDzList").innerHTML = LGDZ.length ? LGDZ.map((d,i) => '<span class="lgChip">'+esc(d)+'<button type="button" data-dzdel="'+i+'" aria-label="'+esc(d)+' 빼기">✕</button></span>').join("") : '<span class="lgMute">없음</span>';
+}
+function lgDrawHaz(hz, noAlert){
+  $("#lgHaz").innerHTML = (noAlert ? '<p class="lgMute" style="margin:0 0 6px;grid-column:1/-1">보통인부는 검진 알림에서 뺍니다. 공종이 바뀌면 유해인자를 체크해 주세요.</p>' : '') +
+    LEDGER_HAZ_ALL.map(h => '<label><input type="checkbox" value="'+esc(h)+'"'+(hz.includes(h) ? ' checked' : '')+'> '+esc(h)+' <small>'+hazRule(h)[0]+'·'+hazRule(h)[1]+'개월</small></label>').join("");
+}
+async function saveLedger(id, patch, msg){
+  const x = lgFind(id); if(!x) return false;
+  const rec = submissions.find(s => docId(s) === docId(x.lrec)) || x.rec;
+  const backup = rec.ledger;
+  rec.ledger = Object.assign({}, rec.ledger || x.L || {}, patch, { by: (typeof myName === "function" ? myName() : ""), at: new Date().toISOString() });
+  const res = await Store.saveRecord(rec, submissions);
+  if(!res || !res.ok){ rec.ledger = backup; alert("저장하지 못했습니다.\n\n" + ((res && res.message) || "알 수 없는 오류")); return false; }
+  if(msg) showToast(msg);
+  return true;
+}
+
+/* ── 대시보드 검진 알림 ───────────────────────────────────── */
+function renderExamAlerts(){
+  const body = $("#dashBody"); if(!body) return;
+  let el = $("#dashExam");
+  if(!el){ el = document.createElement("div"); el.id = "dashExam"; const k = body.querySelector(".kpis"); if(k) k.after(el); else body.appendChild(el); }
+  const rows = buildLedger().filter(x => !x.out && x.due);
+  const over = rows.filter(x => x.d < 0).sort((a,b) => a.d - b.d);
+  const soon = rows.filter(x => x.d >= 0 && x.d <= 3).sort((a,b) => a.d - b.d);
+  const chk  = rows.filter(x => x.d > 3 && x.d <= 14 && !x.confirmed).sort((a,b) => a.d - b.d);
+  const card = (x, kind) => {
+    const r = x.rec, id = esc(docId(r));
+    const tag = x.d < 0 ? (-x.d)+"일 지남" : "D-"+x.d;
+    const btns = kind === "chk"
+      ? '<button type="button" class="go" data-ex="on" data-id="'+id+'">근무 중</button><button type="button" data-ex="out" data-id="'+id+'">퇴사</button>'
+      : '<button type="button" class="ink" data-ex="edit" data-id="'+id+'">결과 등록</button>' + (kind === "over" ? '<button type="button" data-ex="out" data-id="'+id+'">퇴사</button>' : '');
+    return '<div class="exCard '+kind+'"><div class="exTop"><b>'+esc(r.name||"")+'</b><span>'+tag+'</span></div>' +
+      '<div class="exMeta">'+esc(r.company||"")+' · '+esc(x.trade)+' · '+esc(x.haz.join(", "))+'</div>' +
+      '<div class="exDate">예정 <b>'+x.due+'</b> ('+esc(x.dueWhy)+')</div>' +
+      (kind === "soon" && x.confirmed ? '<div class="exOk">근무 확인 완료</div>' : '') +
+      '<div class="exBtns">'+btns+'</div></div>';
+  };
+  const col = (kind, title, list) => '<section class="exCol '+kind+'"><div class="exHead"><h3>'+title+'</h3><b>'+list.length+'<small> 명</small></b></div>' +
+    (list.length ? list.slice(0, 6).map(x => card(x, kind)).join("") + (list.length > 6 ? '<button type="button" class="exMore" data-tab="ledger">'+(list.length-6)+'명 더 보기 (관리대장)</button>' : '') : '<div class="exNone">없음</div>') + '</section>';
+  el.innerHTML = '<div class="dCard exWrap"><div class="dCardHead"><h3>배치 후 검진 알림</h3><span>배치전 검진일 + 공종별 시기 · 보통인부 제외</span></div>' +
+    '<div class="exCols">' + col("over","기한 지남",over) + col("soon","검진 예정 · D-3",soon) + col("chk","근무 확인 필요 · D-14",chk) + '</div></div>';
+}
+
+/* ── 연결 ─────────────────────────────────────────────── */
+(function(){
+  const _rd = renderDash;
+  renderDash = function(){ const out = _rd.apply(this, arguments); try{ renderExamAlerts(); }catch(e){ console.warn("검진 알림", e); } return out; };
+  $("#tabLedger").addEventListener("click", () => setAdmTab("ledger"));
+  const rerender = () => { LG.page = 0; renderLedger(); };
+  $("#lgQ").addEventListener("input", e => { LG.q = e.target.value.trim(); rerender(); });
+  $("#lgCo").addEventListener("change", e => { LG.co = e.target.value; rerender(); });
+  $("#lgSt").addEventListener("change", e => { LG.st = e.target.value; rerender(); });
+  $("#lgSenior").addEventListener("change", e => { LG.senior = e.target.checked; rerender(); });
+  $("#ledgerBody").addEventListener("click", e => {
+    const pg = e.target.closest("[data-lgpg]"); if(pg){ LG.page += +pg.dataset.lgpg; renderLedger(); window.scrollTo(0,0); return; }
+    const ed = e.target.closest("[data-lgedit]"); if(ed){ openLedgerEdit(ed.dataset.lgedit); return; }
+    const row = e.target.closest("tr[data-lg]");
+    if(row){ const rec = submissions.find(s => docId(s) === row.dataset.lg); if(rec) openSheetFor(rec, rec.name+" · "+rec.company); }
+  });
+  $("#lgDlgClose").addEventListener("click", () => $("#lgDlg").classList.add("hidden"));
+  $("#lgTrade").addEventListener("change", e => { const t = e.target.value; lgDrawHaz(lgTradeHaz(t), LEDGER_NO_ALERT.includes(t)); });
+  $("#lgDzSel").addEventListener("change", e => { $("#lgDzEtc").classList.toggle("hidden", e.target.value !== "__etc"); if(e.target.value === "__etc") $("#lgDzEtc").focus(); });
+  $("#lgDzAdd").addEventListener("click", () => {
+    const v = $("#lgDzSel").value === "__etc" ? $("#lgDzEtc").value.trim() : $("#lgDzSel").value;
+    if(!v) return; if(!LGDZ.includes(v)) LGDZ.push(v);
+    $("#lgDzSel").value = ""; $("#lgDzEtc").value = ""; $("#lgDzEtc").classList.add("hidden"); lgDrawDz();
+  });
+  $("#lgDzList").addEventListener("click", e => { const b = e.target.closest("[data-dzdel]"); if(!b) return; LGDZ.splice(+b.dataset.dzdel, 1); lgDrawDz(); });
+  $("#lgDlgSave").addEventListener("click", async () => {
+    const dlg = $("#lgDlg"), id = dlg.dataset.id;
+    const haz = Array.from(document.querySelectorAll("#lgHaz input:checked")).map(i => i.value);
+    const ok = await saveLedger(id, { preDate: $("#lgPre").value || "", lastExam: $("#lgLast").value || "", status: $("#lgStatus").value, haz, trade: $("#lgTrade").value, dz: LGDZ.slice() }, "관리대장에 저장했습니다");
+    if(ok){ dlg.classList.add("hidden"); renderLedger(); if(lastAdmTab === "dash") renderExamAlerts(); }
+  });
+  $("#lgCsv").addEventListener("click", () => {
+    const head = ["번호","구분","소속","공종","성명","성별","연령","생년월일","연락처","국적","질환","기초교육이수일","투입일","배치전 검진일","배치전 판정","유해인자","최근 특수검진일","다음 검진 예정","상태"];
+    const rows = buildLedger();
+    const q = v => { v = String(v ?? ""); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
+    const lines = [head].concat(rows.map((x,i) => { const r = x.rec, L = x.L; return [rows.length-i, x.senior ? "고령" : "", r.company, x.trade, r.name, r.gender, x.age ?? "", lgBirthTxt(r.birth), r.phone, r.nation, x.dz.join("/") || "없음", r.eduDate, x.first, L.preDate || "", r.fitPre || "", x.noAlert ? "알림 제외" : x.haz.join("/"), L.lastExam || "", x.due, x.stTxt]; }));
+    const blob = new Blob(["﻿" + lines.map(l => l.map(q).join(",")).join("\r\n")], { type:"text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "근로자관리대장_" + lgToday() + ".csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  $("#dashBody").addEventListener("click", async e => {
+    const b = e.target.closest("[data-ex]"); if(!b) return;
+    const id = b.dataset.id, act = b.dataset.ex;
+    if(act === "edit"){ openLedgerEdit(id); return; }
+    if(act === "on"){ if(await saveLedger(id, { confirmAt: lgToday() }, "근무 중으로 확인했습니다")) renderExamAlerts(); return; }
+    if(act === "out"){ const x = lgFind(id); if(!x || !confirm((x.rec.name||"") + " 님을 퇴사로 표시할까요?\n검진 알림에서 빠집니다.")) return;
+      if(await saveLedger(id, { status:"out" }, "퇴사로 표시했습니다")) renderExamAlerts(); }
+  });
+})();
+
 </script>
 </body>
 </html>
