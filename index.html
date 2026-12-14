@@ -1313,7 +1313,8 @@ body.admmode .brand:hover img{opacity:.8}
 .lgChip button{border:0;background:none;color:#A10015;min-width:28px;min-height:28px;cursor:pointer;font-weight:800}
 .lgBtns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .lgBtns button{min-height:48px;padding:0 20px;border-radius:10px;font-weight:800}
-#lgDlgSave{background:var(--signal);border-color:var(--signal);color:#fff}
+#lgDlgSave,#ubSave{background:var(--signal);border-color:var(--signal);color:#fff}
+#ubSave:disabled{opacity:.45;cursor:default}
 .exWrap{margin:14px 0}
 .exCols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .exCol{border:1.5px solid var(--line);border-radius:12px;padding:12px;border-top-width:4px}
@@ -1329,6 +1330,26 @@ body.admmode .brand:hover img{opacity:.8}
 .exBtns button{flex:1;min-height:38px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
 .exBtns button.ink{background:var(--ink);border-color:var(--ink);color:#fff}.exBtns button.go{background:var(--go);border-color:var(--go);color:#fff}
 .exNone{font-size:.85rem;color:var(--mute);padding:6px 0}
+/* ── 유비오맥파(혈관건강도) 결과지 ── */
+.lgUb{min-height:32px;padding:0 10px;border-radius:8px;border:1.5px solid #9FD3B5;background:var(--go-8);color:#075C32;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
+.lgGen{color:#075C32;font-weight:700}
+.ubRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:6px}
+.ubRow .ubInfo{flex:1 1 200px;font-size:.88rem}
+.ubRow .btn{min-height:40px}
+.ubDrop{border:2px dashed var(--line);border-radius:12px;padding:22px 14px;text-align:center;color:var(--steel);cursor:pointer;background:#FAFBFC}
+.ubDrop.on{border-color:var(--signal);background:var(--signal-8);color:var(--ink)}
+.ubDrop b{display:block;color:var(--ink);font-size:1rem;margin-bottom:4px}
+.ubRule{font-size:.8rem;color:var(--steel);margin:8px 0 0}
+.ubRule code{background:var(--line-2);border-radius:6px;padding:1px 6px;color:var(--ink)}
+.ubList{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.ubItem{display:grid;grid-template-columns:1fr auto;gap:4px 10px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font-size:.85rem}
+.ubItem.ok{border-color:#9FD3B5;background:#F4FBF7}.ubItem.bad{border-color:#F0B4BC;background:var(--signal-8)}.ubItem.ask{border-color:#F2D49A;background:var(--amber-8)}
+.ubItem .ubFn{font-weight:700;word-break:break-all}
+.ubItem .ubSt{font-size:.78rem;font-weight:800;white-space:nowrap}
+.ubItem .ubTo{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--steel)}
+.ubItem select{min-height:38px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:inherit;max-width:100%}
+.ubPages img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;background:#fff}
+.ubBox{width:min(760px,100%)}
 .exMore{width:100%;min-height:38px;border-radius:8px;border:1.5px dashed var(--line);background:#fff;font-weight:700;cursor:pointer}
 </style>
 </head>
@@ -1953,6 +1974,7 @@ body.admmode .brand:hover img{opacity:.8}
     <label>업체<select id="lgCo"><option value="">전체 업체</option></select></label>
     <label>상태<select id="lgSt"><option value="on">재직</option><option value="out">퇴사</option><option value="all">전체</option></select></label>
     <label class="lgChk"><input type="checkbox" id="lgSenior"> 고령만</label>
+    <button type="button" class="btn" id="ubBatchBtn">유비오맥파 결과지 올리기</button>
     <button type="button" class="btn" id="lgCsv">엑셀(CSV) 내려받기</button>
   </div>
   <div id="ledgerBody"></div>
@@ -1971,7 +1993,26 @@ body.admmode .brand:hover img{opacity:.8}
       <p class="lgMute" id="lgFitPre"></p>
       <div class="lgHazHead">유해인자 <small>공종에 맞게 자동 체크 · 가장 빠른 시기로 알림 (첫 검진·주기)</small></div>
       <div class="lgHaz" id="lgHaz"></div>
+      <div class="lgHazHead">건강진단 결과지 <small>일반검진 결과지가 없으면 유비오맥파(혈관건강도) 결과지를 올립니다 · PDF 그대로 올리면 됩니다</small></div>
+      <div class="ubRow"><div class="ubInfo" id="ubOneInfo"></div>
+        <button type="button" class="btn" id="ubOneView">보기</button>
+        <button type="button" class="btn" id="ubOnePick">유비오맥파 결과지 올리기</button>
+        <input type="file" id="ubOneFile" accept="application/pdf,image/*" class="hidden"></div>
       <div class="lgBtns"><button type="button" class="btn" id="lgDlgClose">닫기</button><button type="button" class="btn primary" id="lgDlgSave">저장</button></div>
+    </div>
+  </div>
+  <div class="lgDlg hidden" id="ubDlg" role="dialog" aria-modal="true" aria-labelledby="ubDlgTitle">
+    <div class="lgBox ubBox">
+      <h3 id="ubDlgTitle">유비오맥파 결과지 올리기</h3>
+      <div id="ubBatchArea">
+        <div class="ubDrop" id="ubDrop" tabindex="0" role="button"><b>여기를 눌러 파일 고르기 · 또는 파일을 끌어다 놓기</b>PDF 그대로 여러 개 한꺼번에 올릴 수 있습니다</div>
+        <input type="file" id="ubFiles" accept="application/pdf,image/*" multiple class="hidden">
+        <p class="ubRule">파일 이름 규칙 <code>이름_생년월일6자리_측정일</code> &nbsp;예) <code>홍길동_700101_20261214.pdf</code><br>
+          이름과 생년월일로 관리대장의 근로자를 찾아 붙입니다. 측정일을 빼면 파일 저장 날짜를 씁니다.</p>
+        <div class="ubList" id="ubList"></div>
+      </div>
+      <div class="ubPages hidden" id="ubPages"></div>
+      <div class="lgBtns"><button type="button" class="btn" id="ubClose">닫기</button><button type="button" class="btn primary" id="ubSave">저장</button></div>
     </div>
   </div>
 </div>
@@ -3069,7 +3110,7 @@ const Store = (() => {
             }catch(e){ console.warn("삭제 기록 실패:", e); }
             await db.collection("records").doc(id).delete();
             try{ await db.collection("photos").doc(id).delete(); }catch(e){}   // 사진 문서도 함께
-            for(const ck of ["chkGen","chkPre","idMore","eduMore"]){ try{ await db.collection("photos").doc(id + "~" + ck).delete(); }catch(e){} }
+            for(const ck of ["chkGen","chkPre","idMore","eduMore","ubio"]){ try{ await db.collection("photos").doc(id + "~" + ck).delete(); }catch(e){} }
           }
           ok = true;
         }catch(e){ firstErr = { where:"Firebase", message:(e && e.message) || String(e) }; }
@@ -8133,7 +8174,7 @@ function renderLedger(){
     return '<span class="lgDue '+cls+'">'+x.due+' · '+tag+'</span>';
   };
   box.innerHTML = list.length ? (
-    '<div class="lgWrap"><table class="lgT"><thead><tr><th>번호</th><th>구분</th><th>소속</th><th>공종</th><th>성명</th><th>성별</th><th>연령</th><th>생년월일</th><th>연락처</th><th>국적</th><th>질환</th><th>기초교육</th><th>투입일</th><th>배치전 검진</th><th>다음 검진 예정</th><th>상태</th><th></th></tr></thead><tbody>' +
+    '<div class="lgWrap"><table class="lgT"><thead><tr><th>번호</th><th>구분</th><th>소속</th><th>공종</th><th>성명</th><th>성별</th><th>연령</th><th>생년월일</th><th>연락처</th><th>국적</th><th>질환</th><th>기초교육</th><th>투입일</th><th>배치전 검진</th><th>결과지</th><th>다음 검진 예정</th><th>상태</th><th></th></tr></thead><tbody>' +
     shown.map((x,i) => {
       const r = x.rec, L = x.L;
       const dz = x.dz.length ? x.dz.join(", ") : "없음";
@@ -8147,6 +8188,7 @@ function renderLedger(){
         '<td'+(dz !== "없음" ? ' class="lgRed"' : '')+'>'+esc(dz)+'</td>' +
         '<td>'+esc(r.eduDate||"")+'</td><td>'+esc(x.first||"")+'</td>' +
         '<td>'+(L.preDate ? esc(L.preDate)+(r.fitPre ? ' · '+esc(r.fitPre) : '') : (r.fitPre ? esc(r.fitPre) : '<span class="lgMute">-</span>'))+'</td>' +
+        '<td>'+ubCell(x)+'</td>' +
         '<td>'+dueCell(x)+'</td>' +
         '<td><span class="lgSt '+(x.out ? "off" : "on")+'">'+x.stTxt+'</span></td>' +
         '<td><button type="button" class="lgEdit" data-lgedit="'+esc(docId(r))+'">입력</button></td></tr>';
@@ -8221,6 +8263,226 @@ function renderExamAlerts(){
     '<div class="exCols">' + col("over","기한 지남",over) + col("soon","검진 예정 · D-3",soon) + col("chk","근무 확인 필요 · D-14",chk) + '</div></div>';
 }
 
+
+/* ══ 유비오맥파(혈관건강도) 결과지 ═══════════════════════════════
+   · 일반건강검진 결과지가 없는 근로자는 유비오맥파로 측정한 결과지를 올린다.
+   · PDF 를 그대로 올리면 브라우저 안에서 그림(JPG)으로 바꾸고 줄여서 저장한다 (장당 약 260KB 이하).
+   · 저장 위치: photos/{서류번호}~ubio  { pages:[...], date, company }
+                관리대장 값: ledger.ubio = { date, n, file, at }
+   · 파일 이름 규칙: 이름_생년월일6자리_측정일(8자리)  예) 홍길동_700101_20261214.pdf
+══════════════════════════════════════════════════════════════════ */
+const UB_MAX_PAGES = 3;
+function ubHasGen(r){ return !!(r && ((+r.chkGenPages || 0) > 0 || (+r.chkPrePages || 0) > 0)); }
+function ubCell(x){
+  const U = x.L && x.L.ubio;
+  if(U && U.n) return '<button type="button" class="lgUb" data-ubview="'+esc(docId(x.rec))+'">맥파 '+esc(U.date || "")+'</button>';
+  if(ubHasGen(x.rec)) return '<span class="lgGen">검진 결과지</span>';
+  return '<span class="lgRed">없음</span>';
+}
+function ubTxt(x){
+  const U = x.L && x.L.ubio;
+  if(U && U.n) return "유비오맥파 " + (U.date || "");
+  return ubHasGen(x.rec) ? "검진 결과지" : "없음";
+}
+function ubB6(b){ const d = String(b || "").replace(/[^0-9]/g, ""); return d.length >= 6 ? d.slice(-6) : d; }
+function ubNm(n){ return String(n || "").replace(/\s+/g, ""); }
+function ubYmd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+/* 파일 이름 → { name, birth, date } */
+function ubParse(file){
+  const base = String(file.name || "").replace(/\.[^.]+$/, "").trim();
+  const m = base.match(/^(.+?)[_\s\-]+(\d{6}|\d{8})(?:[_\s\-]+(\d{4})[.\-]?(\d{2})[.\-]?(\d{2}))?/);
+  const fallback = ubYmd(new Date(file.lastModified || Date.now()));
+  if(!m) return { name: ubNm(base.split(/[_\s\-]/)[0]), birth:"", date: fallback };
+  let date = fallback;
+  if(m[3]){ const t = new Date(m[3]+"-"+m[4]+"-"+m[5]+"T00:00:00"); if(!isNaN(t)) date = ubYmd(t); }
+  return { name: ubNm(m[1]), birth: ubB6(m[2]), date };
+}
+/* 관리대장에서 맞는 줄 찾기: 이름+생년월일 → 재직 우선 → 측정일과 가장 가까운(그 전에 투입된) 줄 */
+function ubMatch(info, all){
+  const same = all.filter(x => ubNm(x.rec.name) === info.name && info.birth && ubB6(x.rec.birth) === info.birth);
+  const pick = list => {
+    const on = list.filter(x => !x.out), pool = on.length ? on : list;
+    const before = pool.filter(x => !x.first || String(x.first) <= info.date);
+    const p2 = before.length ? before : pool;
+    return p2.slice().sort((a,b) => String(b.first).localeCompare(String(a.first)))[0];
+  };
+  if(same.length) return { best: pick(same), cands: same, sure: true };
+  const byName = all.filter(x => ubNm(x.rec.name) === info.name);
+  return { best: null, cands: byName, sure: false };
+}
+/* PDF·사진 → 줄인 JPG 여러 장 */
+async function ubConvert(file){
+  const isPdf = /pdf$/i.test(file.type) || /\.pdf$/i.test(file.name);
+  if(isPdf){ const o = await chkFromPdf(file, UB_MAX_PAGES); return o.pages; }
+  if(/^image\//.test(file.type)){ const o = await chkFromImage(file); return o.pages; }
+  throw new Error("PDF 나 사진 파일만 올릴 수 있습니다");
+}
+/* 한 사람 저장 */
+async function ubSaveOne(x, pages, date, fname){
+  if(!fbEnabled()) throw new Error("서버(Firebase)에 연결되어 있지 않습니다");
+  if(!pages || !pages.length) throw new Error("결과지를 읽지 못했습니다");
+  if(JSON.stringify(pages).length > 950000) throw new Error("결과지 용량이 너무 큽니다");
+  const pid = docId(x.lrec) + "~ubio", db = await loadFirebase();
+  await withTimeout(db.collection("photos").doc(pid).set(
+    { company: String(x.lrec.company || x.rec.company || ""), updatedAt: Date.now(), date, pages }), 25000, "서버 응답 시간 초과");
+  UB_CACHE[pid] = pages;
+  return await saveLedger(docId(x.rec), { ubio: { doc: pid, date, n: pages.length, file: String(fname || "").slice(0, 120), at: new Date().toISOString() } }, "");
+}
+const UB_CACHE = {};
+async function ubLoad(pid){
+  if(UB_CACHE[pid]) return UB_CACHE[pid];
+  const db = await loadFirebase();
+  const d = await db.collection("photos").doc(pid).get();
+  const pages = d.exists ? ((d.data() || {}).pages || []).filter(isPhotoData) : [];
+  UB_CACHE[pid] = pages;
+  return pages;
+}
+/* ── 창 열기·닫기 ── */
+let UB = { items: [], busy: false };
+function ubOpen(mode, title){
+  $("#ubDlgTitle").textContent = title;
+  $("#ubBatchArea").classList.toggle("hidden", mode !== "batch");
+  $("#ubPages").classList.toggle("hidden", mode !== "view");
+  $("#ubSave").classList.toggle("hidden", mode !== "batch");
+  $("#ubDlg").classList.remove("hidden");
+}
+function ubClose(){ if(UB.busy) return; $("#ubDlg").classList.add("hidden"); $("#ubPages").innerHTML = ""; }
+async function ubView(id){
+  const x = lgFind(id); if(!x) return;
+  const U = (x.L && x.L.ubio) || {};
+  ubOpen("view", (x.rec.name || "") + " · 유비오맥파 " + (U.date || ""));
+  const box = $("#ubPages"); box.innerHTML = '<p class="lgMute">불러오는 중…</p>';
+  try{
+    const pages = await ubLoad(U.doc || (docId(x.lrec) + "~ubio"));
+    box.innerHTML = pages.length ? pages.map(src => '<img alt="유비오맥파 결과지" src="'+src+'">').join("") : '<p class="lgMute">저장된 결과지가 없습니다.</p>';
+  }catch(e){ box.innerHTML = '<p class="lgRed">불러오지 못했습니다: '+esc((e && e.message) || e)+'</p>'; }
+}
+/* ── 일괄 올리기 ── */
+function ubBatchOpen(){
+  if(!fbEnabled()){ alert("서버(Firebase)에 연결되어 있어야 결과지를 올릴 수 있습니다."); return; }
+  UB.items = []; ubDrawList();
+  ubOpen("batch", "유비오맥파 결과지 올리기");
+}
+function ubAddFiles(files){
+  const all = buildLedger();
+  Array.from(files || []).forEach(f => {
+    if(UB.items.some(it => it.file.name === f.name && it.file.size === f.size)) return;
+    const info = ubParse(f), m = ubMatch(info, all);
+    UB.items.push({ file: f, info, cands: m.cands, to: m.best ? docId(m.best.rec) : "", sure: m.sure, state: "", msg: "" });
+  });
+  ubDrawList();
+}
+function ubDrawList(){
+  const box = $("#ubList"); if(!box) return;
+  const lbl = x => esc(x.rec.name || "") + " · " + esc(lgBirthTxt(x.rec.birth)) + " · " + esc(x.rec.company || "") + (x.out ? " (" + esc(x.stTxt) + ")" : "") + (x.first ? " · 투입 " + esc(x.first) : "");
+  box.innerHTML = UB.items.map((it, i) => {
+    let cls = it.to ? "ok" : (it.cands.length ? "ask" : "bad"), st;
+    if(it.state === "done"){ cls = "ok"; st = "저장 완료"; }
+    else if(it.state === "fail"){ cls = "bad"; st = "실패"; }
+    else if(it.state === "work"){ st = "저장 중…"; }
+    else st = it.to ? (it.sure ? "자동 연결" : "선택함") : (it.cands.length ? "근로자를 골라 주세요" : "관리대장에 없음");
+    const sel = it.cands.length
+      ? '<select data-ubto="'+i+'"'+(it.state ? ' disabled' : '')+'><option value="">— 올리지 않음 —</option>' +
+        it.cands.map(x => '<option value="'+esc(docId(x.rec))+'"'+(docId(x.rec) === it.to ? ' selected' : '')+'>'+lbl(x)+'</option>').join("") + '</select>'
+      : '<span>파일 이름의 이름·생년월일을 확인하거나, 관리대장 [입력]에서 한 명씩 올려 주세요</span>';
+    return '<div class="ubItem '+cls+'"><div class="ubFn">'+esc(it.file.name)+'</div><div class="ubSt">'+st+'</div>' +
+      '<div class="ubTo">측정일 '+esc(it.info.date)+' → '+sel+'</div>' +
+      (it.msg ? '<div class="ubTo lgRed">'+esc(it.msg)+'</div>' : '') + '</div>';
+  }).join("");
+  const n = UB.items.filter(it => it.to && it.state !== "done").length;
+  $("#ubSave").textContent = n ? "저장 (" + n + "건)" : "저장";
+  $("#ubSave").disabled = !n || UB.busy;
+}
+async function ubBatchSave(){
+  if(UB.busy) return;
+  const todo = UB.items.filter(it => it.to && it.state !== "done");
+  if(!todo.length) return;
+  UB.busy = true; ubDrawList();
+  let ok = 0, fail = 0;
+  for(const it of todo){
+    it.state = "work"; it.msg = ""; ubDrawList();
+    try{
+      const x = lgFind(it.to); if(!x) throw new Error("관리대장에서 근로자를 찾지 못했습니다");
+      const pages = await ubConvert(it.file);
+      const saved = await ubSaveOne(x, pages, it.info.date, it.file.name);
+      if(!saved) throw new Error("관리대장 저장 실패");
+      it.state = "done"; ok++;
+    }catch(e){ it.state = "fail"; it.msg = (e && e.message) || String(e); fail++; }
+    ubDrawList();
+  }
+  UB.busy = false; ubDrawList();
+  renderLedger();
+  showToast("유비오맥파 결과지 " + ok + "건 저장" + (fail ? " · " + fail + "건 실패" : ""));
+}
+/* ── 입력 창 안 한 명씩 올리기 ── */
+function ubDrawOne(id){
+  const x = lgFind(id), U = x && x.L && x.L.ubio;
+  const info = $("#ubOneInfo"); if(!info) return;
+  if(U && U.n) info.innerHTML = '<b style="color:#075C32">유비오맥파 결과지 있음</b> · 측정일 '+esc(U.date || "")+' · '+U.n+'장';
+  else if(x && ubHasGen(x.rec)) info.innerHTML = '<b style="color:#075C32">근로자가 검진 결과지를 냈습니다</b>';
+  else info.innerHTML = '<b class="lgRed">결과지 없음</b> · 유비오맥파로 측정 후 올려 주세요';
+  $("#ubOneView").classList.toggle("hidden", !(U && U.n));
+}
+(function(){
+  const _open = openLedgerEdit;
+  openLedgerEdit = function(id){ const out = _open.apply(this, arguments); try{ ubDrawOne(id); }catch(e){ console.warn("유비오맥파", e); } return out; };
+  const _rl = renderLedger;
+  renderLedger = function(){
+    const out = _rl.apply(this, arguments);
+    try{
+      const sum = $("#lgSum");
+      if(sum){
+        const on = buildLedger().filter(x => !x.out);
+        const none = on.filter(x => !(x.L.ubio && x.L.ubio.n) && !ubHasGen(x.rec)).length;
+        const d = document.createElement("div");
+        d.innerHTML = '<span>결과지 없음 (재직)</span><b'+(none ? ' style="color:#A10015"' : '')+'>'+none+'<small> 명</small></b>';
+        sum.appendChild(d);
+      }
+    }catch(e){ console.warn("유비오맥파", e); }
+    return out;
+  };
+  // 표의 [맥파 날짜] 단추: 줄 전체 클릭(서류 열기)보다 먼저 받는다
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-ubview]");
+    if(!b) return;
+    e.stopPropagation(); e.preventDefault();
+    ubView(b.dataset.ubview);
+  }, true);
+  $("#ubBatchBtn").addEventListener("click", ubBatchOpen);
+  $("#ubClose").addEventListener("click", ubClose);
+  $("#ubSave").addEventListener("click", ubBatchSave);
+  const drop = $("#ubDrop"), fin = $("#ubFiles");
+  drop.addEventListener("click", () => fin.click());
+  drop.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); fin.click(); } });
+  fin.addEventListener("change", () => { ubAddFiles(fin.files); fin.value = ""; });
+  ["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("on"); }));
+  ["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("on"); }));
+  drop.addEventListener("drop", e => ubAddFiles(e.dataTransfer && e.dataTransfer.files));
+  $("#ubList").addEventListener("change", e => {
+    const s = e.target.closest("[data-ubto]"); if(!s) return;
+    const it = UB.items[+s.dataset.ubto]; if(!it) return;
+    it.to = s.value; it.sure = false; ubDrawList();
+  });
+  $("#ubOneView").addEventListener("click", () => { const id = $("#lgDlg").dataset.id; if(id) ubView(id); });
+  $("#ubOnePick").addEventListener("click", () => {
+    if(!fbEnabled()){ alert("서버(Firebase)에 연결되어 있어야 결과지를 올릴 수 있습니다."); return; }
+    $("#ubOneFile").click();
+  });
+  $("#ubOneFile").addEventListener("change", async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = "";
+    const id = $("#lgDlg").dataset.id; if(!f || !id) return;
+    const x = lgFind(id); if(!x) return;
+    const date = ubParse(f).date;
+    const btn = $("#ubOnePick"); btn.disabled = true; const t0 = btn.textContent; btn.textContent = "올리는 중…";
+    try{
+      const pages = await ubConvert(f);
+      const ok = await ubSaveOne(x, pages, date, f.name);
+      if(ok){ showToast("유비오맥파 결과지를 저장했습니다"); ubDrawOne(id); renderLedger(); }
+    }catch(err){ alert("결과지를 올리지 못했습니다.\n\n" + ((err && err.message) || err)); }
+    finally{ btn.disabled = false; btn.textContent = t0; }
+  });
+})();
+
 /* ── 연결 ─────────────────────────────────────────────── */
 (function(){
   const _rd = renderDash;
@@ -8253,10 +8515,10 @@ function renderExamAlerts(){
     if(ok){ dlg.classList.add("hidden"); renderLedger(); if(lastAdmTab === "dash") renderExamAlerts(); }
   });
   $("#lgCsv").addEventListener("click", () => {
-    const head = ["번호","구분","소속","공종","성명","성별","연령","생년월일","연락처","국적","질환","기초교육이수일","투입일","배치전 검진일","배치전 판정","유해인자","최근 특수검진일","다음 검진 예정","상태"];
+    const head = ["번호","구분","소속","공종","성명","성별","연령","생년월일","연락처","국적","질환","기초교육이수일","투입일","배치전 검진일","배치전 판정","결과지","유해인자","최근 특수검진일","다음 검진 예정","상태"];
     const rows = buildLedger();
     const q = v => { v = String(v ?? ""); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
-    const lines = [head].concat(rows.map((x,i) => { const r = x.rec, L = x.L; return [rows.length-i, x.senior ? "고령" : "", r.company, x.trade, r.name, r.gender, x.age ?? "", lgBirthTxt(r.birth), r.phone, r.nation, x.dz.join("/") || "없음", r.eduDate, x.first, L.preDate || "", r.fitPre || "", x.noAlert ? "알림 제외" : x.haz.join("/"), L.lastExam || "", x.due, x.stTxt]; }));
+    const lines = [head].concat(rows.map((x,i) => { const r = x.rec, L = x.L; return [rows.length-i, x.senior ? "고령" : "", r.company, x.trade, r.name, r.gender, x.age ?? "", lgBirthTxt(r.birth), r.phone, r.nation, x.dz.join("/") || "없음", r.eduDate, x.first, L.preDate || "", r.fitPre || "", ubTxt(x), x.noAlert ? "알림 제외" : x.haz.join("/"), L.lastExam || "", x.due, x.stTxt]; }));
     const blob = new Blob(["﻿" + lines.map(l => l.map(q).join(",")).join("\r\n")], { type:"text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "근로자관리대장_" + lgToday() + ".csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   });
