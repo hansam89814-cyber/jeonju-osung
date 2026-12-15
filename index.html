@@ -1609,10 +1609,12 @@ body.admmode .brand:hover img{opacity:.8}
         <button class="opt" type="button" data-v="일반질환의심" data-i18n="opt.fit3">일반질환의심</button>
         <button class="opt" type="button" data-v="고혈압·당뇨병 질환 의심" data-i18n="opt.fit4">고혈압·당뇨 의심</button>
         <button class="opt" type="button" data-v="유질환자" data-i18n="opt.fit5">유질환자</button></div></div>
+    <div class="f"><label data-i18n="field.genDate">일반건강진단 받은 날 (선택)</label><input type="date" id="genDate"></div>
     <div class="f"><label data-i18n="field.fitPre">배치전건강진단 판정</label>
       <div class="opts grid3 sm" data-pick="fitPre">
         <button class="opt" type="button" data-v="A">A</button><button class="opt" type="button" data-v="C1">C1</button><button class="opt" type="button" data-v="C2">C2</button>
         <button class="opt" type="button" data-v="D1">D1</button><button class="opt" type="button" data-v="D2">D2</button><button class="opt" type="button" data-v="R">R</button></div></div>
+    <div class="f"><label data-i18n="field.preChkDate">배치전건강진단 받은 날 (선택)</label><input type="date" id="preChkDate"></div>
     <div class="f"><label data-i18n="field.vascular">혈관건강도검사</label>
       <div class="opts sm" data-pick="vascular">
         <button class="opt" type="button" data-v="건강" data-i18n="opt.v1">건강</button><button class="opt" type="button" data-v="보통" data-i18n="opt.v2">보통</button>
@@ -2507,7 +2509,7 @@ ko:{ "field.rank":"직급 <span class=\"req\">*</span>","err.rank":"직급을 �
 "card.checkup":"건강진단","field.checkup":'받은 건강진단 <span class="req">*</span>',"hint.multi":"중복 선택",
 "opt.chk1":"일반","opt.chk2":"채용","opt.chk3":"배치전","opt.chk4":"특수","opt.chk5":"의사소견서","err.checkup":"최소 1개를 선택해 주세요.",
 "field.fitGeneral":"일반건강진단 판정","opt.fit3":"일반질환의심","opt.fit4":"고혈압·당뇨 의심","opt.fit5":"유질환자",
-"field.fitPre":"배치전건강진단 판정","field.vascular":"혈관건강도검사",
+"field.genDate":"일반건강진단 받은 날 (선택)","field.preChkDate":"배치전건강진단 받은 날 (선택)","field.fitPre":"배치전건강진단 판정","field.vascular":"혈관건강도검사",
 "opt.v1":"건강","opt.v2":"보통","opt.v3":"주의","opt.v4":"요주의","opt.v5":"진단요망이상",
 "card.disease":"개인 지병","field.hasDisease":'앓고 있는 질병 <span class="req">*</span>',"field.diseaseTags":"질병명",
 "opt.d1":"고혈압","opt.d2":"당뇨","opt.d3":"심장질환","opt.d4":"뇌혈관","opt.d5":"간질환","opt.d6":"신장질환","opt.d7":"호흡기","opt.d8":"근골격",
@@ -2577,7 +2579,7 @@ vi:{ "field.rank":"Vị trí <span class=\"req\">*</span>","err.rank":"Vui lòng
 "card.checkup":"Khám sức khỏe","field.checkup":'Đã khám loại nào? <span class="req">*</span>',"hint.multi":"Chọn nhiều",
 "opt.chk1":"Định kỳ","opt.chk2":"Tuyển dụng","opt.chk3":"Trước bố trí","opt.chk4":"Đặc biệt","opt.chk5":"Ý kiến bác sĩ","err.checkup":"Chọn ít nhất 1 mục.",
 "field.fitGeneral":"Kết quả khám định kỳ","opt.fit3":"Nghi bệnh","opt.fit4":"Nghi cao huyết áp/tiểu đường","opt.fit5":"Có bệnh",
-"field.fitPre":"Kết quả trước bố trí","field.vascular":"Kiểm tra mạch máu",
+"field.genDate":"Ngày khám sức khỏe tổng quát (không bắt buộc)","field.preChkDate":"Ngày khám trước bố trí (không bắt buộc)","field.fitPre":"Kết quả trước bố trí","field.vascular":"Kiểm tra mạch máu",
 "opt.v1":"Tốt","opt.v2":"Bình thường","opt.v3":"Chú ý","opt.v4":"Cần chú ý","opt.v5":"Cần khám thêm",
 "card.disease":"Bệnh cá nhân","field.hasDisease":'Có bệnh không? <span class="req">*</span>',"field.diseaseTags":"Tên bệnh",
 "opt.d1":"Cao huyết áp","opt.d2":"Tiểu đường","opt.d3":"Tim mạch","opt.d4":"Mạch máu não","opt.d5":"Gan","opt.d6":"Thận","opt.d7":"Hô hấp","opt.d8":"Cơ xương khớp",
@@ -2647,7 +2649,7 @@ zh:{ "field.rank":"职级 <span class=\"req\">*</span>","err.rank":"请选择职
 "card.checkup":"健康检查","field.checkup":'已进行的体检 <span class="req">*</span>',"hint.multi":"可多选",
 "opt.chk1":"一般","opt.chk2":"录用","opt.chk3":"上岗前","opt.chk4":"特殊","opt.chk5":"医生意见书","err.checkup":"请至少选择1项。",
 "field.fitGeneral":"一般体检结果","opt.fit3":"疑似一般疾病","opt.fit4":"疑似高血压/糖尿病","opt.fit5":"患病者",
-"field.fitPre":"上岗前体检结果","field.vascular":"血管健康检查",
+"field.genDate":"一般体检日期（选填）","field.preChkDate":"上岗前体检日期（选填）","field.fitPre":"上岗前体检结果","field.vascular":"血管健康检查",
 "opt.v1":"健康","opt.v2":"一般","opt.v3":"注意","opt.v4":"需注意","opt.v5":"需精密检查",
 "card.disease":"个人病史","field.hasDisease":'是否患病 <span class="req">*</span>',"field.diseaseTags":"病名",
 "opt.d1":"高血压","opt.d2":"糖尿病","opt.d3":"心脏病","opt.d4":"脑血管疾病","opt.d5":"肝病","opt.d6":"肾病","opt.d7":"呼吸系统","opt.d8":"肌骨骼",
@@ -2717,7 +2719,7 @@ th:{ "field.rank":"ตำแหน่ง <span class=\"req\">*</span>","err.rank
 "card.checkup":"การตรวจสุขภาพ","field.checkup":'เคยตรวจประเภทใดบ้าง <span class="req">*</span>',"hint.multi":"เลือกได้หลายข้อ",
 "opt.chk1":"ทั่วไป","opt.chk2":"ก่อนรับเข้างาน","opt.chk3":"ก่อนจัดตำแหน่งงาน","opt.chk4":"พิเศษ","opt.chk5":"ความเห็นแพทย์","err.checkup":"กรุณาเลือกอย่างน้อย 1 ข้อ",
 "field.fitGeneral":"ผลตรวจทั่วไป","opt.fit3":"สงสัยโรคทั่วไป","opt.fit4":"สงสัยความดัน/เบาหวาน","opt.fit5":"มีโรคประจำตัว",
-"field.fitPre":"ผลตรวจก่อนจัดตำแหน่งงาน","field.vascular":"ตรวจสุขภาพหลอดเลือด",
+"field.genDate":"วันที่ตรวจสุขภาพทั่วไป (ไม่บังคับ)","field.preChkDate":"วันที่ตรวจก่อนจัดตำแหน่งงาน (ไม่บังคับ)","field.fitPre":"ผลตรวจก่อนจัดตำแหน่งงาน","field.vascular":"ตรวจสุขภาพหลอดเลือด",
 "opt.v1":"ปกติ","opt.v2":"ปานกลาง","opt.v3":"ควรระวัง","opt.v4":"ต้องระวัง","opt.v5":"ควรตรวจเพิ่มเติม",
 "card.disease":"โรคประจำตัว","field.hasDisease":'มีโรคประจำตัวหรือไม่ <span class="req">*</span>',"field.diseaseTags":"ชื่อโรค",
 "opt.d1":"ความดันโลหิตสูง","opt.d2":"เบาหวาน","opt.d3":"โรคหัวใจ","opt.d4":"หลอดเลือดสมอง","opt.d5":"โรคตับ","opt.d6":"โรคไต","opt.d7":"ระบบทางเดินหายใจ","opt.d8":"กล้ามเนื้อ/กระดูก",
@@ -2786,7 +2788,7 @@ ru:{ "field.rank":"Должность <span class=\"req\">*</span>","err.rank":"
 "card.checkup":"Медосмотр","field.checkup":'Пройденные медосмотры <span class="req">*</span>',"hint.multi":"можно выбрать несколько",
 "opt.chk1":"Общий","opt.chk2":"При приёме","opt.chk3":"Перед допуском","opt.chk4":"Специальный","opt.chk5":"Заключение врача","err.checkup":"Выберите хотя бы один.",
 "field.fitGeneral":"Заключение общего медосмотра","opt.fit3":"Подозрение на общее заболевание","opt.fit4":"Подозрение на гипертонию/диабет","opt.fit5":"Есть заболевание",
-"field.fitPre":"Заключение медосмотра перед допуском","field.vascular":"Проверка состояния сосудов",
+"field.genDate":"Дата общего медосмотра (необязательно)","field.preChkDate":"Дата медосмотра перед допуском (необязательно)","field.fitPre":"Заключение медосмотра перед допуском","field.vascular":"Проверка состояния сосудов",
 "opt.v1":"Здоров","opt.v2":"Норма","opt.v3":"Внимание","opt.v4":"Повышенное внимание","opt.v5":"Нужна диагностика",
 "card.disease":"Хронические заболевания","field.hasDisease":'Имеющиеся заболевания <span class="req">*</span>',"field.diseaseTags":"Название заболевания",
 "opt.d1":"Гипертония","opt.d2":"Диабет","opt.d3":"Болезни сердца","opt.d4":"Сосуды головного мозга","opt.d5":"Болезни печени","opt.d6":"Болезни почек","opt.d7":"Органы дыхания","opt.d8":"Опорно-двигательный аппарат",
@@ -4104,7 +4106,7 @@ function hasLocalStorage(){
   try{ localStorage.setItem("__t","1"); localStorage.removeItem("__t"); return true; }catch(e){ return false; }
 }
 const DRAFT_KEY = "hd4_draft";
-const DRAFT_FIELDS = ["company","name","birth","phone","guardian","address","trade","tradeEtc","checkupUrl","preCheckupUrl",
+const DRAFT_FIELDS = ["company","name","birth","phone","guardian","address","trade","tradeEtc","checkupUrl","preCheckupUrl","genDate","preChkDate",
   "carY","carM","eduOrg","eduDate","prevSite","prevWork","etcName","nationEtc","nationEtc2","visa","visaEtc","nameEn",
   "smokeY","smokeD","smoke_cigarette_y","smoke_cigarette_d","smoke_heated_y","smoke_heated_d","smoke_liquid_y","smoke_liquid_d"];
 
@@ -4201,6 +4203,7 @@ function buildRecord(){
     nameEn: (pick.nation && pick.nation !== "대한민국") ? val("nameEn").toUpperCase() : "",
     nameCheck: { id: nameMatch("id"), edu: pick.basicEdu === "O" ? nameMatch("edu") : "" },
     checkupUrl: normUrl(val("checkupUrl")), preCheckupUrl: normUrl(val("preCheckupUrl")),
+    genDate: val("genDate"), preChkDate: val("preChkDate"),
     prevCode: RESUBMIT_PREV ? String(RESUBMIT_PREV.code||"") : "",
     prevCompany: RESUBMIT_PREV ? String(RESUBMIT_PREV.company||"") : "",
     birth: val("birth"), gender: pick.gender||"", nation, visa: (pick.nation && pick.nation!=="대한민국") ? (val("visa")==="기타" ? (val("visaEtc")||"기타") : val("visa")) : "", blood: pick.blood||"", rh: pick.rh||"",
@@ -5481,7 +5484,9 @@ const EDIT_FIELDS = [
   { k:"checkupUrl",      label:"일반건강진단 결과 조회 주소", wide:true },
   { k:"preCheckupUrl",   label:"배치전건강진단 결과 조회 주소", wide:true },
   { k:"fitGeneral",      label:"일반건강진단 판정" },
+  { k:"genDate",         label:"일반건강진단 받은 날 (YYYY-MM-DD)" },
   { k:"fitPre",          label:"배치전건강진단 판정" },
+  { k:"preChkDate",      label:"배치전건강진단 받은 날 (YYYY-MM-DD)" },
   { k:"vascular",        label:"혈관건강도검사" },
   { k:"heatPrev",        label:"온열질환 경험", opts:["유","무"] },
   { k:"injury.has",      label:"산업재해 이력", opts:YN },
@@ -5915,10 +5920,21 @@ async function buildCompanyCopy(r){
   add("배치전건강진단결과지", chk.chkPre);
   add("신분증", [r.idPhoto].concat(chk.idMore || []));
   add("기초안전교육이수증", [r.eduCertPhoto].concat(chk.eduMore || []));
-  // 근로자 관리대장에 올린 유비오맥파(혈관건강도) 결과지
+  // 근로자 관리대장 (배치전 검진일 · 유비오맥파 결과지)
+  let x = null;
   try{
     const pk = lgPersonKey(r), ck = coKeyOf(r.company);
-    const x = buildLedger().find(y => lgPersonKey(y.rec) === pk && coKeyOf(y.rec.company) === ck);
+    x = buildLedger().find(y => lgPersonKey(y.rec) === pk && coKeyOf(y.rec.company) === ck) || null;
+  }catch(e){ console.warn("관리대장 찾기 실패:", e); }
+  // 건강진단 체크 (회사 화면: 배치전·특수·일반 검진여부 / 검진일 / 검진결과)
+  const cu = r.checkup || [];
+  const preDate = (x && x.L && x.L.preDate) || r.preChkDate || "";
+  data.chk = {
+    pre: cu.includes("배치전") || !!r.fitPre || !!preDate, preFit: r.fitPre || "", preDate: preDate,
+    spc: cu.includes("특수"),
+    gen: cu.includes("일반") || !!r.fitGeneral || !!r.genDate, genFit: r.fitGeneral || "", genDate: r.genDate || ""
+  };
+  try{
     if(x && x.L && x.L.ubio && x.L.ubio.n){
       add("혈관건강도결과지", await ubLoad(x.L.ubio.doc || (docId(x.lrec) + "~ubio")));
     }
