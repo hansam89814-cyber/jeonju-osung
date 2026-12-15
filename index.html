@@ -1481,6 +1481,17 @@ body.admmode .brand:hover img{opacity:.8}
       <div class="photoThumb hidden" id="idPhotoThumb"><img id="idPhotoImg"><button type="button" class="photoDel" id="idPhotoDel">✕</button></div>
     </div>
     <div class="err" data-i18n="err.idPhoto">신분증 또는 외국인등록증 사진을 올려 주세요.</div></div>
+  <div class="card" id="facePhotoCard"><h3 data-i18n="card.facePhoto">본인 얼굴 사진 (선택)</h3>
+    <p style="margin:-6px 0 12px;font-size:.84rem;color:var(--steel)" data-i18n="hint.facePhoto">안전모를 벗고 얼굴 정면이 잘 보이게 찍어 주세요. 출입 확인용으로 회사 안전시스템에 등록됩니다.</p>
+    <div class="photoRow" id="facePhotoRow">
+      <input type="file" accept="image/*" capture="user" id="facePhotoCam" class="hidden">
+      <input type="file" accept="image/*" id="facePhotoPick" class="hidden">
+      <div class="photoBtns" id="facePhotoBtn">
+        <label for="facePhotoCam" class="photoBtn" data-i18n="photo.selfie">🤳 셀카 찍기</label>
+        <label for="facePhotoPick" class="photoBtn" data-i18n="photo.gallery">🖼 사진첩</label>
+      </div>
+      <div class="photoThumb hidden" id="facePhotoThumb"><img id="facePhotoImg"><button type="button" class="photoDel" id="facePhotoDel">✕</button></div>
+    </div></div>
   <div class="card"><h3 data-i18n="card.contact">연락처</h3>
     <div class="f"><label data-i18n="field.phone">본인 연락처 <span class="req">*</span></label>
       <input type="tel" id="phone" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel">
@@ -2511,7 +2522,7 @@ ko:{ "field.rank":"직급 <span class=\"req\">*</span>","err.rank":"직급을 �
 "card.bp1":"1차 측정","field.sys":"수축기 (높은쪽)","field.dia":"이완기 (낮은쪽)","field.pulse":"맥박","hint.optional":"선택","unit.bpm":"회/분","err.bp":"혈압을 입력해 주세요.",
 "card.bp2":"2차 측정","card.bp2b":"· 5분 안정 후",
 "card.bpBy":"측정 확인","field.bpBy":'측정 방식 <span class="req">*</span>',"opt.bpBy1":"본인 측정","opt.bpBy2":"보건관리자 측정",
-"card.bpPhoto":"혈압 측정지 사진","hint.bpPhoto":"측정기 화면이나 종이 결과지를 찍어 두면 확인이 빠릅니다. 선택 사항입니다.",
+"card.facePhoto":"본인 얼굴 사진 (선택)","hint.facePhoto":"안전모를 벗고 얼굴 정면이 잘 보이게 찍어 주세요. 출입 확인용으로 회사 안전시스템에 등록됩니다.","photo.selfie":"🤳 셀카 찍기","card.bpPhoto":"혈압 측정지 사진","hint.bpPhoto":"측정기 화면이나 종이 결과지를 찍어 두면 확인이 빠릅니다. 선택 사항입니다.",
 "lead.6.h":"서약 및 동의","lead.6.p":"끝까지 읽은 뒤 서명해 주세요.",
 "note.legalKo":"아래 서약·동의 문구의 법적 효력은 한국어 원문을 기준으로 합니다.",
 "card.pledge":"준수사항 서약","pledge.scroll":"아래까지 내려서 모두 읽어 주세요","pledge.agree":"17개 항목을 모두 읽고 서약합니다","err.pledge":"서약에 동의해 주세요.",
@@ -2581,7 +2592,7 @@ vi:{ "field.rank":"Vị trí <span class=\"req\">*</span>","err.rank":"Vui lòng
 "card.bp1":"Đo lần 1","field.sys":"Tâm thu (số trên)","field.dia":"Tâm trương (số dưới)","field.pulse":"Nhịp tim","hint.optional":"Không bắt buộc","unit.bpm":"lần/phút","err.bp":"Vui lòng nhập huyết áp.",
 "card.bp2":"Đo lần 2","card.bp2b":"· Sau khi nghỉ 5 phút",
 "card.bpBy":"Xác nhận đo","field.bpBy":'Ai đo? <span class="req">*</span>',"opt.bpBy1":"Tự đo","opt.bpBy2":"Cán bộ y tế đo",
-"card.bpPhoto":"Ảnh kết quả đo huyết áp","hint.bpPhoto":"Chụp màn hình máy đo hoặc phiếu kết quả giấy để xác nhận nhanh hơn. Không bắt buộc.",
+"card.facePhoto":"Ảnh khuôn mặt (không bắt buộc)","hint.facePhoto":"Hãy tháo mũ bảo hộ và chụp rõ chính diện khuôn mặt. Ảnh được đăng ký vào hệ thống an toàn của công ty để xác nhận ra vào.","photo.selfie":"🤳 Chụp ảnh tự sướng","card.bpPhoto":"Ảnh kết quả đo huyết áp","hint.bpPhoto":"Chụp màn hình máy đo hoặc phiếu kết quả giấy để xác nhận nhanh hơn. Không bắt buộc.",
 "lead.6.h":"Cam kết & Đồng ý","lead.6.p":"Đọc hết rồi ký tên.",
 "note.legalKo":"Hiệu lực pháp lý của nội dung dưới đây căn cứ theo bản gốc tiếng Hàn.",
 "card.pledge":"Cam kết tuân thủ","pledge.scroll":"Cuộn xuống để đọc hết","pledge.agree":"Tôi đã đọc hết 17 mục và cam kết","err.pledge":"Vui lòng đồng ý cam kết.",
@@ -2651,7 +2662,7 @@ zh:{ "field.rank":"职级 <span class=\"req\">*</span>","err.rank":"请选择职
 "card.bp1":"第1次测量","field.sys":"收缩压（高压）","field.dia":"舒张压（低压）","field.pulse":"脉搏","hint.optional":"选填","unit.bpm":"次/分","err.bp":"请输入血压。",
 "card.bp2":"第2次测量","card.bp2b":"· 静息5分钟后",
 "card.bpBy":"测量确认","field.bpBy":'测量方式 <span class="req">*</span>',"opt.bpBy1":"本人测量","opt.bpBy2":"保健管理员测量",
-"card.bpPhoto":"血压测量单照片","hint.bpPhoto":"拍下测量仪画面或纸质结果单，方便快速确认。选填。",
+"card.facePhoto":"本人面部照片（选填）","hint.facePhoto":"请摘下安全帽，正面清楚拍摄面部。照片将登记到公司安全系统，用于出入确认。","photo.selfie":"🤳 自拍","card.bpPhoto":"血压测量单照片","hint.bpPhoto":"拍下测量仪画面或纸质结果单，方便快速确认。选填。",
 "lead.6.h":"誓约及同意","lead.6.p":"请阅读完毕后签名。",
 "note.legalKo":"以下誓约·同意条款的法律效力以韩文原文为准。",
 "card.pledge":"遵守事项誓约","pledge.scroll":"请下滑阅读全部内容","pledge.agree":"已阅读全部17项并签署誓约","err.pledge":"请同意誓约。",
@@ -2721,7 +2732,7 @@ th:{ "field.rank":"ตำแหน่ง <span class=\"req\">*</span>","err.rank
 "card.bp1":"การวัดครั้งที่ 1","field.sys":"ตัวบน (ซิสโตลิก)","field.dia":"ตัวล่าง (ไดแอสโตลิก)","field.pulse":"ชีพจร","hint.optional":"ไม่บังคับ","unit.bpm":"ครั้ง/นาที","err.bp":"กรุณากรอกค่าความดันโลหิต",
 "card.bp2":"การวัดครั้งที่ 2","card.bp2b":"· หลังพัก 5 นาที",
 "card.bpBy":"ยืนยันการวัด","field.bpBy":'วิธีการวัด <span class="req">*</span>',"opt.bpBy1":"วัดด้วยตนเอง","opt.bpBy2":"เจ้าหน้าที่อนามัยวัดให้",
-"card.bpPhoto":"รูปผลการวัดความดันโลหิต","hint.bpPhoto":"ถ่ายรูปหน้าจอเครื่องวัดหรือใบผลตรวจกระดาษเพื่อให้ตรวจสอบได้เร็วขึ้น ไม่บังคับ",
+"card.facePhoto":"รูปถ่ายใบหน้าตนเอง (ไม่บังคับ)","hint.facePhoto":"กรุณาถอดหมวกนิรภัยและถ่ายใบหน้าด้านหน้าให้ชัดเจน รูปจะถูกบันทึกในระบบความปลอดภัยของบริษัทเพื่อยืนยันการเข้าออก","photo.selfie":"🤳 ถ่ายเซลฟี่","card.bpPhoto":"รูปผลการวัดความดันโลหิต","hint.bpPhoto":"ถ่ายรูปหน้าจอเครื่องวัดหรือใบผลตรวจกระดาษเพื่อให้ตรวจสอบได้เร็วขึ้น ไม่บังคับ",
 "lead.6.h":"การให้คำมั่นและยินยอม","lead.6.p":"กรุณาอ่านจนจบแล้วจึงเซ็นชื่อ",
 "note.legalKo":"ผลทางกฎหมายของข้อความคำมั่น/ยินยอมด้านล่างนี้ยึดตามต้นฉบับภาษาเกาหลี",
 "card.pledge":"คำมั่นในการปฏิบัติตามกฎ","pledge.scroll":"เลื่อนลงเพื่ออ่านจนจบ","pledge.agree":"อ่านครบ 17 ข้อแล้วและให้คำมั่น","err.pledge":"กรุณายอมรับคำมั่น",
@@ -2790,7 +2801,7 @@ ru:{ "field.rank":"Должность <span class=\"req\">*</span>","err.rank":"
 "card.bp1":"1-е измерение","field.sys":"Систолическое (верхнее)","field.dia":"Диастолическое (нижнее)","field.pulse":"Пульс","hint.optional":"необязательно","unit.bpm":"уд/мин","err.bp":"Введите давление.",
 "card.bp2":"2-е измерение","card.bp2b":"· после 5 минут покоя",
 "card.bpBy":"Кто измерял","field.bpBy":'Способ измерения <span class="req">*</span>',"opt.bpBy1":"Измерил(а) сам(а)","opt.bpBy2":"Измерил медработник",
-"card.bpPhoto":"Фото результата измерения","hint.bpPhoto":"Фото экрана тонометра или бумажного результата ускорит проверку. Необязательно.",
+"card.facePhoto":"Фото лица (по желанию)","hint.facePhoto":"Снимите каску и сфотографируйте лицо анфас. Фото будет внесено в систему безопасности компании для контроля доступа.","photo.selfie":"🤳 Сделать селфи","card.bpPhoto":"Фото результата измерения","hint.bpPhoto":"Фото экрана тонометра или бумажного результата ускорит проверку. Необязательно.",
 "lead.6.h":"Обязательство и согласие","lead.6.p":"Прочитайте до конца, затем распишитесь.",
 "note.legalKo":"Юридическую силу имеет текст обязательства и согласия на корейском языке.",
 "card.pledge":"Обязательство соблюдать правила","pledge.scroll":"Прокрутите вниз и прочитайте всё","pledge.agree":"Я прочитал(а) все 17 пунктов и обязуюсь их соблюдать","err.pledge":"Подтвердите обязательство.",
@@ -3622,7 +3633,7 @@ $("#trade").addEventListener("change", e => { try{ paintJobPicked(); }catch(_){}
 });
 
 /* ── 신분증 · 이수증 사진 ── */
-const PHOTO = { id:"", edu:"", bp:"" };
+const PHOTO = { id:"", edu:"", bp:"", face:"" };
 /* 사진은 목표 용량 이하가 될 때까지 화질을 단계적으로 낮춘다.
    (저장소 1건당 용량 제한이 있어 원본 그대로 넣으면 저장이 실패한다) */
 function compressImage(file, maxW, targetBytes){
@@ -3871,6 +3882,7 @@ function wirePhoto(prefix, key){
 wirePhoto("idPhoto","id");
 wirePhoto("eduPhoto","edu");
 wirePhoto("bpPhoto","bp");
+wirePhoto("facePhoto","face");
 function openLightbox(src){
   if(!src) return;
   $("#lightboxImg").src = src; $("#lightbox").classList.remove("hidden");
@@ -4155,7 +4167,7 @@ function applyDraft(d){
     const arr = multi[w.dataset.multi] || [];
     w.querySelectorAll(".opt").forEach(o => o.setAttribute("aria-pressed", String(arr.includes(o.dataset.v))));
   });
-  [["bpPhoto","bp"]].forEach(([prefix,key]) => {   // 신분증·이수증은 여러 장 목록으로 따로 그린다
+  [["bpPhoto","bp"],["facePhoto","face"]].forEach(([prefix,key]) => {   // 신분증·이수증은 여러 장 목록으로 따로 그린다
     const t = document.getElementById(prefix+"Thumb"), im = document.getElementById(prefix+"Img");
     if(t && im && PHOTO[key]){ im.src = PHOTO[key]; t.classList.remove("hidden"); }
   });
@@ -4196,7 +4208,7 @@ function buildRecord(){
     rank: pick.rank||"",
     trade: ($("#trade").value==="기타" ? (val("tradeEtc")||"기타") : $("#trade").value),
     careerY: val("carY")||"0", careerM: val("carM")||"0",
-    idPhoto: PHOTO.id||"", eduCertPhoto: PHOTO.edu||"", bpPhoto: PHOTO.bp||"",
+    idPhoto: PHOTO.id||"", eduCertPhoto: PHOTO.edu||"", bpPhoto: PHOTO.bp||"", facePhoto: PHOTO.face||"",
     basicEdu: pick.basicEdu||"", eduOrg: val("eduOrg"), eduDate: val("eduDate"),
     interview: pick.interview||"", interviewReason: val("itvReason"),
     prevSite: val("prevSite"), prevWork: val("prevWork"),
@@ -4251,7 +4263,7 @@ function docId(r){ return String((r && r.uid) || (r && r.code) || ""); }
    기록(records)에는 "사진 있음" 표시만 남기고, 실제 사진은 photos/{id} 에 둔다.
    관리자가 목록을 열 때 수십 MB 를 내려받지 않게 하기 위함.
    양식을 열 때(hydratePhotos) 그 사람 사진만 가져와 붙인다. ══ */
-const PHOTO_KEYS = ["idPhoto", "eduCertPhoto", "bpPhoto"];
+const PHOTO_KEYS = ["idPhoto", "eduCertPhoto", "bpPhoto", "facePhoto"];
 const PHOTO_MARK = "@photo";
 function isPhotoData(v){ return typeof v === "string" && v.startsWith("data:"); }
 function splitPhotos(rec){
@@ -4820,6 +4832,7 @@ async function openSheetFor(r, title){
 
 /* 저장이 끝난 뒤에도 관리자가 사진을 나중에 첨부·교체·삭제할 수 있게 한다 */
 const PHOTO_SLOTS = [
+  { key:"facePhoto",    label:"본인 얼굴 사진" },
   { key:"idPhoto",      label:"신분증" },
   { key:"eduCertPhoto", label:"기초안전보건교육 이수증" },
   { key:"bpPhoto",      label:"혈압 측정지" }
@@ -5911,6 +5924,7 @@ async function buildCompanyCopy(r){
     }
   }catch(e){ console.warn("유비오맥파 결과지 불러오기 실패:", e); }
   if(isPhotoData(r.signature)) data.sign = r.signature;
+  if(isPhotoData(r.facePhoto)) data.face = r.facePhoto;
   return "#회사입력#" + JSON.stringify(data);
 }
 async function companyCopy(r){
