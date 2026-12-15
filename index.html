@@ -2201,6 +2201,7 @@ body.admmode .brand:hover img{opacity:.8}
       <button class="btn ghost hidden" type="button" id="btnWrongCo">소속이 다릅니다</button>
     </span>
     <button class="btn ghost hidden" type="button" id="btnMore" aria-expanded="false" aria-label="더보기">⋯</button>
+    <button class="btn ghost hidden" type="button" id="btnCoCopy" title="회사 안전시스템(근로자 이력정보)에 붙여넣을 내용을 복사합니다">🏢 회사용 복사</button>
     <button class="btn ghost hidden" type="button" id="btnPrint">🖨 출력</button>
     <button class="btn danger hidden" type="button" id="btnPdf">📄 PDF 저장</button>
   </div>
@@ -3196,7 +3197,7 @@ function paint(){
   $("#adm").classList.remove("on");
   $("#sheetWrap").classList.remove("on");
  
-  $("#btnPdf").classList.add("hidden"); $("#btnPrint").classList.add("hidden"); $("#btnMore").classList.add("hidden"); $("#sheetMore").classList.add("hidden"); document.body.classList.remove("sheetMoreOpen");
+  $("#btnPdf").classList.add("hidden"); $("#btnPrint").classList.add("hidden"); $("#btnCoCopy").classList.add("hidden"); $("#btnMore").classList.add("hidden"); $("#sheetMore").classList.add("hidden"); document.body.classList.remove("sheetMoreOpen");
   $("#btnPrev").classList.remove("hidden");
   $("#btnNext").classList.remove("hidden");
   $("#btnAdmClose").classList.add("hidden");
@@ -4811,7 +4812,7 @@ async function openSheetFor(r, title){
   $("#btnEdit").classList.toggle("hidden", authReady() && !(isGC() || isSub()));
   $("#btnWrongCo").classList.toggle("hidden", !isSub());
   renderFlagNote(r);
-  $("#btnPdf").classList.remove("hidden"); $("#btnPrint").classList.remove("hidden"); $("#btnMore").classList.remove("hidden"); $("#sheetMore").classList.remove("hidden");
+  $("#btnPdf").classList.remove("hidden"); $("#btnPrint").classList.remove("hidden"); $("#btnCoCopy").classList.toggle("hidden", authReady() && !isGC()); $("#btnMore").classList.remove("hidden"); $("#sheetMore").classList.remove("hidden");
   renderSheetBp(r);
   renderSheetPhotos(r);
   fitSheetView(); window.scrollTo(0,0);
@@ -5872,6 +5873,65 @@ async function printSheet(r){
   }
 }
 $("#btnPrint").addEventListener("click", () => printSheet(current));
+/* ══════ 회사용 복사 ══════
+   회사 안전시스템(I-SAFETY 2.0) 근로자 이력정보 화면에 붙여넣을 내용을 복사한다.
+   회사 화면에서 즐겨찾기 「자동 채우기」를 누르고 붙여넣으면 칸이 채워진다.
+   글자 정보 + 첨부파일(건강검진 결과지·신분증·교육이수증·유비오맥파 결과지) + 서명 그림. */
+function coFileName(name, what, i, n, src){
+  const ext = /^data:image\/png/.test(src) ? "png" : /^data:application\/pdf/.test(src) ? "pdf" : "jpg";
+  return String(name || "근로자").replace(/[\\/:*?"<>|\s]+/g, "") + "_" + what + (n > 1 ? "_" + (i + 1) : "") + "." + ext;
+}
+async function buildCompanyCopy(r){
+  await hydratePhotos(r);
+  const bp = r.bp || {};
+  const data = {
+    name: r.name || "", nameEn: r.nameEn || "", phone: r.phone || "",
+    nation: r.nation || "", visa: r.visa || "", gender: r.gender || "", birth: r.birth || "",
+    careerY: r.careerY || "", careerM: r.careerM || "", blood: r.blood || "",
+    sys: bp.sys2 || bp.sys1 || "", dia: bp.dia2 || bp.dia1 || "",
+    trade: r.trade || "", rank: r.rank || "", company: r.company || "", address: r.address || "",
+    files: [], sign: "", face: ""
+  };
+  const add = (what, list) => {
+    list = (list || []).filter(isPhotoData);
+    list.forEach((src, i) => data.files.push({ n: coFileName(r.name, what, i, list.length, src), d: src }));
+  };
+  let chk = { chkGen:[], chkPre:[], idMore:[], eduMore:[] };
+  try{ chk = await loadChkPages(r); }catch(e){ console.warn("결과지 불러오기 실패:", e); }
+  add("일반건강검진결과지", chk.chkGen);
+  add("배치전건강진단결과지", chk.chkPre);
+  add("신분증", [r.idPhoto].concat(chk.idMore || []));
+  add("기초안전교육이수증", [r.eduCertPhoto].concat(chk.eduMore || []));
+  // 근로자 관리대장에 올린 유비오맥파(혈관건강도) 결과지
+  try{
+    const pk = lgPersonKey(r), ck = coKeyOf(r.company);
+    const x = buildLedger().find(y => lgPersonKey(y.rec) === pk && coKeyOf(y.rec.company) === ck);
+    if(x && x.L && x.L.ubio && x.L.ubio.n){
+      add("혈관건강도결과지", await ubLoad(x.L.ubio.doc || (docId(x.lrec) + "~ubio")));
+    }
+  }catch(e){ console.warn("유비오맥파 결과지 불러오기 실패:", e); }
+  if(isPhotoData(r.signature)) data.sign = r.signature;
+  return "#회사입력#" + JSON.stringify(data);
+}
+async function companyCopy(r){
+  if(!r) return;
+  const b = $("#btnCoCopy"), old = b.textContent;
+  b.disabled = true; b.textContent = "복사 준비 중…";
+  try{
+    const txt = await buildCompanyCopy(r);
+    const n = (JSON.parse(txt.slice(6)).files || []).length;
+    try{ await navigator.clipboard.writeText(txt); }
+    catch(e){
+      const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); document.execCommand("copy"); t.remove();
+    }
+    showToast("회사용 복사 완료 (첨부파일 " + n + "개). 회사 화면에서 「자동 채우기」를 눌러 붙여넣으세요.");
+  }catch(e){
+    alert("회사용 복사를 하지 못했습니다: " + ((e && e.message) || e));
+  }finally{ b.disabled = false; b.textContent = old; }
+}
+$("#btnCoCopy").addEventListener("click", () => companyCopy(current));
+
 $("#btnMore").addEventListener("click", () => {
   const open = document.body.classList.toggle("sheetMoreOpen");
   $("#btnMore").setAttribute("aria-expanded", String(open));
@@ -6499,7 +6559,7 @@ async function openAdm(tab){
   $("#sheetWrap").classList.remove("on");
   $("#adm").classList.add("on");
   $("#btnNext").classList.add("hidden"); $("#btnPrev").classList.add("hidden");
-  $("#btnPdf").classList.add("hidden"); $("#btnPrint").classList.add("hidden"); $("#btnMore").classList.add("hidden"); $("#sheetMore").classList.add("hidden"); document.body.classList.remove("sheetMoreOpen");
+  $("#btnPdf").classList.add("hidden"); $("#btnPrint").classList.add("hidden"); $("#btnCoCopy").classList.add("hidden"); $("#btnMore").classList.add("hidden"); $("#sheetMore").classList.add("hidden"); document.body.classList.remove("sheetMoreOpen");
   $("#btnAdmClose").classList.remove("hidden");
   $("#hTitle").textContent = "관리자"; $("#hStep").textContent = "";
   $$("#prog i").forEach(el => el.className = "done");
