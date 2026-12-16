@@ -1630,7 +1630,7 @@ body.admmode .brand:hover img{opacity:.8}
         <label for="chkGenCam" class="photoBtn" data-i18n="photo.cam">📷 사진 찍기</label>
         <label for="chkGenFile" class="photoBtn" data-i18n="chk.file">📁 파일 (PDF·사진)</label>
       </div></div>
-    <div class="f chkUp" style="margin-bottom:0"><label data-i18n="field.chkPre">배치전건강진단 결과지 <span class="hint">선택</span></label>
+    <div class="f chkUp"><label data-i18n="field.chkPre">배치전건강진단 결과지 <span class="hint">선택</span></label>
       <p class="fsub" data-i18n="hint.chkUp">결과지를 사진으로 찍거나 PDF·사진 파일로 올려 주세요. 여러 장이면 최대 3장까지 추가할 수 있어요. 담당자만 확인합니다.</p>
       <div class="chkPages" id="chkPrePages"></div>
       <div class="chkMsg hidden" id="chkPreMsg" role="status"></div>
@@ -1639,6 +1639,16 @@ body.admmode .brand:hover img{opacity:.8}
         <input type="file" accept="image/*,application/pdf,.pdf" id="chkPreFile" class="hidden">
         <label for="chkPreCam" class="photoBtn" data-i18n="photo.cam">📷 사진 찍기</label>
         <label for="chkPreFile" class="photoBtn" data-i18n="chk.file">📁 파일 (PDF·사진)</label>
+      </div></div>
+    <div class="f chkUp" id="chkVasBox" style="margin-bottom:0"><label data-i18n="field.chkVas">혈관건강도(유비오맥파) 결과지 <span class="hint">선택</span></label>
+      <p class="fsub" data-i18n="hint.chkVas">일반건강진단 결과지가 없으면, 유비오맥파로 측정한 결과지를 올려 주세요. PDF 그대로 올리면 됩니다.</p>
+      <div class="chkPages" id="chkVasPages"></div>
+      <div class="chkMsg hidden" id="chkVasMsg" role="status"></div>
+      <div class="photoBtns" id="chkVasBtn">
+        <input type="file" accept="image/*" capture="environment" id="chkVasCam" class="hidden">
+        <input type="file" accept="image/*,application/pdf,.pdf" id="chkVasFile" class="hidden">
+        <label for="chkVasCam" class="photoBtn" data-i18n="photo.cam">📷 사진 찍기</label>
+        <label for="chkVasFile" class="photoBtn" data-i18n="chk.file">📁 파일 (PDF·사진)</label>
       </div></div></div>
   <div class="card"><h3 data-i18n="card.disease">개인 지병</h3>
     <div class="f"><label data-i18n="field.hasDisease">앓고 있는 질병 <span class="req">*</span></label>
@@ -2473,7 +2483,7 @@ function loadFirebase(){
 }
 
 const I18N = {
-ko:{ "field.rank":"직급 <span class=\"req\">*</span>","err.rank":"직급을 골라 주세요.","rank.lead":"작업반장","rank.skill":"기공 (기술자)","rank.helper":"조공 (보조)","rank.equip":"장비운전원","rank.labor":"보통인부","rank.etc":"기타 (안전감시단·경비)","job.first":"직급을 먼저 골라 주세요.","job.q":"직종 검색 (예: 형틀, 타일)","job.none":"찾는 직종이 없어요. '토목·조경·기타'에서 '기타'를 골라 주세요.","job.picked":"선택한 직종","job.g1":"골조","job.g2":"조적·미장·방수","job.g3":"타일·석공·내장","job.g4":"창호·도장·가구","job.g5":"전기·설비","job.g6":"토목·조경·기타","opt.otherNation":"다른 나라","visa.etc":"기타 (직접 입력)", "visa.F4":"재외동포(F4)","visa.F2":"거주(F-2)","visa.F5":"영주(F-5)","visa.F6":"결혼이민(F-6)","visa.H2":"방문취업(H-2)","visa.E92":"건 설 업(E-9-2)","visa.none":"해당없음", "field.nameEn":"영문 이름 (외국인등록증에 적힌 그대로) <span class=\"req\">*</span>", "err.nameEn":"외국인등록증에 적힌 영문 이름을 입력해 주세요.", "nc.pending":"사진 속 이름을 확인하는 중…", "nc.ok":"✓ 입력한 이름과 확인됐어요.", "nc.mismatch":"사진에서 입력한 이름이 확인되지 않아요. 본인 것이 맞는지 확인해 주세요.", "nc.unread":"사진에서 글자를 읽지 못했어요. 밝고 선명하게 다시 찍으면 좋아요.", "nc.note":" 그대로 제출해도 되지만, 담당자가 따로 확인합니다.", "field.smokeType":"흡연 종류 <span class=\"hint\">여러 개 선택 가능</span>", "opt.st1":"연초 (일반담배)", "opt.st2":"궐련형 전자담배", "opt.st3":"액상형 전자담배", "err.smokeType":"흡연 종류를 골라 주세요.", "field.drinkAmt":"주량 <span class=\"req\">*</span>", "hint.drinkAmt":"마시는 술을 누르고, 한 번에 마시는 양을 병 또는 잔으로 적어 주세요. 여러 개 선택 가능", "err.drinkAmt":"마시는 술을 고르고 양을 적어 주세요.", "dk.soju":"소주", "dk.beer":"맥주", "dk.mak":"막걸리", "dk.wine":"와인", "dk.liq":"양주", "unit.bottle":"병", "mph.count":"{n}장 / 최대 4장", "mph.full":"사진은 최대 4장까지 올릴 수 있어요.", "err.eduPhoto":"이수증 사진을 1장 이상 올려 주세요.", "hint.eduPhoto":"선택 첨부입니다. 이수증이 잘 보이게 찍어 주세요. 최대 4장까지 올릴 수 있으며, 첨부하지 않아도 다음 단계로 넘어갈 수 있습니다.", "err.idPhoto":"신분증 또는 외국인등록증 사진을 올려 주세요.", "field.chkGen":"일반건강진단 결과지 <span class=\"hint\">선택</span>", "field.chkPre":"배치전건강진단 결과지 <span class=\"hint\">선택</span>", "hint.chkUp":"결과지를 사진으로 찍거나 PDF·사진 파일로 올려 주세요. 여러 장이면 최대 3장까지 추가할 수 있어요. 담당자만 확인합니다.", "chk.file":"📁 파일 (PDF·사진)", "chk.busy":"결과지를 확인하는 중…", "chk.ok":"올렸어요 ({n}장)", "chk.retry":"다시 올려 주세요.", "chk.force":"그래도 이 파일로 올리기", "chk.bad.small":"해상도가 너무 낮아 글씨를 알아보기 어려워요.", "chk.bad.blur":"글씨가 흐리거나 뭉개져 보여요. 흔들리지 않게 다시 찍어 주세요.", "chk.bad.dark":"너무 어두워요. 밝은 곳에서 다시 찍어 주세요.", "chk.bad.contrast":"글씨가 흐릿하게 보여요(빛 반사·흐린 인쇄). 다시 찍어 주세요.", "chk.bad.read":"파일을 열 수 없어요.", "chk.full":"최대 3장까지 올릴 수 있어요.", "chk.type":"PDF 또는 사진 파일만 올릴 수 있어요.", "chk.pw":"이 PDF는 비밀번호가 걸려 있어요. 비밀번호를 입력해 주세요 (보통 생년월일 6자리 또는 8자리).", "chk.pwWrong":"비밀번호가 맞지 않아요. 다시 입력해 주세요.", "opt.th":"태국", "opt.ru":"러시아", "opt.rhP":"Rh+", "opt.rhN":"Rh−", "card.idPhoto":"신분증 또는 외국인등록증 사진 (선택)",         "field.visaEtc":"체류자격 직접 입력", "start.bpNote":"혈압 측정은 <b>안전교육장에서 안전보건담당자<br>입회하에</b> 측정합니다.<br>미리 측정하지 마세요.", "bigtext":"글씨 크게 보기",
+ko:{ "field.rank":"직급 <span class=\"req\">*</span>","err.rank":"직급을 골라 주세요.","rank.lead":"작업반장","rank.skill":"기공 (기술자)","rank.helper":"조공 (보조)","rank.equip":"장비운전원","rank.labor":"보통인부","rank.etc":"기타 (안전감시단·경비)","job.first":"직급을 먼저 골라 주세요.","job.q":"직종 검색 (예: 형틀, 타일)","job.none":"찾는 직종이 없어요. '토목·조경·기타'에서 '기타'를 골라 주세요.","job.picked":"선택한 직종","job.g1":"골조","job.g2":"조적·미장·방수","job.g3":"타일·석공·내장","job.g4":"창호·도장·가구","job.g5":"전기·설비","job.g6":"토목·조경·기타","opt.otherNation":"다른 나라","visa.etc":"기타 (직접 입력)", "visa.F4":"재외동포(F4)","visa.F2":"거주(F-2)","visa.F5":"영주(F-5)","visa.F6":"결혼이민(F-6)","visa.H2":"방문취업(H-2)","visa.E92":"건 설 업(E-9-2)","visa.none":"해당없음", "field.nameEn":"영문 이름 (외국인등록증에 적힌 그대로) <span class=\"req\">*</span>", "err.nameEn":"외국인등록증에 적힌 영문 이름을 입력해 주세요.", "nc.pending":"사진 속 이름을 확인하는 중…", "nc.ok":"✓ 입력한 이름과 확인됐어요.", "nc.mismatch":"사진에서 입력한 이름이 확인되지 않아요. 본인 것이 맞는지 확인해 주세요.", "nc.unread":"사진에서 글자를 읽지 못했어요. 밝고 선명하게 다시 찍으면 좋아요.", "nc.note":" 그대로 제출해도 되지만, 담당자가 따로 확인합니다.", "field.smokeType":"흡연 종류 <span class=\"hint\">여러 개 선택 가능</span>", "opt.st1":"연초 (일반담배)", "opt.st2":"궐련형 전자담배", "opt.st3":"액상형 전자담배", "err.smokeType":"흡연 종류를 골라 주세요.", "field.drinkAmt":"주량 <span class=\"req\">*</span>", "hint.drinkAmt":"마시는 술을 누르고, 한 번에 마시는 양을 병 또는 잔으로 적어 주세요. 여러 개 선택 가능", "err.drinkAmt":"마시는 술을 고르고 양을 적어 주세요.", "dk.soju":"소주", "dk.beer":"맥주", "dk.mak":"막걸리", "dk.wine":"와인", "dk.liq":"양주", "unit.bottle":"병", "mph.count":"{n}장 / 최대 4장", "mph.full":"사진은 최대 4장까지 올릴 수 있어요.", "err.eduPhoto":"이수증 사진을 1장 이상 올려 주세요.", "hint.eduPhoto":"선택 첨부입니다. 이수증이 잘 보이게 찍어 주세요. 최대 4장까지 올릴 수 있으며, 첨부하지 않아도 다음 단계로 넘어갈 수 있습니다.", "err.idPhoto":"신분증 또는 외국인등록증 사진을 올려 주세요.", "field.chkGen":"일반건강진단 결과지 <span class=\"hint\">선택</span>", "field.chkVas":"혈관건강도(유비오맥파) 결과지 <span class=\"hint\">선택</span>", "hint.chkVas":"일반건강진단 결과지가 없으면, 유비오맥파로 측정한 결과지를 올려 주세요. PDF 그대로 올리면 됩니다.", "field.chkPre":"배치전건강진단 결과지 <span class=\"hint\">선택</span>", "hint.chkUp":"결과지를 사진으로 찍거나 PDF·사진 파일로 올려 주세요. 여러 장이면 최대 3장까지 추가할 수 있어요. 담당자만 확인합니다.", "chk.file":"📁 파일 (PDF·사진)", "chk.busy":"결과지를 확인하는 중…", "chk.ok":"올렸어요 ({n}장)", "chk.retry":"다시 올려 주세요.", "chk.force":"그래도 이 파일로 올리기", "chk.bad.small":"해상도가 너무 낮아 글씨를 알아보기 어려워요.", "chk.bad.blur":"글씨가 흐리거나 뭉개져 보여요. 흔들리지 않게 다시 찍어 주세요.", "chk.bad.dark":"너무 어두워요. 밝은 곳에서 다시 찍어 주세요.", "chk.bad.contrast":"글씨가 흐릿하게 보여요(빛 반사·흐린 인쇄). 다시 찍어 주세요.", "chk.bad.read":"파일을 열 수 없어요.", "chk.full":"최대 3장까지 올릴 수 있어요.", "chk.type":"PDF 또는 사진 파일만 올릴 수 있어요.", "chk.pw":"이 PDF는 비밀번호가 걸려 있어요. 비밀번호를 입력해 주세요 (보통 생년월일 6자리 또는 8자리).", "chk.pwWrong":"비밀번호가 맞지 않아요. 다시 입력해 주세요.", "opt.th":"태국", "opt.ru":"러시아", "opt.rhP":"Rh+", "opt.rhN":"Rh−", "card.idPhoto":"신분증 또는 외국인등록증 사진 (선택)",         "field.visaEtc":"체류자격 직접 입력", "start.bpNote":"혈압 측정은 <b>안전교육장에서 안전보건담당자<br>입회하에</b> 측정합니다.<br>미리 측정하지 마세요.", "bigtext":"글씨 크게 보기",
 "start.title":"안전교육 전<br>작성해 주세요","start.sub":"약 5분 걸립니다. 다 쓰면 저장 버튼을 누르세요.",
 "resume.title":"쓰다 만 내용이 있습니다","resume.go":"이어서 쓰기","resume.new":"처음부터","resume.at":"{n}단계까지 쓰셨습니다","already.title":"이미 제출하셨습니다","already.new":"다른 사람 것 작성하기","already.at":"제출 완료 · 현장에서 담당자가 확인합니다","already.again":"다른 업체로 다시 제출 (내용 그대로)","co.other":"목록에 없어요 · 직접 입력","co.list":"목록에서 고르기","photo.cam":"📷 사진 찍기","photo.gallery":"🖼 사진첩","photo.file":"📁 파일","addphoto.title":"사진을 나중에 올릴 수 있습니다","addphoto.desc":"신분증·이수증 사진을 지금 찍어 올리면 현장에서 바로 확인됩니다.","finphoto.title":"신분증 · 이수증 사진 (선택)","finphoto.desc":"사진 없이도 저장할 수 있습니다. 지금 첨부하면 입력한 이름과 사진 속 이름을 자동으로 대조합니다.","consent.blockTitle":"현장에서 근무할 수 없습니다","consent.blockWhich":"에 동의하지 않으셨습니다.","consent.blockWhy":"이 정보는 산업안전보건법에 따라 근로자 안전 관리에 반드시 필요합니다. 동의하지 않으시면 <b>현장 출입과 근무가 불가능</b>합니다.","consent.blockAsk":"동의하시겠습니까? 궁금한 점은 소속 회사 담당자에게 문의해 주세요.","consent.blockClose":"닫기","consent.blockFix":"동의로 바꾸기","field.checkupUrl":"일반건강진단 결과 조회 주소 <span class=\"hint\">선택</span>","hint.checkupUrl":"병원·검진기관에서 받은 결과 조회 링크를 붙여 넣으세요. 담당자만 확인하며, 인쇄 양식에는 들어가지 않습니다.","err.checkupUrl":"주소는 http:// 또는 https:// 로 시작해야 합니다.","field.preCheckupUrl":"배치전건강진단 결과 조회 주소 <span class=\"hint\">선택</span>","photo.sample":"예시 보기","start.prepTitle":"준비물","start.prep1":"· 신분증 (생년월일·국적 확인)","start.prep2":"· 기초안전보건교육 이수증","start.prep3":"· 혈압 측정 결과",
 "start.note":"작성한 내용은 <b>현장 안전보건팀만</b> 열람하며, 준공 후 3년간 보관 후 파기합니다.",
@@ -2543,7 +2553,7 @@ ko:{ "field.rank":"직급 <span class=\"req\">*</span>","err.rank":"직급을 �
 "lead.9.h":"저장되었습니다","lead.9.p":"안전관리자에게 알려 주세요. 출력은 사무실 컴퓨터에서 합니다.",
 "btn.newOne":"다른 사람 작성 시작","btn.prev":"이전","btn.next":"다음" },
 
-vi:{ "field.rank":"Vị trí <span class=\"req\">*</span>","err.rank":"Vui lòng chọn vị trí.","rank.lead":"Tổ trưởng","rank.skill":"Thợ chính (기공)","rank.helper":"Thợ phụ (조공)","rank.equip":"Lái máy","rank.labor":"Lao động phổ thông","rank.etc":"Khác (giám sát an toàn·bảo vệ)","job.first":"Hãy chọn vị trí trước.","job.q":"Tìm nghề (tiếng Hàn, VD: 형틀)","job.none":"Không tìm thấy. Hãy chọn '기타'.","job.picked":"Đã chọn","job.g1":"Kết cấu","job.g2":"Xây·Trát·Chống thấm","job.g3":"Ốp lát·Đá·Nội thất","job.g4":"Cửa·Sơn·Đồ gỗ","job.g5":"Điện·Cơ điện","job.g6":"Dân dụng·Cảnh quan·Khác","opt.otherNation":"Nước khác","visa.etc":"Khác (tự nhập)", "visa.F4":"Kiều bào(F4)","visa.F2":"Cư trú(F-2)","visa.F5":"Thường trú(F-5)","visa.F6":"Kết hôn(F-6)","visa.H2":"Lao động thăm thân(H-2)","visa.E92":"Xây dựng(E-9-2)","visa.none":"Không áp dụng", "field.nameEn":"Họ tên tiếng Anh (đúng như trên thẻ đăng ký) <span class=\"req\">*</span>", "err.nameEn":"Vui lòng nhập họ tên tiếng Anh như trên thẻ.", "nc.pending":"Đang kiểm tra tên trong ảnh…", "nc.ok":"✓ Tên khớp với thông tin đã nhập.", "nc.mismatch":"Không thấy tên đã nhập trong ảnh. Hãy kiểm tra có đúng giấy tờ của bạn không.", "nc.unread":"Không đọc được chữ trong ảnh. Nên chụp lại sáng và rõ hơn.", "nc.note":" Bạn vẫn có thể nộp, người phụ trách sẽ kiểm tra lại.", "field.smokeType":"Loại thuốc <span class=\"hint\">chọn nhiều</span>", "opt.st1":"Thuốc lá điếu", "opt.st2":"Thuốc lá làm nóng (IQOS…)", "opt.st3":"Thuốc lá điện tử (dạng lỏng)", "err.smokeType":"Vui lòng chọn loại thuốc.", "field.drinkAmt":"Tửu lượng <span class=\"req\">*</span>", "hint.drinkAmt":"Chọn loại rượu bạn uống và ghi lượng mỗi lần (chai hoặc ly). Có thể chọn nhiều.", "err.drinkAmt":"Vui lòng chọn loại rượu và ghi lượng.", "dk.soju":"Soju", "dk.beer":"Bia", "dk.mak":"Makgeolli", "dk.wine":"Rượu vang", "dk.liq":"Rượu mạnh", "unit.bottle":"chai", "mph.count":"{n} ảnh / tối đa 4", "mph.full":"Chỉ tải được tối đa 4 ảnh.", "err.eduPhoto":"Vui lòng tải ít nhất 1 ảnh chứng chỉ.", "hint.eduPhoto":"Không bắt buộc. Chụp rõ chứng chỉ, tối đa 4 ảnh. Có thể tiếp tục mà không tải ảnh.", "err.idPhoto":"Vui lòng tải ảnh CMND/CCCD hoặc thẻ đăng ký người nước ngoài.", "field.chkGen":"Kết quả khám sức khỏe tổng quát <span class=\"hint\">không bắt buộc</span>", "field.chkPre":"Kết quả khám sức khỏe trước khi bố trí <span class=\"hint\">không bắt buộc</span>", "hint.chkUp":"Chụp ảnh hoặc tải lên tệp PDF/ảnh của phiếu kết quả. Tối đa 3 trang. Chỉ người phụ trách xem.", "chk.file":"📁 Tệp (PDF·ảnh)", "chk.busy":"Đang kiểm tra…", "chk.ok":"Đã tải lên ({n} trang)", "chk.retry":"Vui lòng tải lên lại.", "chk.force":"Vẫn dùng tệp này", "chk.bad.small":"Độ phân giải quá thấp, khó đọc chữ.", "chk.bad.blur":"Chữ bị mờ hoặc nhòe. Hãy chụp lại, giữ máy chắc tay.", "chk.bad.dark":"Ảnh quá tối. Hãy chụp lại ở nơi sáng.", "chk.bad.contrast":"Chữ bị nhạt (lóa sáng hoặc in mờ). Hãy chụp lại.", "chk.bad.read":"Không mở được tệp.", "chk.full":"Tối đa 3 trang.", "chk.type":"Chỉ chấp nhận tệp PDF hoặc ảnh.", "chk.pw":"PDF này có mật khẩu. Hãy nhập mật khẩu (thường là ngày sinh 6 hoặc 8 số).", "chk.pwWrong":"Mật khẩu không đúng. Hãy nhập lại.", "opt.th":"Thái Lan", "opt.ru":"Nga", "opt.rhP":"Rh+", "opt.rhN":"Rh−", "card.idPhoto":"Ảnh CMND/CCCD hoặc thẻ đăng ký người nước ngoài (không bắt buộc)",         "field.visaEtc":"Nhập loại visa", "start.bpNote":"Huyết áp sẽ được đo <b>tại phòng đào tạo an toàn, có cán bộ an toàn – sức khỏe giám sát</b>.<br>Vui lòng không đo trước.", "bigtext":"Phóng to chữ",
+vi:{ "field.rank":"Vị trí <span class=\"req\">*</span>","err.rank":"Vui lòng chọn vị trí.","rank.lead":"Tổ trưởng","rank.skill":"Thợ chính (기공)","rank.helper":"Thợ phụ (조공)","rank.equip":"Lái máy","rank.labor":"Lao động phổ thông","rank.etc":"Khác (giám sát an toàn·bảo vệ)","job.first":"Hãy chọn vị trí trước.","job.q":"Tìm nghề (tiếng Hàn, VD: 형틀)","job.none":"Không tìm thấy. Hãy chọn '기타'.","job.picked":"Đã chọn","job.g1":"Kết cấu","job.g2":"Xây·Trát·Chống thấm","job.g3":"Ốp lát·Đá·Nội thất","job.g4":"Cửa·Sơn·Đồ gỗ","job.g5":"Điện·Cơ điện","job.g6":"Dân dụng·Cảnh quan·Khác","opt.otherNation":"Nước khác","visa.etc":"Khác (tự nhập)", "visa.F4":"Kiều bào(F4)","visa.F2":"Cư trú(F-2)","visa.F5":"Thường trú(F-5)","visa.F6":"Kết hôn(F-6)","visa.H2":"Lao động thăm thân(H-2)","visa.E92":"Xây dựng(E-9-2)","visa.none":"Không áp dụng", "field.nameEn":"Họ tên tiếng Anh (đúng như trên thẻ đăng ký) <span class=\"req\">*</span>", "err.nameEn":"Vui lòng nhập họ tên tiếng Anh như trên thẻ.", "nc.pending":"Đang kiểm tra tên trong ảnh…", "nc.ok":"✓ Tên khớp với thông tin đã nhập.", "nc.mismatch":"Không thấy tên đã nhập trong ảnh. Hãy kiểm tra có đúng giấy tờ của bạn không.", "nc.unread":"Không đọc được chữ trong ảnh. Nên chụp lại sáng và rõ hơn.", "nc.note":" Bạn vẫn có thể nộp, người phụ trách sẽ kiểm tra lại.", "field.smokeType":"Loại thuốc <span class=\"hint\">chọn nhiều</span>", "opt.st1":"Thuốc lá điếu", "opt.st2":"Thuốc lá làm nóng (IQOS…)", "opt.st3":"Thuốc lá điện tử (dạng lỏng)", "err.smokeType":"Vui lòng chọn loại thuốc.", "field.drinkAmt":"Tửu lượng <span class=\"req\">*</span>", "hint.drinkAmt":"Chọn loại rượu bạn uống và ghi lượng mỗi lần (chai hoặc ly). Có thể chọn nhiều.", "err.drinkAmt":"Vui lòng chọn loại rượu và ghi lượng.", "dk.soju":"Soju", "dk.beer":"Bia", "dk.mak":"Makgeolli", "dk.wine":"Rượu vang", "dk.liq":"Rượu mạnh", "unit.bottle":"chai", "mph.count":"{n} ảnh / tối đa 4", "mph.full":"Chỉ tải được tối đa 4 ảnh.", "err.eduPhoto":"Vui lòng tải ít nhất 1 ảnh chứng chỉ.", "hint.eduPhoto":"Không bắt buộc. Chụp rõ chứng chỉ, tối đa 4 ảnh. Có thể tiếp tục mà không tải ảnh.", "err.idPhoto":"Vui lòng tải ảnh CMND/CCCD hoặc thẻ đăng ký người nước ngoài.", "field.chkGen":"Kết quả khám sức khỏe tổng quát <span class=\"hint\">không bắt buộc</span>", "field.chkVas":"Kết quả đo sức khỏe mạch máu (uBioMacpa) <span class=\"hint\">không bắt buộc</span>", "hint.chkVas":"Nếu không có kết quả khám sức khỏe tổng quát, hãy tải lên kết quả đo uBioMacpa. Có thể tải nguyên tệp PDF.", "field.chkPre":"Kết quả khám sức khỏe trước khi bố trí <span class=\"hint\">không bắt buộc</span>", "hint.chkUp":"Chụp ảnh hoặc tải lên tệp PDF/ảnh của phiếu kết quả. Tối đa 3 trang. Chỉ người phụ trách xem.", "chk.file":"📁 Tệp (PDF·ảnh)", "chk.busy":"Đang kiểm tra…", "chk.ok":"Đã tải lên ({n} trang)", "chk.retry":"Vui lòng tải lên lại.", "chk.force":"Vẫn dùng tệp này", "chk.bad.small":"Độ phân giải quá thấp, khó đọc chữ.", "chk.bad.blur":"Chữ bị mờ hoặc nhòe. Hãy chụp lại, giữ máy chắc tay.", "chk.bad.dark":"Ảnh quá tối. Hãy chụp lại ở nơi sáng.", "chk.bad.contrast":"Chữ bị nhạt (lóa sáng hoặc in mờ). Hãy chụp lại.", "chk.bad.read":"Không mở được tệp.", "chk.full":"Tối đa 3 trang.", "chk.type":"Chỉ chấp nhận tệp PDF hoặc ảnh.", "chk.pw":"PDF này có mật khẩu. Hãy nhập mật khẩu (thường là ngày sinh 6 hoặc 8 số).", "chk.pwWrong":"Mật khẩu không đúng. Hãy nhập lại.", "opt.th":"Thái Lan", "opt.ru":"Nga", "opt.rhP":"Rh+", "opt.rhN":"Rh−", "card.idPhoto":"Ảnh CMND/CCCD hoặc thẻ đăng ký người nước ngoài (không bắt buộc)",         "field.visaEtc":"Nhập loại visa", "start.bpNote":"Huyết áp sẽ được đo <b>tại phòng đào tạo an toàn, có cán bộ an toàn – sức khỏe giám sát</b>.<br>Vui lòng không đo trước.", "bigtext":"Phóng to chữ",
 "start.title":"Điền trước khi<br>huấn luyện an toàn","start.sub":"Mất khoảng 5 phút. Điền xong hãy nhấn Lưu.",
 "resume.title":"Bạn có phần chưa viết xong","resume.go":"Viết tiếp","resume.new":"Bắt đầu lại","resume.at":"Đã viết đến bước {n}","already.title":"Bạn đã nộp rồi","already.new":"Viết cho người khác","already.at":"Đã nộp · Cán bộ sẽ kiểm tra tại công trường","already.again":"Nộp lại cho công ty khác (giữ nội dung)","co.other":"Không có trong danh sách · Tự nhập","co.list":"Chọn từ danh sách","photo.cam":"📷 Chụp ảnh","photo.gallery":"🖼 Thư viện","photo.file":"📁 Tệp","addphoto.title":"Có thể tải ảnh lên sau","addphoto.desc":"Chụp và tải ảnh giấy tờ, chứng chỉ ngay bây giờ để công trường xác nhận nhanh.","finphoto.title":"Ảnh giấy tờ tùy thân · chứng chỉ (không bắt buộc)","finphoto.desc":"Có thể lưu mà không cần ảnh. Nếu tải ảnh ngay, hệ thống sẽ đối chiếu tên trên ảnh với tên đã nhập.","consent.blockTitle":"Không thể làm việc tại công trường","consent.blockWhich":" — bạn chưa đồng ý.","consent.blockWhy":"Thông tin này là bắt buộc theo Luật An toàn vệ sinh lao động để quản lý an toàn người lao động. Nếu không đồng ý, bạn <b>không thể vào và làm việc tại công trường</b>.","consent.blockAsk":"Bạn có đồng ý không? Nếu có thắc mắc, vui lòng hỏi người phụ trách của công ty bạn.","consent.blockClose":"Đóng","consent.blockFix":"Chuyển sang đồng ý","field.checkupUrl":"Địa chỉ tra cứu kết quả khám sức khỏe <span class=\"hint\">tùy chọn</span>","hint.checkupUrl":"Dán đường link tra cứu kết quả do bệnh viện/cơ sở khám cung cấp. Chỉ người phụ trách xem, không in vào biểu mẫu.","err.checkupUrl":"Địa chỉ phải bắt đầu bằng http:// hoặc https://.","field.preCheckupUrl":"Địa chỉ tra cứu kết quả khám trước bố trí <span class=\"hint\">tùy chọn</span>","photo.sample":"Xem mẫu","start.prepTitle":"Cần chuẩn bị","start.prep1":"· Giấy tờ tùy thân (ngày sinh, quốc tịch)","start.prep2":"· Chứng chỉ đào tạo an toàn cơ bản","start.prep3":"· Kết quả đo huyết áp",
 "start.note":"Nội dung chỉ <b>Đội an toàn công trường</b> được xem, lưu 3 năm sau khi hoàn công rồi hủy.",
@@ -2613,7 +2623,7 @@ vi:{ "field.rank":"Vị trí <span class=\"req\">*</span>","err.rank":"Vui lòng
 "lead.9.h":"Đã lưu thành công","lead.9.p":"Hãy báo cho quản lý an toàn. Việc in sẽ thực hiện ở máy tính văn phòng.",
 "btn.newOne":"Bắt đầu cho người khác","btn.prev":"Trước","btn.next":"Tiếp theo" },
 
-zh:{ "field.rank":"职级 <span class=\"req\">*</span>","err.rank":"请选择职级。","rank.lead":"班组长","rank.skill":"技工 (기공)","rank.helper":"辅工 (조공)","rank.equip":"设备操作员","rank.labor":"普通工","rank.etc":"其他（安全监督·保安）","job.first":"请先选择职级。","job.q":"搜索工种（韩文，例：형틀）","job.none":"找不到时请选择“기타”。","job.picked":"已选择","job.g1":"主体结构","job.g2":"砌筑·抹灰·防水","job.g3":"瓷砖·石材·内装","job.g4":"门窗·涂装·家具","job.g5":"电气·设备","job.g6":"土木·绿化·其他","opt.otherNation":"其他国家","visa.etc":"其他（直接输入）", "visa.F4":"在外同胞(F4)","visa.F2":"居住(F-2)","visa.F5":"永久居留(F-5)","visa.F6":"结婚移民(F-6)","visa.H2":"访问就业(H-2)","visa.E92":"建设业(E-9-2)","visa.none":"不适用", "field.nameEn":"英文姓名（与外国人登录证一致）<span class=\"req\">*</span>", "err.nameEn":"请输入外国人登录证上的英文姓名。", "nc.pending":"正在核对照片中的姓名…", "nc.ok":"✓ 与填写的姓名一致。", "nc.mismatch":"照片中未找到您填写的姓名，请确认是否为本人证件。", "nc.unread":"无法识别照片中的文字，建议在明亮处清晰重拍。", "nc.note":" 仍可提交，负责人会另行核对。", "field.smokeType":"吸烟种类 <span class=\"hint\">可多选</span>", "opt.st1":"普通香烟", "opt.st2":"加热烟（IQOS等）", "opt.st3":"电子烟（烟油）", "err.smokeType":"请选择吸烟种类。", "field.drinkAmt":"酒量 <span class=\"req\">*</span>", "hint.drinkAmt":"选择您喝的酒，并填写一次喝的量（瓶或杯），可多选。", "err.drinkAmt":"请选择酒的种类并填写数量。", "dk.soju":"烧酒", "dk.beer":"啤酒", "dk.mak":"米酒", "dk.wine":"葡萄酒", "dk.liq":"洋酒", "unit.bottle":"瓶", "mph.count":"{n}张 / 最多4张", "mph.full":"最多只能上传4张照片。", "err.eduPhoto":"请至少上传1张结业证照片。", "hint.eduPhoto":"选填。请清楚拍摄结业证，最多4张。不上传也可进入下一步。", "err.idPhoto":"请上传身份证或外国人登录证照片。", "field.chkGen":"一般健康检查结果单 <span class=\"hint\">选填</span>", "field.chkPre":"岗前健康检查结果单 <span class=\"hint\">选填</span>", "hint.chkUp":"请拍照或上传结果单的PDF/图片文件，最多3页。仅负责人查看。", "chk.file":"📁 文件（PDF·图片）", "chk.busy":"正在检查…", "chk.ok":"已上传（{n}页）", "chk.retry":"请重新上传。", "chk.force":"仍使用此文件", "chk.bad.small":"分辨率太低，文字难以辨认。", "chk.bad.blur":"文字模糊不清，请拿稳手机重新拍摄。", "chk.bad.dark":"太暗了，请在明亮处重新拍摄。", "chk.bad.contrast":"文字发淡（反光或打印不清），请重新拍摄。", "chk.bad.read":"无法打开文件。", "chk.full":"最多可上传3页。", "chk.type":"只能上传PDF或图片文件。", "chk.pw":"此PDF有密码，请输入密码（通常为6位或8位出生日期）。", "chk.pwWrong":"密码错误，请重新输入。", "opt.th":"泰国", "opt.ru":"俄罗斯", "opt.rhP":"Rh+", "opt.rhN":"Rh−", "card.idPhoto":"身份证或外国人登录证照片（选填）",         "field.visaEtc":"直接输入签证类型", "start.bpNote":"血压<b>在安全教育场所、由安全保健负责人在场时</b>测量。<br>请勿提前测量。", "bigtext":"放大字体",
+zh:{ "field.rank":"职级 <span class=\"req\">*</span>","err.rank":"请选择职级。","rank.lead":"班组长","rank.skill":"技工 (기공)","rank.helper":"辅工 (조공)","rank.equip":"设备操作员","rank.labor":"普通工","rank.etc":"其他（安全监督·保安）","job.first":"请先选择职级。","job.q":"搜索工种（韩文，例：형틀）","job.none":"找不到时请选择“기타”。","job.picked":"已选择","job.g1":"主体结构","job.g2":"砌筑·抹灰·防水","job.g3":"瓷砖·石材·内装","job.g4":"门窗·涂装·家具","job.g5":"电气·设备","job.g6":"土木·绿化·其他","opt.otherNation":"其他国家","visa.etc":"其他（直接输入）", "visa.F4":"在外同胞(F4)","visa.F2":"居住(F-2)","visa.F5":"永久居留(F-5)","visa.F6":"结婚移民(F-6)","visa.H2":"访问就业(H-2)","visa.E92":"建设业(E-9-2)","visa.none":"不适用", "field.nameEn":"英文姓名（与外国人登录证一致）<span class=\"req\">*</span>", "err.nameEn":"请输入外国人登录证上的英文姓名。", "nc.pending":"正在核对照片中的姓名…", "nc.ok":"✓ 与填写的姓名一致。", "nc.mismatch":"照片中未找到您填写的姓名，请确认是否为本人证件。", "nc.unread":"无法识别照片中的文字，建议在明亮处清晰重拍。", "nc.note":" 仍可提交，负责人会另行核对。", "field.smokeType":"吸烟种类 <span class=\"hint\">可多选</span>", "opt.st1":"普通香烟", "opt.st2":"加热烟（IQOS等）", "opt.st3":"电子烟（烟油）", "err.smokeType":"请选择吸烟种类。", "field.drinkAmt":"酒量 <span class=\"req\">*</span>", "hint.drinkAmt":"选择您喝的酒，并填写一次喝的量（瓶或杯），可多选。", "err.drinkAmt":"请选择酒的种类并填写数量。", "dk.soju":"烧酒", "dk.beer":"啤酒", "dk.mak":"米酒", "dk.wine":"葡萄酒", "dk.liq":"洋酒", "unit.bottle":"瓶", "mph.count":"{n}张 / 最多4张", "mph.full":"最多只能上传4张照片。", "err.eduPhoto":"请至少上传1张结业证照片。", "hint.eduPhoto":"选填。请清楚拍摄结业证，最多4张。不上传也可进入下一步。", "err.idPhoto":"请上传身份证或外国人登录证照片。", "field.chkGen":"一般健康检查结果单 <span class=\"hint\">选填</span>", "field.chkVas":"血管健康度检查结果单（uBioMacpa）<span class=\"hint\">选填</span>", "hint.chkVas":"没有一般健康检查结果单时，请上传uBioMacpa测量结果单。可直接上传PDF。", "field.chkPre":"岗前健康检查结果单 <span class=\"hint\">选填</span>", "hint.chkUp":"请拍照或上传结果单的PDF/图片文件，最多3页。仅负责人查看。", "chk.file":"📁 文件（PDF·图片）", "chk.busy":"正在检查…", "chk.ok":"已上传（{n}页）", "chk.retry":"请重新上传。", "chk.force":"仍使用此文件", "chk.bad.small":"分辨率太低，文字难以辨认。", "chk.bad.blur":"文字模糊不清，请拿稳手机重新拍摄。", "chk.bad.dark":"太暗了，请在明亮处重新拍摄。", "chk.bad.contrast":"文字发淡（反光或打印不清），请重新拍摄。", "chk.bad.read":"无法打开文件。", "chk.full":"最多可上传3页。", "chk.type":"只能上传PDF或图片文件。", "chk.pw":"此PDF有密码，请输入密码（通常为6位或8位出生日期）。", "chk.pwWrong":"密码错误，请重新输入。", "opt.th":"泰国", "opt.ru":"俄罗斯", "opt.rhP":"Rh+", "opt.rhN":"Rh−", "card.idPhoto":"身份证或外国人登录证照片（选填）",         "field.visaEtc":"直接输入签证类型", "start.bpNote":"血压<b>在安全教育场所、由安全保健负责人在场时</b>测量。<br>请勿提前测量。", "bigtext":"放大字体",
 "start.title":"请在安全教育前<br>填写此表","start.sub":"大约需要5分钟。填完后请点击保存。",
 "resume.title":"有未填完的内容","resume.go":"继续填写","resume.new":"重新开始","resume.at":"已填写到第 {n} 步","already.title":"您已提交","already.new":"为他人填写","already.at":"已提交 · 现场负责人会确认","already.again":"以其他公司身份再次提交（内容不变）","co.other":"列表中没有 · 手动输入","co.list":"从列表中选择","photo.cam":"📷 拍照","photo.gallery":"🖼 相册","photo.file":"📁 文件","addphoto.title":"照片可以稍后上传","addphoto.desc":"现在拍摄并上传身份证、结业证照片，现场可立即确认。","finphoto.title":"身份证件·结业证照片（选填）","finphoto.desc":"不上传照片也可保存。现在上传时，系统将自动核对照片中的姓名与填写的姓名。","consent.blockTitle":"无法在现场工作","consent.blockWhich":"—您未同意。","consent.blockWhy":"根据《产业安全保健法》，这些信息是劳动者安全管理的必需项。若不同意，<b>将无法进入현场并工作</b>。","consent.blockAsk":"您同意吗？如有疑问，请咨询所属公司负责人。","consent.blockClose":"关闭","consent.blockFix":"改为同意","field.checkupUrl":"体检结果查询网址 <span class=\"hint\">选填</span>","hint.checkupUrl":"粘贴医院/体检机构提供的结果查询链接。仅负责人查看，不会打印到表格中。","err.checkupUrl":"网址须以 http:// 或 https:// 开头。","field.preCheckupUrl":"岗前体检结果查询网址 <span class=\"hint\">选填</span>","photo.sample":"查看示例","start.prepTitle":"准备事项","start.prep1":"· 身份证件（确认出生日期、国籍）","start.prep2":"· 基础安全保健教育结业证","start.prep3":"· 血压测量结果",
 "start.note":"填写内容仅供<b>现场安全保健组</b>查阅，竣工后保存3年后销毁。",
@@ -2683,7 +2693,7 @@ zh:{ "field.rank":"职级 <span class=\"req\">*</span>","err.rank":"请选择职
 "lead.9.h":"已保存","lead.9.p":"请告知安全管理员。打印将在办公室电脑上进行。",
 "btn.newOne":"开始为下一位填写","btn.prev":"上一步","btn.next":"下一步" },
 
-th:{ "field.rank":"ตำแหน่ง <span class=\"req\">*</span>","err.rank":"กรุณาเลือกตำแหน่ง","rank.lead":"หัวหน้าชุด","rank.skill":"ช่างฝีมือ (기공)","rank.helper":"ผู้ช่วยช่าง (조공)","rank.equip":"พนักงานขับเครื่องจักร","rank.labor":"แรงงานทั่วไป","rank.etc":"อื่นๆ (ผู้ตรวจความปลอดภัย·รปภ.)","job.first":"กรุณาเลือกตำแหน่งก่อน","job.q":"ค้นหางาน (ภาษาเกาหลี เช่น 형틀)","job.none":"ไม่พบ ให้เลือก '기타'","job.picked":"ที่เลือก","job.g1":"งานโครงสร้าง","job.g2":"ก่ออิฐ·ฉาบ·กันซึม","job.g3":"กระเบื้อง·หิน·ตกแต่งภายใน","job.g4":"หน้าต่าง·ทาสี·เฟอร์นิเจอร์","job.g5":"ไฟฟ้า·ระบบ","job.g6":"โยธา·ภูมิทัศน์·อื่นๆ","opt.otherNation":"ประเทศอื่น","visa.etc":"อื่นๆ (กรอกเอง)", "visa.F4":"ชาวเกาหลีโพ้นทะเล(F4)","visa.F2":"ผู้พำนักอาศัย(F-2)","visa.F5":"ผู้พำนักถาวร(F-5)","visa.F6":"สมรสกับคนเกาหลี(F-6)","visa.H2":"เยี่ยมเยือนเพื่อทำงาน(H-2)","visa.E92":"ก่อสร้าง(E-9-2)","visa.none":"ไม่มี", "field.nameEn":"ชื่อภาษาอังกฤษ (ตามบัตรลงทะเบียนชาวต่างชาติ) <span class=\"req\">*</span>", "err.nameEn":"กรุณาใส่ชื่อภาษาอังกฤษตามบัตร", "nc.pending":"กำลังตรวจสอบชื่อในรูป…", "nc.ok":"✓ ชื่อตรงกับที่กรอกไว้", "nc.mismatch":"ไม่พบชื่อที่กรอกในรูป กรุณาตรวจสอบว่าเป็นของคุณ", "nc.unread":"อ่านตัวอักษรในรูปไม่ได้ ควรถ่ายใหม่ให้สว่างและชัด", "nc.note":" ยังส่งได้ แต่เจ้าหน้าที่จะตรวจสอบอีกครั้ง", "field.smokeType":"ประเภทการสูบ <span class=\"hint\">เลือกได้หลายข้อ</span>", "opt.st1":"บุหรี่มวน", "opt.st2":"บุหรี่ไฟฟ้าแบบให้ความร้อน", "opt.st3":"บุหรี่ไฟฟ้าแบบน้ำยา", "err.smokeType":"กรุณาเลือกประเภทการสูบ", "field.drinkAmt":"ปริมาณการดื่ม <span class=\"req\">*</span>", "hint.drinkAmt":"เลือกเครื่องดื่มที่ดื่ม แล้วใส่ปริมาณต่อครั้ง (ขวดหรือแก้ว) เลือกได้หลายข้อ", "err.drinkAmt":"กรุณาเลือกเครื่องดื่มและใส่ปริมาณ", "dk.soju":"โซจู", "dk.beer":"เบียร์", "dk.mak":"มักกอลลี", "dk.wine":"ไวน์", "dk.liq":"เหล้านอก", "unit.bottle":"ขวด", "mph.count":"{n} รูป / สูงสุด 4", "mph.full":"อัปโหลดได้สูงสุด 4 รูป", "err.eduPhoto":"กรุณาอัปโหลดรูปใบประกาศอย่างน้อย 1 รูป", "hint.eduPhoto":"ไม่บังคับ ถ่ายใบรับรองให้ชัดเจน สูงสุด 4 รูป สามารถไปขั้นต่อไปได้โดยไม่แนบรูป", "err.idPhoto":"กรุณาอัปโหลดรูปบัตรประชาชนหรือบัตรลงทะเบียนชาวต่างชาติ", "field.chkGen":"ผลตรวจสุขภาพทั่วไป <span class=\"hint\">ไม่บังคับ</span>", "field.chkPre":"ผลตรวจสุขภาพก่อนเริ่มงาน <span class=\"hint\">ไม่บังคับ</span>", "hint.chkUp":"ถ่ายรูปหรืออัปโหลดไฟล์ PDF/รูปของใบผลตรวจ สูงสุด 3 หน้า เฉพาะเจ้าหน้าที่เท่านั้นที่ดูได้", "chk.file":"📁 ไฟล์ (PDF·รูป)", "chk.busy":"กำลังตรวจสอบ…", "chk.ok":"อัปโหลดแล้ว ({n} หน้า)", "chk.retry":"กรุณาอัปโหลดใหม่", "chk.force":"ใช้ไฟล์นี้ต่อไป", "chk.bad.small":"ความละเอียดต่ำเกินไป อ่านตัวอักษรได้ยาก", "chk.bad.blur":"ตัวอักษรเบลอ กรุณาถือให้นิ่งแล้วถ่ายใหม่", "chk.bad.dark":"มืดเกินไป กรุณาถ่ายใหม่ในที่สว่าง", "chk.bad.contrast":"ตัวอักษรจาง (แสงสะท้อนหรือพิมพ์ไม่ชัด) กรุณาถ่ายใหม่", "chk.bad.read":"ไม่สามารถเปิดไฟล์ได้", "chk.full":"อัปโหลดได้สูงสุด 3 หน้า", "chk.type":"อัปโหลดได้เฉพาะไฟล์ PDF หรือรูปภาพ", "chk.pw":"PDF นี้มีรหัสผ่าน กรุณาใส่รหัสผ่าน (มักเป็นวันเกิด 6 หรือ 8 หลัก)", "chk.pwWrong":"รหัสผ่านไม่ถูกต้อง กรุณาใส่อีกครั้ง", "opt.th":"ไทย", "opt.ru":"รัสเซีย", "opt.rhP":"Rh+", "opt.rhN":"Rh−", "card.idPhoto":"รูปบัตรประชาชนหรือบัตรลงทะเบียนชาวต่างชาติ (ไม่บังคับ)",         "field.visaEtc":"พิมพ์ประเภทวีซ่า", "start.bpNote":"การวัดความดันโลหิตจะทำ<b>ที่ห้องอบรมความปลอดภัย โดยมีเจ้าหน้าที่ความปลอดภัยและอาชีวอนามัยอยู่ด้วย</b><br>กรุณาอย่าวัดล่วงหน้า", "bigtext":"ขยายตัวอักษร",
+th:{ "field.rank":"ตำแหน่ง <span class=\"req\">*</span>","err.rank":"กรุณาเลือกตำแหน่ง","rank.lead":"หัวหน้าชุด","rank.skill":"ช่างฝีมือ (기공)","rank.helper":"ผู้ช่วยช่าง (조공)","rank.equip":"พนักงานขับเครื่องจักร","rank.labor":"แรงงานทั่วไป","rank.etc":"อื่นๆ (ผู้ตรวจความปลอดภัย·รปภ.)","job.first":"กรุณาเลือกตำแหน่งก่อน","job.q":"ค้นหางาน (ภาษาเกาหลี เช่น 형틀)","job.none":"ไม่พบ ให้เลือก '기타'","job.picked":"ที่เลือก","job.g1":"งานโครงสร้าง","job.g2":"ก่ออิฐ·ฉาบ·กันซึม","job.g3":"กระเบื้อง·หิน·ตกแต่งภายใน","job.g4":"หน้าต่าง·ทาสี·เฟอร์นิเจอร์","job.g5":"ไฟฟ้า·ระบบ","job.g6":"โยธา·ภูมิทัศน์·อื่นๆ","opt.otherNation":"ประเทศอื่น","visa.etc":"อื่นๆ (กรอกเอง)", "visa.F4":"ชาวเกาหลีโพ้นทะเล(F4)","visa.F2":"ผู้พำนักอาศัย(F-2)","visa.F5":"ผู้พำนักถาวร(F-5)","visa.F6":"สมรสกับคนเกาหลี(F-6)","visa.H2":"เยี่ยมเยือนเพื่อทำงาน(H-2)","visa.E92":"ก่อสร้าง(E-9-2)","visa.none":"ไม่มี", "field.nameEn":"ชื่อภาษาอังกฤษ (ตามบัตรลงทะเบียนชาวต่างชาติ) <span class=\"req\">*</span>", "err.nameEn":"กรุณาใส่ชื่อภาษาอังกฤษตามบัตร", "nc.pending":"กำลังตรวจสอบชื่อในรูป…", "nc.ok":"✓ ชื่อตรงกับที่กรอกไว้", "nc.mismatch":"ไม่พบชื่อที่กรอกในรูป กรุณาตรวจสอบว่าเป็นของคุณ", "nc.unread":"อ่านตัวอักษรในรูปไม่ได้ ควรถ่ายใหม่ให้สว่างและชัด", "nc.note":" ยังส่งได้ แต่เจ้าหน้าที่จะตรวจสอบอีกครั้ง", "field.smokeType":"ประเภทการสูบ <span class=\"hint\">เลือกได้หลายข้อ</span>", "opt.st1":"บุหรี่มวน", "opt.st2":"บุหรี่ไฟฟ้าแบบให้ความร้อน", "opt.st3":"บุหรี่ไฟฟ้าแบบน้ำยา", "err.smokeType":"กรุณาเลือกประเภทการสูบ", "field.drinkAmt":"ปริมาณการดื่ม <span class=\"req\">*</span>", "hint.drinkAmt":"เลือกเครื่องดื่มที่ดื่ม แล้วใส่ปริมาณต่อครั้ง (ขวดหรือแก้ว) เลือกได้หลายข้อ", "err.drinkAmt":"กรุณาเลือกเครื่องดื่มและใส่ปริมาณ", "dk.soju":"โซจู", "dk.beer":"เบียร์", "dk.mak":"มักกอลลี", "dk.wine":"ไวน์", "dk.liq":"เหล้านอก", "unit.bottle":"ขวด", "mph.count":"{n} รูป / สูงสุด 4", "mph.full":"อัปโหลดได้สูงสุด 4 รูป", "err.eduPhoto":"กรุณาอัปโหลดรูปใบประกาศอย่างน้อย 1 รูป", "hint.eduPhoto":"ไม่บังคับ ถ่ายใบรับรองให้ชัดเจน สูงสุด 4 รูป สามารถไปขั้นต่อไปได้โดยไม่แนบรูป", "err.idPhoto":"กรุณาอัปโหลดรูปบัตรประชาชนหรือบัตรลงทะเบียนชาวต่างชาติ", "field.chkGen":"ผลตรวจสุขภาพทั่วไป <span class=\"hint\">ไม่บังคับ</span>", "field.chkVas":"ผลตรวจสุขภาพหลอดเลือด (uBioMacpa) <span class=\"hint\">ไม่บังคับ</span>", "hint.chkVas":"หากไม่มีผลตรวจสุขภาพทั่วไป ให้อัปโหลดผลตรวจ uBioMacpa อัปโหลดไฟล์ PDF ได้เลย", "field.chkPre":"ผลตรวจสุขภาพก่อนเริ่มงาน <span class=\"hint\">ไม่บังคับ</span>", "hint.chkUp":"ถ่ายรูปหรืออัปโหลดไฟล์ PDF/รูปของใบผลตรวจ สูงสุด 3 หน้า เฉพาะเจ้าหน้าที่เท่านั้นที่ดูได้", "chk.file":"📁 ไฟล์ (PDF·รูป)", "chk.busy":"กำลังตรวจสอบ…", "chk.ok":"อัปโหลดแล้ว ({n} หน้า)", "chk.retry":"กรุณาอัปโหลดใหม่", "chk.force":"ใช้ไฟล์นี้ต่อไป", "chk.bad.small":"ความละเอียดต่ำเกินไป อ่านตัวอักษรได้ยาก", "chk.bad.blur":"ตัวอักษรเบลอ กรุณาถือให้นิ่งแล้วถ่ายใหม่", "chk.bad.dark":"มืดเกินไป กรุณาถ่ายใหม่ในที่สว่าง", "chk.bad.contrast":"ตัวอักษรจาง (แสงสะท้อนหรือพิมพ์ไม่ชัด) กรุณาถ่ายใหม่", "chk.bad.read":"ไม่สามารถเปิดไฟล์ได้", "chk.full":"อัปโหลดได้สูงสุด 3 หน้า", "chk.type":"อัปโหลดได้เฉพาะไฟล์ PDF หรือรูปภาพ", "chk.pw":"PDF นี้มีรหัสผ่าน กรุณาใส่รหัสผ่าน (มักเป็นวันเกิด 6 หรือ 8 หลัก)", "chk.pwWrong":"รหัสผ่านไม่ถูกต้อง กรุณาใส่อีกครั้ง", "opt.th":"ไทย", "opt.ru":"รัสเซีย", "opt.rhP":"Rh+", "opt.rhN":"Rh−", "card.idPhoto":"รูปบัตรประชาชนหรือบัตรลงทะเบียนชาวต่างชาติ (ไม่บังคับ)",         "field.visaEtc":"พิมพ์ประเภทวีซ่า", "start.bpNote":"การวัดความดันโลหิตจะทำ<b>ที่ห้องอบรมความปลอดภัย โดยมีเจ้าหน้าที่ความปลอดภัยและอาชีวอนามัยอยู่ด้วย</b><br>กรุณาอย่าวัดล่วงหน้า", "bigtext":"ขยายตัวอักษร",
 "start.title":"กรุณากรอกก่อน<br>อบรมความปลอดภัย","start.sub":"ใช้เวลาประมาณ 5 นาที เมื่อกรอกเสร็จให้กดบันทึก",
 "resume.title":"มีข้อมูลที่กรอกค้างไว้","resume.go":"กรอกต่อ","resume.new":"เริ่มใหม่","resume.at":"กรอกถึงขั้นตอนที่ {n}","already.title":"คุณส่งแล้ว","already.new":"กรอกให้คนอื่น","already.at":"ส่งแล้ว · เจ้าหน้าที่จะตรวจสอบที่หน่วยงาน","already.again":"ส่งใหม่ในนามบริษัทอื่น (เนื้อหาเดิม)","co.other":"ไม่มีในรายการ · พิมพ์เอง","co.list":"เลือกจากรายการ","photo.cam":"📷 ถ่ายรูป","photo.gallery":"🖼 อัลบั้ม","photo.file":"📁 ไฟล์","addphoto.title":"อัปโหลดรูปภายหลังได้","addphoto.desc":"ถ่ายและอัปโหลดรูปบัตรประชาชนและใบรับรองตอนนี้ เพื่อให้ตรวจสอบได้ทันที","finphoto.title":"รูปบัตรประจำตัว · ใบรับรอง (ไม่บังคับ)","finphoto.desc":"บันทึกได้โดยไม่แนบรูป หากแนบตอนนี้ ระบบจะตรวจสอบชื่อในรูปกับชื่อที่กรอกโดยอัตโนมัติ","consent.blockTitle":"ไม่สามารถทำงานที่หน่วยงานได้","consent.blockWhich":" — คุณยังไม่ได้ยินยอม","consent.blockWhy":"ข้อมูลนี้จำเป็นตามกฎหมายความปลอดภัยฯ เพื่อดูแลความปลอดภัยของคนงาน หากไม่ยินยอม <b>จะเข้าและทำงานที่หน่วยงานไม่ได้</b>","consent.blockAsk":"คุณยินยอมหรือไม่? หากมีข้อสงสัยกรุณาสอบถามผู้รับผิดชอบของบริษัท","consent.blockClose":"ปิด","consent.blockFix":"เปลี่ยนเป็นยินยอม","field.checkupUrl":"ที่อยู่เว็บดูผลตรวจสุขภาพ <span class=\"hint\">ไม่บังคับ</span>","hint.checkupUrl":"วางลิงก์ดูผลตรวจที่ได้จากโรงพยาบาล/สถานตรวจ เจ้าหน้าที่เท่านั้นที่ดู และจะไม่พิมพ์ลงในแบบฟอร์ม","err.checkupUrl":"ที่อยู่ต้องขึ้นต้นด้วย http:// หรือ https://","field.preCheckupUrl":"ที่อยู่เว็บดูผลตรวจสุขภาพก่อนเข้างาน <span class=\"hint\">ไม่บังคับ</span>","photo.sample":"ดูตัวอย่าง","start.prepTitle":"สิ่งที่ต้องเตรียม","start.prep1":"· บัตรประจำตัว (วันเกิด/สัญชาติ)","start.prep2":"· ใบรับรองอบรมความปลอดภัยขั้นพื้นฐาน","start.prep3":"· ผลตรวจวัดความดันโลหิต",
 "start.note":"ข้อมูลที่กรอกจะเปิดให้เฉพาะ<b>ทีมความปลอดภัยของไซต์งาน</b>ดู จะเก็บไว้ 3 ปีหลังงานเสร็จแล้วทำลาย",
@@ -2752,7 +2762,7 @@ th:{ "field.rank":"ตำแหน่ง <span class=\"req\">*</span>","err.rank
 "lead.8.h":"ตรวจสอบขั้นสุดท้าย","lead.8.p":"กรุณาตรวจสอบอีกครั้งก่อนบันทึก",
 "lead.9.h":"บันทึกเรียบร้อยแล้ว","lead.9.p":"กรุณาแจ้งเจ้าหน้าที่ความปลอดภัย การพิมพ์จะทำที่คอมพิวเตอร์สำนักงาน",
 "btn.newOne":"เริ่มกรอกให้คนถัดไป","btn.prev":"ก่อนหน้า","btn.next":"ถัดไป" },
-ru:{ "field.rank":"Должность <span class=\"req\">*</span>","err.rank":"Выберите должность.","rank.lead":"Бригадир","rank.skill":"Мастер (기공)","rank.helper":"Подсобник (조공)","rank.equip":"Машинист техники","rank.labor":"Разнорабочий","rank.etc":"Другое (наблюдатель·охрана)","job.first":"Сначала выберите должность.","job.q":"Поиск (по-корейски, напр.: 형틀)","job.none":"Не нашли — выберите «기타».","job.picked":"Выбрано","job.g1":"Каркас","job.g2":"Кладка·штукатурка·гидроизоляция","job.g3":"Плитка·камень·отделка","job.g4":"Окна·покраска·мебель","job.g5":"Электрика·инженерия","job.g6":"Земляные·озеленение·прочее","opt.otherNation":"Другая страна","visa.etc":"Другое (ввести)", "visa.F4":"Соотечественники(F4)","visa.F2":"Проживание(F-2)","visa.F5":"ПМЖ(F-5)","visa.F6":"Брак с корейцем(F-6)","visa.H2":"Визит с работой(H-2)","visa.E92":"Строительство(E-9-2)","visa.none":"Не применимо", "field.nameEn":"Имя латиницей (как в ID-карте иностранца) <span class=\"req\">*</span>", "err.nameEn":"Введите имя латиницей, как в ID-карте.", "nc.pending":"Проверяем имя на фото…", "nc.ok":"✓ Имя совпадает с введённым.", "nc.mismatch":"Введённое имя не найдено на фото. Проверьте, что это ваш документ.", "nc.unread":"Не удалось прочитать текст. Лучше переснять ярче и чётче.", "nc.note":" Можно отправить, но ответственный проверит отдельно.", "field.smokeType":"Что курите <span class=\"hint\">можно несколько</span>", "opt.st1":"Обычные сигареты", "opt.st2":"Нагреваемый табак (IQOS)", "opt.st3":"Электронные сигареты (жидкость)", "err.smokeType":"Выберите, что вы курите.", "field.drinkAmt":"Сколько пьёте <span class=\"req\">*</span>", "hint.drinkAmt":"Выберите напиток и укажите, сколько выпиваете за раз (бутылок или стаканов). Можно несколько.", "err.drinkAmt":"Выберите напиток и укажите количество.", "dk.soju":"Соджу", "dk.beer":"Пиво", "dk.mak":"Макколли", "dk.wine":"Вино", "dk.liq":"Крепкое", "unit.bottle":"бут.", "mph.count":"{n} фото / макс. 4", "mph.full":"Можно загрузить не более 4 фото.", "err.eduPhoto":"Загрузите хотя бы 1 фото свидетельства.", "hint.eduPhoto":"Необязательно. Чётко сфотографируйте свидетельство, до 4 фото. Можно продолжить без фото.", "err.idPhoto":"Загрузите фото удостоверения или ID-карты иностранца.", "field.chkGen":"Результат общего медосмотра <span class=\"hint\">необязательно</span>", "field.chkPre":"Результат медосмотра перед допуском <span class=\"hint\">необязательно</span>", "hint.chkUp":"Сфотографируйте бланк или загрузите PDF/фото. До 3 страниц. Видит только ответственный.", "chk.file":"📁 Файл (PDF·фото)", "chk.busy":"Проверяем…", "chk.ok":"Загружено ({n} стр.)", "chk.retry":"Загрузите заново.", "chk.force":"Всё равно загрузить этот файл", "chk.bad.small":"Слишком низкое разрешение, текст трудно прочитать.", "chk.bad.blur":"Текст размыт. Переснимите, держа телефон неподвижно.", "chk.bad.dark":"Слишком темно. Переснимите при хорошем освещении.", "chk.bad.contrast":"Текст бледный (блики или слабая печать). Переснимите.", "chk.bad.read":"Не удалось открыть файл.", "chk.full":"Можно загрузить не более 3 страниц.", "chk.type":"Можно загрузить только PDF или фото.", "chk.pw":"PDF защищён паролем. Введите пароль (обычно дата рождения, 6 или 8 цифр).", "chk.pwWrong":"Неверный пароль. Введите ещё раз.", "opt.th":"Таиланд", "opt.ru":"Россия", "opt.rhP":"Rh+", "opt.rhN":"Rh−", "card.idPhoto":"Фото удостоверения личности или ID-карты иностранца (необязательно)",         "field.visaEtc":"Введите тип визы", "start.bpNote":"Давление измеряют <b>в классе по охране труда в присутствии ответственного по охране труда</b>.<br>Не измеряйте давление заранее.", "bigtext":"Крупный шрифт",
+ru:{ "field.rank":"Должность <span class=\"req\">*</span>","err.rank":"Выберите должность.","rank.lead":"Бригадир","rank.skill":"Мастер (기공)","rank.helper":"Подсобник (조공)","rank.equip":"Машинист техники","rank.labor":"Разнорабочий","rank.etc":"Другое (наблюдатель·охрана)","job.first":"Сначала выберите должность.","job.q":"Поиск (по-корейски, напр.: 형틀)","job.none":"Не нашли — выберите «기타».","job.picked":"Выбрано","job.g1":"Каркас","job.g2":"Кладка·штукатурка·гидроизоляция","job.g3":"Плитка·камень·отделка","job.g4":"Окна·покраска·мебель","job.g5":"Электрика·инженерия","job.g6":"Земляные·озеленение·прочее","opt.otherNation":"Другая страна","visa.etc":"Другое (ввести)", "visa.F4":"Соотечественники(F4)","visa.F2":"Проживание(F-2)","visa.F5":"ПМЖ(F-5)","visa.F6":"Брак с корейцем(F-6)","visa.H2":"Визит с работой(H-2)","visa.E92":"Строительство(E-9-2)","visa.none":"Не применимо", "field.nameEn":"Имя латиницей (как в ID-карте иностранца) <span class=\"req\">*</span>", "err.nameEn":"Введите имя латиницей, как в ID-карте.", "nc.pending":"Проверяем имя на фото…", "nc.ok":"✓ Имя совпадает с введённым.", "nc.mismatch":"Введённое имя не найдено на фото. Проверьте, что это ваш документ.", "nc.unread":"Не удалось прочитать текст. Лучше переснять ярче и чётче.", "nc.note":" Можно отправить, но ответственный проверит отдельно.", "field.smokeType":"Что курите <span class=\"hint\">можно несколько</span>", "opt.st1":"Обычные сигареты", "opt.st2":"Нагреваемый табак (IQOS)", "opt.st3":"Электронные сигареты (жидкость)", "err.smokeType":"Выберите, что вы курите.", "field.drinkAmt":"Сколько пьёте <span class=\"req\">*</span>", "hint.drinkAmt":"Выберите напиток и укажите, сколько выпиваете за раз (бутылок или стаканов). Можно несколько.", "err.drinkAmt":"Выберите напиток и укажите количество.", "dk.soju":"Соджу", "dk.beer":"Пиво", "dk.mak":"Макколли", "dk.wine":"Вино", "dk.liq":"Крепкое", "unit.bottle":"бут.", "mph.count":"{n} фото / макс. 4", "mph.full":"Можно загрузить не более 4 фото.", "err.eduPhoto":"Загрузите хотя бы 1 фото свидетельства.", "hint.eduPhoto":"Необязательно. Чётко сфотографируйте свидетельство, до 4 фото. Можно продолжить без фото.", "err.idPhoto":"Загрузите фото удостоверения или ID-карты иностранца.", "field.chkGen":"Результат общего медосмотра <span class=\"hint\">необязательно</span>", "field.chkVas":"Результат проверки сосудов (uBioMacpa) <span class=\"hint\">необязательно</span>", "hint.chkVas":"Если нет результата общего медосмотра, загрузите результат uBioMacpa. Можно загрузить PDF как есть.", "field.chkPre":"Результат медосмотра перед допуском <span class=\"hint\">необязательно</span>", "hint.chkUp":"Сфотографируйте бланк или загрузите PDF/фото. До 3 страниц. Видит только ответственный.", "chk.file":"📁 Файл (PDF·фото)", "chk.busy":"Проверяем…", "chk.ok":"Загружено ({n} стр.)", "chk.retry":"Загрузите заново.", "chk.force":"Всё равно загрузить этот файл", "chk.bad.small":"Слишком низкое разрешение, текст трудно прочитать.", "chk.bad.blur":"Текст размыт. Переснимите, держа телефон неподвижно.", "chk.bad.dark":"Слишком темно. Переснимите при хорошем освещении.", "chk.bad.contrast":"Текст бледный (блики или слабая печать). Переснимите.", "chk.bad.read":"Не удалось открыть файл.", "chk.full":"Можно загрузить не более 3 страниц.", "chk.type":"Можно загрузить только PDF или фото.", "chk.pw":"PDF защищён паролем. Введите пароль (обычно дата рождения, 6 или 8 цифр).", "chk.pwWrong":"Неверный пароль. Введите ещё раз.", "opt.th":"Таиланд", "opt.ru":"Россия", "opt.rhP":"Rh+", "opt.rhN":"Rh−", "card.idPhoto":"Фото удостоверения личности или ID-карты иностранца (необязательно)",         "field.visaEtc":"Введите тип визы", "start.bpNote":"Давление измеряют <b>в классе по охране труда в присутствии ответственного по охране труда</b>.<br>Не измеряйте давление заранее.", "bigtext":"Крупный шрифт",
 "start.title":"Заполните до<br>инструктажа по охране труда","start.sub":"Займёт около 5 минут. В конце нажмите кнопку «Сохранить».",
 "resume.title":"Есть незаконченная анкета","resume.go":"Продолжить","resume.new":"Начать заново","resume.at":"Заполнено до шага {n}","already.title":"Вы уже отправили анкету","already.new":"Заполнить для другого человека","already.at":"Отправлено · ответственный проверит на объекте","already.again":"Отправить ещё раз от другой компании (те же данные)","co.other":"Нет в списке · ввести вручную","co.list":"Выбрать из списка","photo.cam":"📷 Сфотографировать","photo.gallery":"🖼 Галерея","photo.file":"📁 Файл","addphoto.title":"Фото можно добавить позже","addphoto.desc":"Если сейчас сфотографировать удостоверение личности и свидетельство об обучении, их сразу проверят на объекте.","finphoto.title":"Фото удостоверения · свидетельства (необязательно)","finphoto.desc":"Можно сохранить без фото. При загрузке сейчас система автоматически сверит имя на фото с введённым именем.","consent.blockTitle":"Вы не сможете работать на объекте","consent.blockWhich":": вы не дали согласие.","consent.blockWhy":"Эти данные обязательны для обеспечения безопасности работников по Закону об охране труда. Без согласия <b>вход на объект и работа невозможны</b>.","consent.blockAsk":"Дать согласие? С вопросами обращайтесь к ответственному в вашей компании.","consent.blockClose":"Закрыть","consent.blockFix":"Изменить на «Согласен»","field.checkupUrl":"Ссылка на результаты общего медосмотра <span class=\"hint\">необязательно</span>","hint.checkupUrl":"Вставьте ссылку на результаты из больницы или медцентра. Её видит только ответственный, в печатную форму она не попадает.","err.checkupUrl":"Ссылка должна начинаться с http:// или https://","field.preCheckupUrl":"Ссылка на результаты медосмотра перед допуском <span class=\"hint\">необязательно</span>","photo.sample":"Посмотреть пример","start.prepTitle":"Что нужно иметь при себе","start.prep1":"· Удостоверение личности (дата рождения, гражданство)","start.prep2":"· Свидетельство о базовом обучении по охране труда","start.prep3":"· Результат измерения давления",
 "start.note":"Заполненные данные видит <b>только отдел охраны труда объекта</b>. Они хранятся 3 года после сдачи объекта, затем уничтожаются.",
@@ -3041,7 +3051,7 @@ const Store = (() => {
           // 건강진단 결과지는 결과지마다 문서 하나 (photos/{id}~chkGen, ~chkPre)
           const cd = rec.__chkData;
           if(cd){
-            for(const ck of ["chkGen","chkPre","idMore","eduMore"]){
+            for(const ck of ["chkGen","chkPre","chkVas","idMore","eduMore"]){
               if(!cd[ck] || !cd[ck].length) continue;
               if(JSON.stringify(cd[ck]).length > 950000)
                 throw new Error("건강진단 결과지 용량이 너무 큽니다. 장 수를 줄여 다시 올려 주세요.");
@@ -3136,7 +3146,7 @@ const Store = (() => {
             }catch(e){ console.warn("삭제 기록 실패:", e); }
             await db.collection("records").doc(id).delete();
             try{ await db.collection("photos").doc(id).delete(); }catch(e){}   // 사진 문서도 함께
-            for(const ck of ["chkGen","chkPre","idMore","eduMore","ubio"]){ try{ await db.collection("photos").doc(id + "~" + ck).delete(); }catch(e){} }
+            for(const ck of ["chkGen","chkPre","chkVas","idMore","eduMore","ubio"]){ try{ await db.collection("photos").doc(id + "~" + ck).delete(); }catch(e){} }
           }
           ok = true;
         }catch(e){ firstErr = { where:"Firebase", message:(e && e.message) || String(e) }; }
@@ -3250,9 +3260,9 @@ document.addEventListener("click", e => {
    사진(JPG·PNG 등) 또는 PDF 를 받아 장마다 그림으로 만든다.
    글씨를 알아보기 어려운지(해상도·흔들림·어두움·흐림) 미리 살펴서, 문제가 있으면
    다시 올리라고 안내한다. PDF 는 글자가 들어 있는 파일이면 그대로 통과시킨다. */
-const CHK = { gen:[], pre:[] };
+const CHK = { gen:[], pre:[], vas:[] };
 const CHK_MAX = 3;
-const CHK_PENDING = { gen:null, pre:null };
+const CHK_PENDING = { gen:null, pre:null, vas:null };
 function chkT(k, n){ const t = (I18N[LANG] && I18N[LANG][k]) || I18N.ko[k] || k; return n == null ? t : t.replace("{n}", n); }
 let __pdfjsP = null;
 function loadPdfJs(){
@@ -3384,6 +3394,10 @@ function renderChk(kind){
   }));
   const btns = document.getElementById("chk" + K + "Btn");
   if(btns) btns.classList.toggle("hidden", CHK[kind].length >= CHK_MAX);
+  // 일반건강진단 결과지를 올리면 혈관건강도(유비오맥파) 칸은 숨긴다
+  // (혈관건강도 결과지를 이미 올렸다면 지울 수 있게 칸을 남겨 둔다)
+  const vb = document.getElementById("chkVasBox");
+  if(vb) vb.classList.toggle("hidden", CHK.gen.length > 0 && CHK.vas.length === 0);
 }
 function wireChk(kind){
   const K = kind[0].toUpperCase() + kind.slice(1);
@@ -3414,16 +3428,16 @@ function wireChk(kind){
   });
   renderChk(kind);
 }
-wireChk("gen"); wireChk("pre");
+wireChk("gen"); wireChk("pre"); wireChk("vas");
 
 /* 관리자 화면: 결과지 불러와 보여 주기 */
 async function loadChkPages(r){
   if(r.__chk) return r.__chk;
-  const out = { chkGen:[], chkPre:[], idMore:[], eduMore:[] };
-  if(r.__chkData){ ["chkGen","chkPre","idMore","eduMore"].forEach(k => out[k] = r.__chkData[k] || []); }
-  else if(fbEnabled() && (r.chkGenPages || r.chkPrePages || r.idMorePages || r.eduMorePages)){
+  const out = { chkGen:[], chkPre:[], chkVas:[], idMore:[], eduMore:[] };
+  if(r.__chkData){ ["chkGen","chkPre","chkVas","idMore","eduMore"].forEach(k => out[k] = r.__chkData[k] || []); }
+  else if(fbEnabled() && (r.chkGenPages || r.chkPrePages || r.chkVasPages || r.idMorePages || r.eduMorePages)){
     const db = await loadFirebase();
-    for(const ck of ["chkGen","chkPre","idMore","eduMore"]){
+    for(const ck of ["chkGen","chkPre","chkVas","idMore","eduMore"]){
       if(!r[ck + "Pages"]) continue;
       const d = await db.collection("photos").doc(docId(r) + "~" + ck).get();
       if(d.exists) out[ck] = ((d.data() || {}).pages || []).filter(isPhotoData);
@@ -3432,9 +3446,14 @@ async function loadChkPages(r){
   Object.defineProperty(r, "__chk", { value: out, enumerable:false, writable:true, configurable:true });
   return out;
 }
+function setChkData(rec, part){
+  if(Object.prototype.hasOwnProperty.call(rec, "__chkData")) rec.__chkData = part;
+  else Object.defineProperty(rec, "__chkData", { value: part, enumerable:false, writable:true, configurable:true });
+}
+/* 관리자 화면: 결과지 보기 + 안전팀이 직접 올리기·지우기
+   (근로자가 결과지를 종이로 가져온 경우 여기서 찍어 올린다) */
 async function fillChkAdmin(r){
-  const el = document.getElementById("chkAdmin"); if(!el) return;
-  if(!r || !(r.chkGenPages || r.chkPrePages || r.idMorePages || r.eduMorePages)){ el.innerHTML = ""; return; }
+  const el = document.getElementById("chkAdmin"); if(!el || !r) return;
   el.innerHTML = '<div class="chkAdminBox"><div class="photoPanelTitle">건강진단 결과지 <span>불러오는 중…</span></div></div>';
   let c;
   try{ c = await loadChkPages(r); }
@@ -3443,13 +3462,72 @@ async function fillChkAdmin(r){
     ? '<div style="margin-top:10px"><b style="font-size:.9rem">' + lab + ' (' + arr.length + '장)</b><div class="chkPages">'
       + arr.map((src, i) => '<div class="chkThumb"><img src="' + src + '" alt="' + lab + ' ' + (i+1) + '"><i>' + (i+1) + '</i></div>').join("") + '</div></div>'
     : '';
+  const edit = (ck, lab) => {
+    const arr = c[ck] || [];
+    return '<div class="chkEdit" data-ck="' + ck + '" style="margin-top:12px"><b style="font-size:.9rem">' + lab + ' (' + arr.length + ' / ' + CHK_MAX + '장)</b>'
+      + (arr.length ? '<div class="chkPages">' + arr.map((src, i) => '<div class="chkThumb"><img src="' + src + '" alt="' + lab + ' ' + (i+1) + '"><i>' + (i+1) + '</i>'
+          + '<button type="button" class="chkDel" data-i="' + i + '" aria-label="삭제">✕</button></div>').join("") + '</div>'
+        : '<div style="font-size:.84rem;color:var(--mute);margin-top:4px">올린 결과지 없음</div>')
+      + (arr.length < CHK_MAX
+          ? '<input type="file" accept="image/*" capture="environment" class="cCam filepick">'
+          + '<input type="file" accept="image/*,application/pdf,.pdf" class="cFile filepick">'
+          + '<div style="display:flex;gap:6px;margin-top:8px"><button class="btn small cCamB" type="button" style="flex:0 0 auto">촬영</button>'
+          + '<button class="btn small cFileB" type="button" style="flex:1">사진·PDF 올리기</button></div>'
+          : '')
+      + '<div class="cMsg" style="font-size:.82rem;color:var(--steel);margin-top:4px"></div></div>';
+  };
   el.innerHTML = ((c.idMore.length || c.eduMore.length)
       ? '<div class="chkAdminBox"><div class="photoPanelTitle">추가 사진 <span>첫 장은 위 첨부 사진 칸에 있고, 나머지 장입니다.</span></div>'
         + part("신분증·외국인등록증 (2장째부터)", c.idMore) + part("이수증 (2장째부터)", c.eduMore) + '</div>' : '')
-    + ((c.chkGen.length || c.chkPre.length)
-      ? '<div class="chkAdminBox"><div class="photoPanelTitle">건강진단 결과지 <span>근로자가 올린 결과지입니다. 눌러서 크게 보세요. 인쇄 양식에는 들어가지 않습니다.</span></div>'
-        + part("일반건강진단", c.chkGen) + part("배치전건강진단", c.chkPre) + '</div>' : '');
+    + '<div class="chkAdminBox"><div class="photoPanelTitle">건강진단 결과지 <span>눌러서 크게 보세요. 종이로 받은 결과지는 여기서 찍거나 파일로 올리면 됩니다. 인쇄 양식에는 들어가지 않습니다.</span></div>'
+    + edit("chkGen", "일반건강진단") + edit("chkPre", "배치전건강진단") + edit("chkVas", "혈관건강도(유비오맥파)") + '</div>';
   el.querySelectorAll("img").forEach(im => im.addEventListener("click", () => openLightbox(im.src)));
+
+  el.querySelectorAll(".chkEdit").forEach(box => {
+    const ck = box.dataset.ck, msg = box.querySelector(".cMsg");
+    const lock = on => box.querySelectorAll("button").forEach(b => b.disabled = on);
+    const save = async (pages) => {
+      lock(true); msg.textContent = "저장 중…";
+      const rec = submissions.find(x => docId(x) === docId(r)) || r;
+      const prevN = rec[ck + "Pages"] || 0;
+      setChkData(rec, { [ck]: pages });
+      rec[ck + "Pages"] = pages.length; r[ck + "Pages"] = pages.length;
+      let res;
+      try{ res = await Store.saveRecord(rec, submissions); }catch(e){ res = { ok:false, message:(e && e.message) || String(e) }; }
+      if(!res || !res.ok){
+        rec[ck + "Pages"] = prevN; r[ck + "Pages"] = prevN;
+        alert("결과지를 저장하지 못했습니다.\n\n" + ((res && res.message) || "알 수 없는 오류") + "\n\n잠시 뒤 다시 시도해 주세요.");
+        fillChkAdmin(r); return;
+      }
+      c[ck] = pages;
+      showToast(res.warn && !res.remote ? "이 기기에만 저장되었습니다 (서버 연결 실패)" : "결과지가 저장되었습니다");
+      fillChkAdmin(r);
+    };
+    box.querySelectorAll(".chkDel").forEach(b => b.addEventListener("click", () => {
+      if(!confirm((+b.dataset.i + 1) + "번째 장을 지울까요?")) return;
+      const pages = (c[ck] || []).slice(); pages.splice(+b.dataset.i, 1); save(pages);
+    }));
+    const cam = box.querySelector(".cCam"), file = box.querySelector(".cFile");
+    if(!cam) return;
+    box.querySelector(".cCamB").addEventListener("click", () => cam.click());
+    box.querySelector(".cFileB").addEventListener("click", () => file.click());
+    [cam, file].forEach(inp => inp.addEventListener("change", async () => {
+      const f = inp.files && inp.files[0]; inp.value = ""; if(!f) return;
+      const room = CHK_MAX - (c[ck] || []).length;
+      if(room <= 0){ msg.textContent = "최대 " + CHK_MAX + "장까지 올릴 수 있습니다."; return; }
+      const isPdf = /pdf/i.test(f.type || "") || /\.pdf$/i.test(f.name || "");
+      const isImg = /^image\//.test(f.type || "") || /\.(jpe?g|png|heic|heif|webp|gif|bmp)$/i.test(f.name || "");
+      if(!isPdf && !isImg){ msg.textContent = "사진이나 PDF 파일만 올릴 수 있습니다."; return; }
+      msg.textContent = "읽는 중…"; lock(true);
+      let res;
+      try{ res = isPdf ? await chkFromPdf(f, room) : await chkFromImage(f); }
+      catch(e){ lock(false); msg.textContent = "파일을 읽지 못했습니다. 다시 찍거나 다른 파일로 올려 주세요."; return; }
+      lock(false);
+      if(!res || !res.pages.length){ msg.textContent = "파일을 읽지 못했습니다. 다시 찍거나 다른 파일로 올려 주세요."; return; }
+      if(res.bad && !confirm(chkT(res.bad) + "\n\n그래도 이대로 올릴까요?")){ msg.textContent = ""; return; }
+      save((c[ck] || []).concat(res.pages).slice(0, CHK_MAX));
+    }));
+  });
 }
 
 function show(id,on){ const el=document.getElementById(id); if(el) el.classList.toggle("on",!!on); }
@@ -4115,7 +4193,7 @@ function collectDraft(){
   DRAFT_FIELDS.forEach(id => { const el = document.getElementById(id); if(el) f[id] = el.value; });
   const sigs = {};
   Object.keys(PADS).forEach(k => { try{ if(PADS[k].inked) sigs[k] = PADS[k].data(); }catch(e){} });
-  return { v:2, at:Date.now(), step, lang:LANG, f, chk:{ gen:CHK.gen.slice(), pre:CHK.pre.slice() }, mph:{ id:MPH.id.slice(), edu:MPH.edu.slice() }, drinks: drinkList(),
+  return { v:2, at:Date.now(), step, lang:LANG, f, chk:{ gen:CHK.gen.slice(), pre:CHK.pre.slice(), vas:CHK.vas.slice() }, mph:{ id:MPH.id.slice(), edu:MPH.edu.slice() }, drinks: drinkList(),
            pick:Object.assign({},pick), multi:JSON.parse(JSON.stringify(multi)),
            photo:Object.assign({},PHOTO), sigs };
 }
@@ -4159,7 +4237,7 @@ function applyDraft(d){
   else { if(isPhotoData(PHOTO.id)) MPH.id = [PHOTO.id]; if(isPhotoData(PHOTO.edu)) MPH.edu = [PHOTO.edu]; }
   try{ renderMultiPhoto("idPhoto","id"); renderMultiPhoto("eduPhoto","edu"); }catch(e){}
   try{ if(MPH.id.length) ocrKind("id"); if(MPH.edu.length) ocrKind("edu"); }catch(e){}
-  if(d.chk){ CHK.gen = (d.chk.gen||[]).filter(isPhotoData); CHK.pre = (d.chk.pre||[]).filter(isPhotoData); try{ renderChk("gen"); renderChk("pre"); }catch(e){} }
+  if(d.chk){ CHK.gen = (d.chk.gen||[]).filter(isPhotoData); CHK.pre = (d.chk.pre||[]).filter(isPhotoData); CHK.vas = (d.chk.vas||[]).filter(isPhotoData); try{ renderChk("gen"); renderChk("pre"); renderChk("vas"); }catch(e){} }
   // 화면의 선택 버튼·사진 미리보기를 저장된 값에 맞춘다
   $$("[data-pick]").forEach(w => {
     const v = pick[w.dataset.pick];
@@ -4235,11 +4313,11 @@ function buildRecord(){
   };
   // 건강진단 결과지: 장 수만 기록에 남기고, 그림은 따로 저장한다 (JSON 에는 안 들어가게 숨김 속성)
   if(coldActive() && coldAnswers().every(Boolean)) rec.cold={date:coldDate(),answers:coldAnswers(),weather:["none","advisory","warning"].includes(coldWeather.status)&&Date.now()-Date.parse(coldWeather.checkedAt)<=45*60000?coldWeather.status:"unknown",checkedAt:coldWeather.checkedAt||"",version:"attachment4-v1"};
-  rec.chkGenPages = CHK.gen.length; rec.chkPrePages = CHK.pre.length;
+  rec.chkGenPages = CHK.gen.length; rec.chkPrePages = CHK.pre.length; rec.chkVasPages = CHK.vas.length;
   rec.idPhotoCount = MPH.id.length; rec.eduPhotoCount = pick.basicEdu === "O" ? MPH.edu.length : 0;
   rec.idMorePages = Math.max(0, MPH.id.length - 1); rec.eduMorePages = Math.max(0, rec.eduPhotoCount - 1);
   if(pick.basicEdu !== "O") rec.eduCertPhoto = "";
-  Object.defineProperty(rec, "__chkData", { value:{ chkGen:CHK.gen.slice(), chkPre:CHK.pre.slice(),
+  Object.defineProperty(rec, "__chkData", { value:{ chkGen:CHK.gen.slice(), chkPre:CHK.pre.slice(), chkVas:CHK.vas.slice(),
     idMore:MPH.id.slice(1), eduMore: pick.basicEdu === "O" ? MPH.edu.slice(1) : [] }, enumerable:false, writable:true });
   return rec;
 }
@@ -5335,6 +5413,7 @@ function renderFind(){
     +   (r.prevCode ? '<span class="fl">재제출</span>' : '')
     +   ((r.checkupUrl || r.preCheckupUrl) ? '<span class="fl">검진 링크</span>' : '')
     +   ((r.chkGenPages || r.chkPrePages) ? '<span class="fl">검진 결과지</span>' : '')
+    +   (r.chkVasPages ? '<span class="fl">혈관건강도 결과지</span>' : '')
     +   (nameCheckBad(r) ? '<span class="fl" style="background:#FDECEE;color:#A50E1E">이름 확인 필요</span>' : '')
     +   (isRisk(r) ? '<span class="fl risky">취약'+(riskIsAuto(r)?" 자동":"")+'</span>'
                    : (r.riskOverride ? '<span class="fl warn">해지됨</span>' : ''))
@@ -5481,8 +5560,6 @@ const EDIT_FIELDS = [
   { k:"drug",            label:"복용약" },
   { k:"symptoms",        label:"불편한 신체 부위 (쉼표로 구분)", list:true, wide:true },
   { k:"checkup",         label:"받은 건강진단 (쉼표로 구분)", list:true, wide:true },
-  { k:"checkupUrl",      label:"일반건강진단 결과 조회 주소", wide:true },
-  { k:"preCheckupUrl",   label:"배치전건강진단 결과 조회 주소", wide:true },
   { k:"fitGeneral",      label:"일반건강진단 판정" },
   { k:"genDate",         label:"일반건강진단 받은 날 (YYYY-MM-DD)" },
   { k:"fitPre",          label:"배치전건강진단 판정" },
@@ -5914,7 +5991,7 @@ async function buildCompanyCopy(r){
     list = (list || []).filter(isPhotoData);
     list.forEach((src, i) => data.files.push({ n: coFileName(r.name, what, i, list.length, src), d: src }));
   };
-  let chk = { chkGen:[], chkPre:[], idMore:[], eduMore:[] };
+  let chk = { chkGen:[], chkPre:[], chkVas:[], idMore:[], eduMore:[] };
   try{ chk = await loadChkPages(r); }catch(e){ console.warn("결과지 불러오기 실패:", e); }
   add("일반건강검진결과지", chk.chkGen);
   add("배치전건강진단결과지", chk.chkPre);
@@ -5937,6 +6014,8 @@ async function buildCompanyCopy(r){
   try{
     if(x && x.L && x.L.ubio && x.L.ubio.n){
       add("혈관건강도결과지", await ubLoad(x.L.ubio.doc || (docId(x.lrec) + "~ubio")));
+    } else if((chk.chkVas || []).length){
+      add("혈관건강도결과지", chk.chkVas);   // 근로자가 서류에 직접 올린 결과지
     }
   }catch(e){ console.warn("유비오맥파 결과지 불러오기 실패:", e); }
   if(isPhotoData(r.signature)) data.sign = r.signature;
@@ -8487,15 +8566,18 @@ function renderExamAlerts(){
 ══════════════════════════════════════════════════════════════════ */
 const UB_MAX_PAGES = 3;
 function ubHasGen(r){ return !!(r && ((+r.chkGenPages || 0) > 0 || (+r.chkPrePages || 0) > 0)); }
+function ubHasVas(r){ return !!(r && (+r.chkVasPages || 0) > 0); }
 function ubCell(x){
   const U = x.L && x.L.ubio;
   if(U && U.n) return '<button type="button" class="lgUb" data-ubview="'+esc(docId(x.rec))+'">맥파 '+esc(U.date || "")+'</button>';
+  if(ubHasVas(x.rec)) return '<span class="lgGen">맥파 (근로자 제출)</span>';
   if(ubHasGen(x.rec)) return '<span class="lgGen">검진 결과지</span>';
   return '<span class="lgRed">없음</span>';
 }
 function ubTxt(x){
   const U = x.L && x.L.ubio;
   if(U && U.n) return "유비오맥파 " + (U.date || "");
+  if(ubHasVas(x.rec)) return "유비오맥파 (근로자 제출)";
   return ubHasGen(x.rec) ? "검진 결과지" : "없음";
 }
 function ubB6(b){ const d = String(b || "").replace(/[^0-9]/g, ""); return d.length >= 6 ? d.slice(-6) : d; }
@@ -8633,6 +8715,7 @@ function ubDrawOne(id){
   const x = lgFind(id), U = x && x.L && x.L.ubio;
   const info = $("#ubOneInfo"); if(!info) return;
   if(U && U.n) info.innerHTML = '<b style="color:#075C32">유비오맥파 결과지 있음</b> · 측정일 '+esc(U.date || "")+' · '+U.n+'장';
+  else if(x && ubHasVas(x.rec)) info.innerHTML = '<b style="color:#075C32">근로자가 유비오맥파 결과지를 냈습니다</b> · 서류 보기에서 확인하세요';
   else if(x && ubHasGen(x.rec)) info.innerHTML = '<b style="color:#075C32">근로자가 검진 결과지를 냈습니다</b>';
   else info.innerHTML = '<b class="lgRed">결과지 없음</b> · 유비오맥파로 측정 후 올려 주세요';
   $("#ubOneView").classList.toggle("hidden", !(U && U.n));
@@ -8647,7 +8730,7 @@ function ubDrawOne(id){
       const sum = $("#lgSum");
       if(sum){
         const on = buildLedger().filter(x => !x.out);
-        const none = on.filter(x => !(x.L.ubio && x.L.ubio.n) && !ubHasGen(x.rec)).length;
+        const none = on.filter(x => !(x.L.ubio && x.L.ubio.n) && !ubHasGen(x.rec) && !ubHasVas(x.rec)).length;
         const d = document.createElement("div");
         d.innerHTML = '<span>결과지 없음 (재직)</span><b'+(none ? ' style="color:#A10015"' : '')+'>'+none+'<small> 명</small></b>';
         sum.appendChild(d);
