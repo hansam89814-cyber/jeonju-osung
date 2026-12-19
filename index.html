@@ -1174,6 +1174,12 @@ body.admmode .admPage .card > h3{font-size:1.02rem}
   body.admList .admPage{margin:0 0 0 230px;max-width:1500px;padding:22px 28px 48px}
   body.admList .admtabs{display:none !important}
   body.admList .admSide{display:flex}
+  /* CI는 왼쪽 메뉴 맨 위에 한 번만, 머리글은 글자만 (높이는 머리글과 같게) */
+  body.admList .brandrow{display:none}
+  body.admList .hbar{border-left:0;padding-left:0}
+  .sideBrand{background:#fff !important;clip-path:none !important;padding:0 18px !important;justify-content:center;box-sizing:border-box;height:var(--hdr-h,64px);border-bottom:1px solid var(--line)}
+  .sideBrand img{width:100%;max-width:178px;height:auto;max-height:calc(100% - 16px);object-fit:contain;display:block}
+  .sideMark{letter-spacing:.2px !important;font-size:.76rem !important;font-weight:700 !important;white-space:normal !important;line-height:1.45;color:#ffffff59 !important}
 }
 .admSide{position:fixed;left:0;top:0;bottom:0;width:230px;z-index:45;background:var(--hdc-dark);color:#e8ebef;
   flex-direction:column;overflow:auto}
@@ -1903,7 +1909,7 @@ body.admmode .brand:hover img{opacity:.8}
 
 <div class="admPage">
 <aside class="admSide" id="admSide" aria-label="관리자 메뉴">
-  <div class="sideBrand"><span>HDC</span><i></i><span>IPARK</span></div>
+  <div class="sideBrand"><img src="data:image/png;base64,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" alt="IPARK 현대산업개발"></div>
   <div class="sideSite"><span id="sideSiteName">전주 오성대우 주택재건축 정비사업</span></div>
   <nav class="sideNav">
     <button type="button" data-tab="dash"><span class="ico" data-ico="home"></span>대시보드</button>
@@ -1920,7 +1926,7 @@ body.admmode .brand:hover img{opacity:.8}
   </nav>
   <div class="sideFoot">
     <button type="button" id="sideClose">관리자 화면 닫기</button>
-    <div class="sideMark">IPARK 현대산업개발</div>
+    <div class="sideMark">IPARK Hyundai Development Company Co., Ltd.</div>
   </div>
 </aside>
 <section class="adm" id="adm">
@@ -7041,6 +7047,10 @@ function goDashHome(){
 }
 $(".brand").addEventListener("click", goDashHome);
 $(".sideBrand").addEventListener("click", goDashHome);
+// 왼쪽 메뉴 CI 칸 높이를 위쪽 머리글 높이와 똑같이 맞춘다
+(function(){ const hd=document.querySelector("header"); if(!hd) return;
+  const set=()=>document.documentElement.style.setProperty("--hdr-h", hd.offsetHeight+"px");
+  set(); if(window.ResizeObserver) new ResizeObserver(set).observe(hd); })();
 
 let DASH_PENDING = null, dashSeq = 0;
 function dashGo(tab, days, only){
