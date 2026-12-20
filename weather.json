@@ -1,12 +1,13 @@
 {
-  "status": "unknown",
-  "checkedAt": "",
-  "attemptedAt": "2026-12-19T22:01:39.313703+00:00",
+  "status": "none",
+  "checkedAt": "2026-12-20T00:51:59.014961+00:00",
+  "attemptedAt": "2026-12-20T00:50:59.991452+00:00",
   "source": "KMA",
   "region": "전주",
   "regionCode": "L1061300",
   "location": "전북특별자치도 전주시 완산구 삼천동",
   "basis": "effective",
-  "errorCode": "TIMEOUT",
-  "errorMessage": "GitHub 실행 서버에서 기상청에 정상 연결하지 못했습니다."
+  "recordCount": 45,
+  "targetRecordCount": 0,
+  "preliminary": false
 }
