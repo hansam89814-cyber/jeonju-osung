@@ -1,13 +1,13 @@
 {
   "status": "none",
-  "checkedAt": "2026-12-24T07:50:10.123512+00:00",
-  "attemptedAt": "2026-12-24T07:50:06.009609+00:00",
+  "checkedAt": "2026-12-24T15:12:07.060140+00:00",
+  "attemptedAt": "2026-12-24T15:12:05.436531+00:00",
   "source": "KMA",
   "region": "전주",
   "regionCode": "L1061300",
   "location": "전북특별자치도 전주시 완산구 삼천동",
   "basis": "effective",
-  "recordCount": 1,
+  "recordCount": 3,
   "targetRecordCount": 0,
   "preliminary": false
 }
